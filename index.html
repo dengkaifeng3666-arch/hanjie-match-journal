@@ -8,15 +8,12 @@
 :root{color-scheme:dark;--ink:#f1f6ff;--muted:#a1afc3;--sub:#8191a9;--l:#26303f;--H:#51e6bf;--D:#ffd37d;--A:#ff8da9;--ice:#a1caff;--panel:#0d1521;--accent:#adf6dc}
 *{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;background:radial-gradient(ellipse at 16% 2%,#0c2029,transparent 44%),#070c14;color:var(--ink);min-height:100vh;font-variant-numeric:tabular-nums}
 button{appearance:none;cursor:pointer;background:transparent;color:inherit;font:inherit;line-height:1.4;border:0;padding:0}button:focus-visible,summary:focus-visible{outline:2px solid var(--H);outline-offset:3px}a{color:inherit}b,strong{font-weight:610}
-header,main,footer{width:min(1370px,95%);margin:auto}
-header,.row,.head,nav,.logo,.leg,.tools,.headline,.middle,.chip,.navline{display:flex;align-items:center}
-header,.row,.head,.headline,footer,.navline{justify-content:space-between}
-header{height:76px;position:relative}
-.logo{gap:11px;font-size:21px;letter-spacing:2px;font-weight:660}
-.logo svg{height:37px;width:38px}.logo small{font:600 10px monospace;letter-spacing:2px;display:block;color:#94adbb}
-nav,.tools{padding:4px;background:#101923;border:1px solid #283544;border-radius:12px;gap:3px}
-nav{position:absolute;left:50%;transform:translateX(-50%)}nav button,.tools button{color:var(--muted);padding:7px 19px;border-radius:8px;font-weight:550;white-space:nowrap}button.on{background:#263647;color:#f8fbff;box-shadow:inset 0 1px #ffffff1e,0 2px 4px #02081342}button:hover{color:white}
-header time{color:#e4edf6;font-size:14px;display:flex;gap:14px;align-items:center}header time span{font-size:12px;color:var(--muted);border:1px solid #324050;border-radius:20px;padding:4px 10px}
+main,footer{width:min(1370px,95%);margin:auto}
+.row,.head,.leg,.tools,.headline,.middle,.chip,.navline{display:flex;align-items:center}
+.row,.head,.headline,footer,.navline{justify-content:space-between}
+.tools{background:#101923;border:1px solid #283544;gap:3px}
+.tools button{color:var(--muted);border-radius:8px;font-weight:550;white-space:nowrap}
+button.on{background:#263647;color:#f8fbff;box-shadow:inset 0 1px #ffffff1e,0 2px 4px #02081342}button:hover{color:white}
 main{padding:9px 0 12px}
 #layout{display:grid;grid-template-columns:minmax(0,1.84fr) minmax(352px,1fr);gap:16px}
 .panel{border:1px solid var(--l);border-radius:21px;background:linear-gradient(146deg,#101a28,#0b121d 80%);min-width:0}
@@ -76,7 +73,15 @@ transition:opacity .2s,box-shadow .24s,filter .24s;line-height:1.1;white-space:n
 .stats{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:9px;padding-top:7px;font-size:13px}
 .stats span{color:#bac8d9;font-size:12px;white-space:nowrap}
 .stats .games{text-align:center;display:flex;gap:3px;height:7px;border-radius:4px;overflow:hidden}.games i{flex:1}
-.navline{margin:20px 1px 11px}.navline b{font-size:16px}.navline .quiet{margin-left:9px}.arrows{display:flex;gap:7px}.arrows button{width:32px;height:29px;border:1px solid #2b3c50;background:#101b2a;border-radius:8px;font-size:18px;line-height:23px}
+.navline{gap:8px;margin:0 0 12px}
+.scan-modes,.arrows{display:flex;align-items:center;gap:5px}
+.scan-modes button{padding:0 17px;color:var(--muted);font-size:15px;font-weight:600;border-radius:10px;min-height:44px}
+.scan-modes button.on{color:var(--accent);background:#163231;box-shadow:inset 0 0 0 1px #305450}
+.scan-modes button:hover{color:#f1ffff}
+.navline b{font-size:14px;font-weight:580}.navline .quiet{margin-left:10px;font-size:13px}
+#fixtureControls:not([hidden]){display:flex;align-items:center;gap:18px}
+.arrows button{width:44px;height:44px;border:1px solid #2b3c50;background:#101b2a;border-radius:10px;font-size:23px;line-height:1}
+#navarea{margin-top:12px}
 #matches{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
 .fixture{background:#0f1724;border-radius:14px;border:1px solid #212e40;padding:12px 13px;text-align:left;min-width:0;transition:.18s}
 .fixture.on{border-color:#54d4b1;background:linear-gradient(145deg,#133432,#11252b);box-shadow:inset 0 0 22px #55ebbc07}.fixture:hover{border-color:#649386}
@@ -92,38 +97,43 @@ summary{cursor:pointer;color:#b3c3d7}details{max-width:750px}details p{margin-to
 .allRow span{color:var(--muted);font-size:13px}
 .allRow:hover b{color:var(--H)}.allRow b{font-size:14px;font-weight:500}.allRow em{font-style:normal;font-size:13px}
 @media(min-width:1001px) and (max-width:1180px){.fixture{padding:10px}.fixture b{font-size:13px}#aside{padding:19px}.stats{gap:6px}.leg{gap:13px}}
-@media(max-width:1000px){#layout{grid-template-columns:1fr}#matches{display:flex;overflow:auto;scrollbar-width:none;padding:1px}.fixture{flex:0 0 135px}#canvas{min-height:415px}#aside{padding:20px 23px}header time span{display:none}nav{position:static;transform:none}#readout{flex-wrap:wrap}#stats{margin-top:6px}}
+@media(max-width:1000px){#layout{grid-template-columns:1fr}#matches{display:flex;overflow:auto;scrollbar-width:none;padding:1px}.fixture{flex:0 0 135px}#canvas{min-height:415px}#aside{padding:20px 23px}#readout{flex-wrap:wrap}#stats{margin-top:6px}}
 @media(max-width:640px){
-header,main,footer{width:calc(100% - 24px)}header{height:62px}.logo{font-size:17px;letter-spacing:1px;gap:7px}.logo svg{height:30px;width:30px}.logo small{font-size:8px;letter-spacing:1.3px}
-nav button{padding:6px 10px;font-size:12px}header time{display:none}main{padding-top:1px;display:flex;flex-direction:column}#navarea{order:-1;margin-bottom:12px}.navline{margin:2px 0 7px}.navline b{font-size:13px}.navline .quiet{font-size:11px}#matches{gap:6px}.fixture{flex:0 0 auto;padding:9px 11px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:5px;white-space:nowrap;border-radius:10px}
+main,footer{width:calc(100% - 24px)}
+main{padding-top:9px;display:flex;flex-direction:column}
+.navline{order:-2;margin-bottom:8px}
+#navarea{order:-1;margin:0 0 12px}
+.navline .quiet{display:none}
+.navline b{font-size:13px;color:var(--muted)}
+#fixtureControls:not([hidden]){gap:9px}
+.scan-modes button{padding:0 12px;font-size:14px}
+#matches{gap:6px}.fixture{flex:0 0 auto;padding:9px 11px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:5px;white-space:nowrap;border-radius:10px}
 .fixture small,.fixture .row span:last-child{display:none}.fixture .row{margin:0;font-size:11px}.fixture b{font-size:12px;height:auto}.fixture b+b:before{content:'· ';opacity:.45}
-#layout{gap:11px}.panel{border-radius:16px}.head{padding:16px 14px 0;position:relative}
-#info{font-size:11px}.head h1{font-size:23px;margin-top:8px}#info b{margin-right:7px}.tools{position:absolute;right:11px;top:9px}.tools button{padding:4px 7px;font-size:11px}
+#layout{gap:11px}.panel{border-radius:16px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 8px;padding:10px 14px 0}
+.head>div:first-child{display:contents}
+.head h1{grid-row:2;grid-column:1/-1;margin-top:0;font-size:clamp(18px,5.4vw,23px)}
+#info{font-size:12px}#info b{margin-right:7px}
+.tools{grid-column:2;grid-row:1;margin:0}.tools button{padding:7px 9px;font-size:12px}
 .leg{margin:13px 14px 0;gap:8px 12px;font-size:11px}.leg span:last-child{margin-left:0}.dot{width:6px;height:6px}
 #canvas{min-height:clamp(305px,86vw,405px);margin:5px 6px}
 #readout{min-height:52px;gap:10px;padding:10px 13px}#readout span{font-size:11px}#readout b{font-size:16px}#readout span:last-child{display:none}#readout strong{font-size:13px;margin-left:4px}
 #aside{padding:17px}.pick strong{font-size:28px}.tbl{font-size:13px;padding:9px 8px;grid-template-columns:30px 1fr .65fr .82fr}.tbl.daily{grid-template-columns:31px 1.5fr .55fr .66fr;font-size:11px}.allRow{font-size:12px;gap:2px}.allRow b{font-size:13px}.stats{font-size:12px;gap:6px}.stats span{font-size:11px}footer{gap:7px}.spicks{gap:5px}.hint{font-size:12px} }
-@media(max-width:375px){.tools{top:7px}.head h1{font-size:20px}.tools button{padding:4px}.stats{grid-template-columns:1fr auto}.games{display:none!important}.leg{gap:8px}.navline .quiet{font-size:10px}.fixture b{font-size:11px}}
+@media(max-width:375px){.tools button{padding:7px}.stats{grid-template-columns:1fr auto}.games{display:none!important}.leg{gap:8px}#issueCount{display:none}.fixture b{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .orb.tiny.star:after,.orb.tiny.alt:after{top:0;left:5%;transform:none}
 .orb.day .above{line-height:1.05;margin-bottom:.32em}.orb.day em{line-height:1.05;margin-top:.32em}
-@media(max-width:640px){.head h1{margin-top:12px;font-size:clamp(18px,5.4vw,23px)}.orb.day .above{margin-bottom:.24em}.orb.day em{margin-top:.23em}.leg{column-gap:10px}#info{font-size:10.5px}}
-@media(max-width:355px){.head h1{font-size:17px}#info{font-size:10px}.tools button{font-size:10px}.head{padding-left:10px}.leg{margin-left:10px;font-size:10px}}
+@media(max-width:640px){.orb.day .above{margin-bottom:.24em}.orb.day em{margin-top:.23em}.leg{column-gap:10px}}
+@media(max-width:355px){.head h1{font-size:17px}.head{padding-inline:10px}.leg{margin-left:10px;font-size:10px}}
 
-nav .review-link{align-self:center;padding:7px 12px;border-radius:8px;color:#ade6d8;font-size:14px;text-decoration:none;white-space:nowrap}
-nav .review-link:hover,nav .review-link:focus-visible{background:#20362f;color:#e8fff6}
-@media(max-width:640px){nav .review-link{padding:6px;font-size:12px}}
-@media(max-width:380px){header .logo{font-size:15px;gap:3px}header .logo svg{width:23px}nav .review-link,nav button{padding:5px}}
-
-header .logo small{font:600 13px/1.45 system-ui;letter-spacing:.28em;color:#a6c3c2}
-.archiveControl{display:flex;align-items:center;gap:9px;font-size:14px}.archiveControl label{color:var(--muted)}select{font:inherit;background:#172635;color:#eaf6f4;border:1px solid #39525e;border-radius:8px;padding:7px}
+@media(max-width:425px){.scan-modes button{padding:0 9px}}
 .member{border:1px solid #39554f;background:linear-gradient(125deg,#18322f,#11232a);padding:15px 17px;border-radius:13px;margin-top:18px}
 .member h3{font-size:17px}.member>p{font-size:14px;color:#bfd2d2;margin:5px 0 9px}.access-form{display:flex;align-items:end;gap:7px;flex-wrap:wrap}.access-form label{flex:1 1 90px;display:grid;gap:4px;color:#c0cbc9;font-size:13px}.access-form input{min-width:0;width:100%;background:#0c1822;color:#fff;border:1px solid #526577;border-radius:7px;padding:9px;font:inherit}.access-form button{background:#ace5d0;color:#122d27;border-radius:7px;font-weight:650;font-size:14px;padding:9px 12px}.access-form p{flex:0 0 100%;color:#ffd2a9;font-size:13px}.access-form p:empty{display:none}
 .minor{font-size:13px;color:var(--muted);text-decoration:underline}.more{margin-top:13px}.split small,.examples small{display:block;font-size:12px;color:var(--muted);margin-top:3px}.examples{display:flex;gap:24px;margin:7px 0}.examples b{font:650 26px/1.2 Arial}.statline{margin:9px 0}.statline p{color:#c2cfdb;font-size:13px;margin:3px 0}.statline .games{display:flex;gap:3px;height:5px;overflow:hidden;border-radius:5px;margin-top:6px}
 #matches{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#385363 #0c151d}.fixture{flex:1 0 min(148px,13vw)}.copy{line-height:1.65}
 @media(min-width:1001px){#hero{align-self:start}#canvas{height:clamp(395px,32vw,484px);flex:none}#canvas.list{height:clamp(395px,32vw,484px);flex-basis:auto}}
-@media(max-width:770px){header{flex-wrap:wrap;gap:9px;height:auto;padding:12px 0}header .logo{order:0}.archiveControl{order:1}header nav{order:2;width:100%;justify-content:center;position:static;transform:none}header nav button,header nav .review-link{flex:1;text-align:center}.fixture{flex:0 0 auto}.logo small{letter-spacing:.1em}.statline .games{display:flex!important}}
-@media(max-width:380px){.archiveControl{font-size:12px;gap:3px}.archiveControl select{padding:5px}header .logo small{font-size:11px}.head h1{padding-top:3px}}
+@media(max-width:770px){.fixture{flex:0 0 auto}.statline .games{display:flex!important}}
+
 /* Mobile browser keyboard and native paste controls */
 body.password-editing::after{content:"";display:block;height:76vh;pointer-events:none}
 form.access-form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
@@ -133,13 +143,206 @@ form.access-form button{min-height:44px}
 form.access-form [data-paste-password]{background:#1b3038;color:#b6e8d6;border:1px solid #476860}
 form.access-form [type=submit],form.access-form [role=status]{grid-column:1/-1}
 form.access-form [role=status]{margin:0;font-size:14px}
-</style><body>
-<header>
-<div class="logo" aria-label="菡洁真诚日记全赛事调查解析"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><circle cx="20" cy="22" r="16" stroke="#53e4bf" stroke-width="2.2"/><path d="M21 14l7 5-3 8H16l-3-8 8-5zm0 0V7m7 12 7-2M13 19l-8-2m11 10-5 7m14-7 5 7" stroke="#6ff0c7" stroke-width="2.1" stroke-linejoin="round"/><circle cx="33" cy="9" r="6" stroke="#0b1921" stroke-width="2" fill="#ffd37d"/></svg><div>菡洁真诚日记<small>全赛事调查解析</small></div></div>
-<nav><button id="overall">全日总览</button><button id="single">单场研究</button><a class="review-link" href="reviews.html">推荐单复盘</a></nav>
-<div class="archiveControl"><label for="issue">查看往期</label><select id="issue"></select></div>
+.journal-masthead {
+  border-bottom: 1px solid #253442;
+  background: #0a121df2;
+  font: 500 16px/1.4 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.journal-inner {
+  width: var(--journal-width, min(1370px, 95%));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  min-height: 78px;
+  align-items: center;
+  gap: 16px;
+}
+.journal-masthead a {
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.journal-masthead :is(a,select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.journal-brand {
+  justify-self: start;
+  gap: 10px;
+  color: #f1f6ff;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: .08em;
+  line-height: 1.35;
+}
+.journal-brand svg { width: 40px; height: 40px }
+.journal-brand small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .43em;
+  color: #a6c3c2;
+  margin-top: 2px;
+}
+.journal-nav {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.journal-nav a {
+  --section-color: #76ebc9;
+  color: #b0c0d2;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: .04em;
+  position: relative;
+  justify-content: center;
+  gap: 9px;
+  padding-inline: 18px;
+}
+.journal-nav a:last-child { --section-color: #ffd187 }
+.journal-nav a[aria-current="page"], .journal-nav a:hover { color: var(--section-color) }
+.journal-nav a[aria-current="page"] {
+  background: linear-gradient(0deg, color-mix(in srgb, currentColor 8%, transparent), transparent 65%);
+}
+.journal-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 15% -1px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 3px 3px 0 0;
+}
+.journal-pitch {
+  width: 20px;
+  height: 15px;
+  border: 1.5px solid;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+.journal-pitch::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.journal-ranks {
+  width: 18px;
+  height: 16px;
+  background: linear-gradient(currentColor, currentColor) bottom left / 4px 65% no-repeat,
+              linear-gradient(currentColor, currentColor) bottom center / 4px 100% no-repeat,
+              linear-gradient(currentColor, currentColor) bottom right / 4px 42% no-repeat;
+}
+.journal-archive {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aabbcb;
+  font-size: 14px;
+  white-space: nowrap;
+  position: relative;
+}
+.journal-archive select {
+  appearance: none;
+  border: 1px solid #304353;
+  background: #111e2b;
+  border-radius: 10px;
+  color: #e1ebf4;
+  cursor: pointer;
+  font: 500 16px/1.4 system-ui, "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  min-height: 44px;
+  padding: 8px 32px 8px 12px;
+  box-sizing: border-box;
+}
+.journal-archive::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  border: solid #9eb4c8;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+@media (max-width: 870px) {
+  .journal-archive label { position: absolute; clip-path: inset(100%) }
+  .journal-nav a { padding-inline: 10px; font-size: 16px }
+}
+@media (max-width: 760px) {
+  .journal-inner {
+    width: var(--journal-width, calc(100% - 24px));
+    grid-template-columns: 1fr auto;
+    gap: 0 6px;
+    padding-top: max(10px, env(safe-area-inset-top));
+  }
+  .journal-brand { font-size: 17px; gap: 7px; letter-spacing: .055em }
+  .journal-brand svg { width: 33px; height: 33px }
+  .journal-brand small { font-size: 11px; letter-spacing: .32em }
+  .journal-archive { grid-column: 2; grid-row: 1 }
+  .journal-nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin-top: 5px;
+    min-height: 48px;
+  }
+  .journal-nav a { padding-inline: 2px; letter-spacing: normal; gap: 7px }
+}
+@media (max-width: 360px) {
+  .journal-brand { font-size: 16px; gap: 5px; letter-spacing: 0 }
+  .journal-brand svg { width: 30px; height: 30px }
+  .journal-brand small { letter-spacing: .2em }
+  .journal-archive select { padding-inline: 9px 27px }
+  .journal-archive::after { right: 11px }
+}
+
+</style>
+</head>
+<body>
+<header class="journal-masthead">
+  <div class="journal-inner">
+    <a class="journal-brand" href="index.html" aria-label="菡洁真诚日记全赛事调查解析">
+      <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
+        <circle cx="20" cy="22" r="16" stroke="#53e4bf" stroke-width="2.2"/>
+        <path d="M21 14l7 5-3 8H16l-3-8 8-5zm0 0V7m7 12 7-2M13 19l-8-2m11 10-5 7m14-7 5 7" stroke="#6ff0c7" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="33" cy="9" r="6" stroke="#0b1921" stroke-width="2" fill="#ffd37d"/>
+      </svg>
+      <span>菡洁真诚日记<small>全赛事调查解析</small></span>
+    </a>
+    <nav class="journal-nav" aria-label="网站板块">
+      <a href="index.html" aria-current="page">
+        <i class="journal-pitch" aria-hidden="true"></i>赛事调查扫盘
+      </a>
+      <a href="reviews.html" >
+        <i class="journal-ranks" aria-hidden="true"></i>龙虎榜
+      </a>
+    </nav>
+    <div class="journal-archive">
+      <label for="issue">查看往期</label>
+      <select id="issue" aria-label="查看往期"></select>
+    </div>
+  </div>
 </header>
+
 <main>
+<div class="navline">
+  <div class="scan-modes" role="group" aria-label="扫盘视图">
+    <button id="overall">全日总览</button>
+    <button id="single">单场研究</button>
+  </div>
+  <div id="fixtureControls">
+    <div><b id="issueCount"></b><span class="quiet" id="issueDate"></span></div>
+    <div class="arrows"><button id="prev" aria-label="上一场">‹</button><button id="next" aria-label="下一场">›</button></div>
+  </div>
+</div>
 <section id="layout">
 <section id="hero" class="panel">
 <div class="head"><div><div id="info"></div><h1 id="title"></h1></div><div class="tools"><button id="bubbles">气泡</button><button id="rank">榜单</button></div></div>
@@ -149,7 +352,6 @@ form.access-form [role=status]{margin:0;font-size:14px}
 <aside class="panel" id="aside"></aside>
 </section>
 <section id="navarea">
-<div class="navline"><div><b id="issueCount"></b><span class="quiet" id="issueDate"></span></div><div class="arrows"><button id="prev" aria-label="上一场">‹</button><button id="next" aria-label="下一场">›</button></div></div>
 <div id="matches"></div>
 </section>
 </main>
@@ -172,7 +374,8 @@ form.access-form [role=status]{margin:0;font-size:14px}
 }
 // Keep the native input in the document so iOS can keep its selection and paste menu.
 function followPasswordKeyboard(){
-  const fieldSelector='.access-form input[type=password]';
+  const fieldSelector='.access-form input[type=password],.brand-search input[type=search]';
+  const formSelector='.access-form,.brand-search';
   let frame=0,settleTimer=0;
   const touchLayout=()=>matchMedia('(pointer:coarse)').matches || innerWidth<=760;
   function reposition(initial){
@@ -195,17 +398,17 @@ function followPasswordKeyboard(){
     frame=requestAnimationFrame(()=>reposition(false));
   }
   document.addEventListener('focusin',event=>{
-    if(event.target.closest('.access-form'))clearTimeout(settleTimer);
+    if(event.target.closest(formSelector))clearTimeout(settleTimer);
     if(!event.target.matches(fieldSelector)||!touchLayout())return;
     document.body.classList.add('password-editing');
     requestAnimationFrame(()=>reposition(true));
   });
   document.addEventListener('focusout',event=>{
-    if(!event.target.closest('.access-form'))return;
+    if(!event.target.closest(formSelector))return;
     // Let the tap complete before changing page height underneath its target.
     clearTimeout(settleTimer);
     settleTimer=setTimeout(()=>{
-      if(!document.activeElement?.closest('.access-form'))document.body.classList.remove('password-editing');
+      if(!document.activeElement?.closest(formSelector))document.body.classList.remove('password-editing');
     },400);
   });
   window.visualViewport?.addEventListener('resize',schedule);
@@ -342,14 +545,14 @@ function pinned(){return items.find(x=>x.name===point)||items[0]}
 function pin(x){if(all)return step(x.go);point=x.name;read(x);box.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle(table?'current':'lock',b.dataset.n===x.name))}
 function draw(scroll=false){
  const g=games[index];
- ['overall','single','bubbles','rank'].forEach((id,i)=>{const state=[all,!all,!table,table][i];el(id).classList.toggle('on',state);el(id).setAttribute('aria-pressed',state)});
- el('info').innerHTML=all?'<b>'+archive[activeDay].label+' '+games.length+' 场</b>'+activeDay:'<b>'+archive[activeDay].label+g.num+'</b>'+g.league+'　'+g.at;
+ el('info').innerHTML=all?'<b>'+archive[activeDay].label+' '+games.length+' 场</b>'+activeDay:'<b>'+archive[activeDay].label+g.num+'</b>'+g.league+' <span style="white-space:nowrap">'+g.at+'</span>';
  el('title').innerHTML=all?'让球方不胜 · 市场参考':g.home+'<i>VS</i>'+g.away;
  const key=(t,k)=>'<span><i class="dot" style="--tone:var(--'+t+')"></i>'+k+'</span>';
  el('legend').innerHTML=all?key('H','主队让球')+key('A','客队让球')+'<span>面积按不胜去水概率</span>':key('H','主胜')+key('D','平局')+key('A','客胜')+(g.official?'<span class="d">★ 原选</span>':'')+'<span>'+Object.keys(g.scores).length+' 项比分 · 面积按去水概率</span>';
  el('aside').innerHTML=all?overview():detail(g); setRoute();
  el('matches').innerHTML=games.map((a,i)=>'<button class="fixture '+(i===index&&!all?'on':'')+'" data-go="'+i+'" aria-label="'+a.num+' '+a.home+'对'+a.away+'"><div class="row"><span>'+a.num+'</span><span>'+a.at.slice(6)+'</span></div><b>'+a.home+'</b><b>'+a.away+'</b><small>'+a.league+'</small></button>').join('');
  el('navarea').hidden=all;
+ el('fixtureControls').hidden=all;
  if(scroll){const bar=el('matches'),b=bar.children[index];if(b)bar.scrollLeft=b.offsetLeft-bar.offsetLeft-(bar.offsetWidth-b.offsetWidth)/2}
  items=fields(g); if(!point)point=(!all&&g.official)||items[0]?.name;
  paint();read(pinned())
@@ -396,6 +599,10 @@ function pack(nodes,W,H){
  return best
 }
 function paint(){
+ for(const [id,selected] of [['overall',all],['single',!all],['bubbles',!table],['rank',table]]){
+   el(id).classList.toggle('on',selected);
+   el(id).setAttribute('aria-pressed',selected);
+ }
  small=isShort();
  if(!items.length){box.innerHTML='<p class="quiet">本期无此玩法的可核报价。</p>';return}
  box.classList.toggle('list',table);box.innerHTML='';
@@ -433,7 +640,7 @@ document.addEventListener('click',e=>{
  else {point=b.dataset.score;table=false;draw();if(innerWidth<1001)el('hero').scrollIntoView({block:'nearest'})}
 });
 let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{paint();read(pinned())},120)});
-for(const d of dates){const option=document.createElement('option');option.value=d;option.textContent=d+' · '+archive[d].label;el('issue').append(option)}
+for(const d of dates){const option=document.createElement('option');option.value=d;option.textContent=d;el('issue').append(option)}
 el('issue').onchange=event=>{activeDay=event.target.value;applyIssue(null)};
 bindAccessForm(data=>{const num=games[index].num;unlocked=data;applyIssue(num)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-lock]'))lockContent()});
