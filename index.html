@@ -234,7 +234,7 @@ body:has(#picker[open]){overflow:hidden}
  .opened~.evidence{margin-top:3px}
 }
 @media(max-height:724px) and (max-width:870px),(max-width:354px){
- .teams small{display:none}
+
  .teams{padding:6px 0}
  .scale{height:3px;margin:3px 0}
  .market-info{font-size:11px}
@@ -251,8 +251,8 @@ body:has(#picker[open]){overflow:hidden}
 }
 @media(max-height:645px) and (max-width:870px){
  .match-stats{display:none}
- .study:has(.opened) .market-info,.study:has(.opened) .scale{display:none}
- .study:has(.opened) .market{display:none}
+
+
  .study:has(.opened) .teams{padding:4px 0 0}
  .page .block h3,.page .block p{font-size:14px}
  .page .block{line-height:1.36}
@@ -275,6 +275,25 @@ body:has(#picker[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #gate { margin-top:16px }
 #openReading { width:100%;min-height:46px;gap:10px;border-radius:14px;color:white;background:#0066cc;font-size:16px }
+
+#gameState{width:fit-content;margin:8px auto 0;padding:4px 12px;border-radius:99px;background:#fff2d7;color:#734307;font-size:13px;font-weight:600}
+.elapsed-label{display:none}
+.past .elapsed-label{display:inline}
+.fixture.past time{color:#804300;font-size:12px}
+.fixture.past .line{flex-wrap:wrap;row-gap:4px}
+.call.research div {color:#594718}
+.call.research {background:#fff6e2}
+.call.research small {color:#654a16}
+footer a, footer summary,#more,#closePicker{min-height:44px;display:inline-flex;align-items:center;min-width:44px}
+footer summary::before{content:"﹢";margin-right:6px}
+footer details[open] summary::before{content:"−"}
+.filters button{min-height:44px}
+@media(max-width:380px){
+  .market-info{font-size:12px}
+  .meta{flex-wrap:wrap;gap:4px 8px}
+  .market-info,.market{padding-top:5px}
+  .other-view {flex-wrap:wrap}
+}
 
 #issueStamp{grid-column:1/-1;color:#556578;font-size:13px;font-weight:500;line-height:1.3;margin:0 3px -6px}
 #morning{display:grid;grid-template-columns:minmax(278px,34%) minmax(0,1fr);gap:26px;align-items:start}
@@ -408,60 +427,14 @@ summary.pre-row:active{background:#edf6ff}
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
 }
-.journal-scan {
-  --nav-ink:#005cbd;
-  --nav-tint:#edf6ff;
-  --nav-edge:#8cc1fa;
-  --nav-fill:linear-gradient(115deg,#0875e4,#0055c1);
-  --nav-shade:#0065d033;
-}
-.journal-board {
-  --nav-ink:#b13718;
-  --nav-tint:#fff3ec;
-  --nav-edge:#ffab8e;
-  --nav-fill:linear-gradient(115deg,#e34b25,#c33318);
-  --nav-shade:#c5391830;
-}
+.journal-nav {gap:2px; padding:3px;background:#f1f2f4;border-radius:16px}
 .journal-nav a {
-  position:relative;
-  justify-content:center;
-  height:48px;
-  padding:0 8px;
-  gap:9px;
-  border:1px solid var(--nav-edge);
-  border-radius:15px;
-  background:var(--nav-tint);
-  color:var(--nav-ink);
-  font-size:18px;
-  font-weight:700;
-  letter-spacing:.03em;
-  line-height:1.2;
-  transition:transform .14s ease,box-shadow .18s ease;
+  justify-content:center;gap:7px;padding-inline:8px;min-height:44px;
+  border-radius:13px;color:#4c5561;font-weight:550;font-size:16px;
 }
-.journal-nav svg {width:25px;height:25px;flex:none}
-.journal-nav a[aria-current="page"] {
-  color:#fff;
-  background:var(--nav-fill);
-  border-color:transparent;
-  box-shadow:0 3px 8px var(--nav-shade),inset 0 1px #ffffff26;
-}
-.journal-nav a:not([aria-current]) {padding-right:20px}
-.journal-nav a:not([aria-current])::after {
-  content:"";
-  position:absolute;
-  right:14px;
-  width:7px;
-  height:7px;
-  border:solid currentColor;
-  border-width:2px 2px 0 0;
-  transform:rotate(45deg);
-}
-@media(hover:hover){
-  .journal-nav a:not([aria-current]):hover {border-color:currentColor;box-shadow:0 3px 9px var(--nav-shade)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .journal-nav a:active {transform:scale(.97)}
-}
+.journal-nav svg {width:21px;height:21px;flex:none}
+.journal-nav a[aria-current="page"] {color:#0061be;background:white;font-weight:650;box-shadow:0 1px 5px #1d28321a}
+@media(hover:hover){.journal-nav a:hover{color:#0061be}}
 .journal-tools {justify-self:end}
 #siteLogin {
   display:flex;
@@ -484,12 +457,12 @@ summary.pre-row:active{background:#edf6ff}
   .journal-brand small {font-size:11px;letter-spacing:.36em}
 }
 @media(max-width:760px) {
-  :root {--journal-height:calc(116px + env(safe-area-inset-top))}
+  :root {--journal-height:calc(108px + env(safe-area-inset-top))}
   .journal-inner {
     width:min(670px,calc(100% - 24px));
     grid-template-columns:1fr auto;
-    grid-template-rows:44px 52px;
-    gap:6px 10px;
+    grid-template-rows:44px 50px;
+    gap:1px 10px;
     padding:calc(5px + env(safe-area-inset-top)) 0 8px;
   }
   .journal-brand {font-size:18px;letter-spacing:.07em;gap:7px}
@@ -497,14 +470,14 @@ summary.pre-row:active{background:#edf6ff}
   .journal-brand svg {width:36px;height:36px}
   .journal-tools {grid-column:2;grid-row:1}
   .journal-nav {grid-column:1/-1;grid-row:2}
-  .journal-nav a {height:52px;font-size:clamp(18px,4.65vw,20px);gap:8px}
-  #siteLogin {min-height:40px;padding:0 18px}
+  .journal-nav a {height:44px;font-size:16px;gap:8px}
+  #siteLogin {min-height:44px;padding:0 18px}
 }
 @media(max-width:374px), (max-height:660px) and (max-width:760px) {
   :root {--journal-height:calc(106px + env(safe-area-inset-top))}
-  .journal-inner {grid-template-rows:44px 48px;row-gap:4px;padding-block:calc(3px + env(safe-area-inset-top)) 6px}
+  .journal-inner {grid-template-rows:44px 50px;row-gap:1px;padding-block:calc(3px + env(safe-area-inset-top)) 6px}
   .journal-nav {gap:8px}
-  .journal-nav a {height:48px;border-radius:13px;font-size:17px;letter-spacing:0;gap:6px;padding:0 4px}
+  .journal-nav a {height:44px;border-radius:13px;font-size:16px;letter-spacing:0;gap:6px;padding:0 4px}
   .journal-nav svg {width:22px;height:22px}
   .journal-nav a:not([aria-current]) {padding-right:16px}
   .journal-nav a:not([aria-current])::after {right:10px;width:6px;height:6px}
@@ -557,12 +530,26 @@ summary.pre-row:active{background:#edf6ff}
   #loginPanel .access-form {margin-top:4px}
 }
 
+.journal-masthead{background:rgb(255 255 255 / 93%);border-color:#dfe3e9}
+.journal-brand{letter-spacing:.015em}
+.journal-brand small{letter-spacing:.31em}
+#siteSession{font-size:13px;gap:4px}
+#siteLogout{display:inline-flex;align-items:center;justify-content:center;font:inherit;min-width:44px;min-height:44px;color:#065eb9}
+#siteLogin{font-size:15px;background:transparent;color:#0061be}
+@media(max-width:760px){
+  .journal-inner{padding:calc(4px + env(safe-area-inset-top)) 0 7px}
+  .journal-nav svg{width:20px;height:20px}
+  .journal-nav a{padding-inline:4px;gap:6px}
+  .journal-brand svg{width:31px;height:31px}
+  .journal-brand small{letter-spacing:.24em}
+}
+
 </style>
 </head>
 <body>
 <header class="journal-masthead">
   <div class="journal-inner">
-    <a class="journal-brand" href="index.html?v=nav3" aria-label="菡洁真诚日记全赛事调查解析">
+    <a class="journal-brand" href="index.html?v=nav4" aria-label="菡洁真诚日记全赛事调查解析">
       <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
         <circle cx="20" cy="22" r="16" stroke="#0864cc" stroke-width="2.2"/>
         <path d="M21 14l7 5-3 8H16l-3-8 8-5zm0 0V7m7 12 7-2M13 19l-8-2m11 10-5 7m14-7 5 7" stroke="#0864cc" stroke-width="2.1" stroke-linejoin="round"/>
@@ -571,14 +558,14 @@ summary.pre-row:active{background:#edf6ff}
       <span>菡洁真诚日记<small>全赛事调查解析</small></span>
     </a>
     <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-scan" href="index.html?v=nav3" aria-current="page">
+      <a class="journal-scan" href="index.html?v=nav4" aria-current="page">
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true">
           <rect x="1.75" y="4.5" width="24.5" height="19" rx="3.25"/>
           <path d="M14 4.5v19M2 10h4v8H2m24-8h-4v8h4"/>
           <circle cx="14" cy="14" r="4.15"/>
         </svg>全赛事调查
       </a>
-      <a class="journal-board" href="reviews.html?v=nav3" >
+      <a class="journal-board" href="reviews.html?v=nav4" >
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
           <path d="M6.5 3.5h15v5.8c0 5.5-3.3 9.2-7.5 9.2s-7.5-3.7-7.5-9.2zM6.5 6H2c0 5 2.1 8 6.2 8.5M21.5 6H26c0 5-2.1 8-6.2 8.5M14 18.5v4.75M9 25h10M11.5 24l2.5-1 2.5 1"/>
           <path d="m14 6.5 1.35 2.7 3 .45-2.18 2.1.5 3-2.67-1.4-2.67 1.4.5-3-2.18-2.1 3-.45z" fill="currentColor" stroke="none"/>
@@ -588,7 +575,7 @@ summary.pre-row:active{background:#edf6ff}
     <div class="journal-tools">
       <button type="button" id="siteLogin" aria-haspopup="dialog" aria-controls="loginPanel">登录</button>
       <span id="siteSession" role="status" hidden>
-        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8.5" fill="#138a62"/><path d="m5.2 9 2.5 2.5 5.2-5.25" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>已登录
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8.5" fill="#138a62"/><path d="m5.2 9 2.5 2.5 5.2-5.25" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>已登录 <button type="button" id="siteLogout">退出</button>
       </span>
     </div>
   </div>
@@ -625,7 +612,7 @@ summary.pre-row:active{background:#edf6ff}
     <div id="agenda"></div>
     <p id="sourceTime"></p>
   </section>
-  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav2">查看龙虎榜 <i class="arrow"></i></a></div>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav4">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" hidden>
   <h1 class="sr">全赛事调查</h1>
@@ -660,7 +647,7 @@ summary.pre-row:active{background:#edf6ff}
   </article>
 </main>
 <footer>
-  <div><span id="issueFooter"></span><a href="./share.html">分享网站 <span aria-hidden="true">↗</span></a></div>
+  <div><span id="issueFooter"></span><a href="./share.html?from=scan">分享网站 <span aria-hidden="true">↗</span></a></div>
   <details>
     <summary>数据来源与阅读说明</summary>
     <p>每日 11:00 收起上期内容，11:05 起更新当日赛程，赛前调查完成后陆续发布。次日凌晨开球的比赛仍归所属期。时间均为北京时间，预告场次以体彩最新安排为准。</p>
@@ -773,6 +760,13 @@ function bindAccessForm(afterUnlock){
     const token=saved();
     if(token)login(token);
   }
+  document.getElementById('siteLogout').onclick=()=>{
+    reset();
+    storeKey(null);
+    showState(false);
+    lock();
+    toggle.focus({preventScroll:true});
+  };
   toggle.onclick=openSiteLogin;
   document.getElementById('closeLogin').onclick=reset;
   panel.oncancel=e=>{e.preventDefault();reset()};
@@ -821,11 +815,31 @@ const coldGate=()=>filter==='cold'&&!unlocked;
 const positionByList=new Map();
 const picker=el('picker');
 const listKey=()=>activeDay+filter;
+function startOfGame(g){
+ const month=g.at.slice(0,2);
+ const year=Number(activeDay.slice(0,4))+(activeDay.slice(5,7)==='12'&&month==='01'?1:0);
+ return Date.parse(year+'-'+g.at.slice(0,5).replace('/','-')+'T'+g.at.slice(6,11)+':00+08:00');
+}
+function firstUpcoming(){
+ return (day().games.find(g=>startOfGame(g)>Date.now())||day().games[0])?.num;
+}
+function elapsed(g){return startOfGame(g)<=Date.now()}
+function refreshGameTimes(){
+ if(!day() || !current() || coldGate())return;
+ for(const list of [el('matches'),el('choices')]){
+   for(const btn of list.querySelectorAll('[data-game]')){
+     const game=games[Number(btn.dataset.game)];
+     if(game)btn.classList.toggle('past',elapsed(game));
+   }
+ }
+ const mark=el('gameState');
+ if(mark)mark.hidden=!elapsed(current());
+}
 function readRoute(){
  if(!day())return;
  const params=new URLSearchParams(location.hash.slice(1));
  const previous=params.has('date')&&params.get('date')!==activeDay;
- savedGame=(!previous&&params.get('match'))||day().games[0].num;
+ savedGame=(!previous&&params.get('match'))||firstUpcoming();
  filter=!previous&&params.get('view')==='cold'?'cold':'all';
  setGames(savedGame);
 }
@@ -833,6 +847,7 @@ function renderUrl(){
  const url=new URL(location.href);
  const params=new URLSearchParams({date:activeDay});
  if(!coldGate())params.set('match',current().num);
+ else if(savedGame)params.set('match',savedGame);
  if(filter==='cold')params.set('view','cold');
  url.hash=params;
  if(location.href!==url.href)history.replaceState(null,'',url);
@@ -884,8 +899,8 @@ function fixtureRows(){
    const p=entry(g);
    const detail=filter==='cold'?`<strong>${coldTag(p)} · ${odds(p.upset?.price??p.draw.odds)}</strong>`:escapeText(g.league);
    const time=(g.at.slice(3,5)===activeDay.slice(-2)?'':'次日 ')+g.at.slice(6);
-   return `<button data-game="${i}" aria-pressed="${i===index}" class="fixture">
-     <span class="line"><b>${g.num}</b><span>${detail}</span><time>${time}</time></span>
+   return `<button data-game="${i}" aria-pressed="${i===index}" class="fixture${elapsed(g)?' past':''}">
+     <span class="line"><b>${g.num}</b><span>${detail}</span><time><span class="elapsed-label">已到开球时间 · </span>${time}</time></span>
      <span class="pair">${escapeText(g.home)} <i>vs</i> ${escapeText(g.away)}</span></button>`;
  }).join('');
 }
@@ -931,6 +946,7 @@ function scoreboard(g){
  const team=(name,role)=>`<div><small>${role}</small><strong class="${name.length>6?'long':''}">${escapeText(name)}</strong></div>`;
  return `<div class="meta"><b>${escapeText(g.league)}</b><span>${g.at} 开球</span>${g.neutral?'<span>中立场</span>':''}
    ${g.result?'<button id="result">查赛果</button>':''}</div>
+  <p id="gameState" ${elapsed(g)?'':'hidden'}>已到计划开球时间 · 赛前存档</p>
   <div class="teams">${team(g.home,'主队')}<em id="versus">VS</em>${team(g.away,'客队')}</div>
   ${market?`<div class="market">${market}</div><div class="scale" aria-hidden="true">${scale}</div>`:''}
   <div class="market-info">${market?name:'未开售'} <span>体彩报价 · ${g.stamp}</span></div>`;
@@ -977,6 +993,9 @@ function callout(tag,name,price,info,tone){
 function decision(g,p,cold){
  if(!cold){
    const info=p.quoteName.replace('普通胜平负 · ','').replace(' ＋ ','＋');
+   if(!p.price && p.quoteName.includes('普通胜平负未开售')){
+     return callout('仅作判断','普通'+labels[p.main],'','普通胜平负未开售，与上方让球玩法不同','research');
+   }
    return callout('赛前判断',labels[p.main],p.price,info+(+p.price>0&&+p.price<1?' · 仅作判断':''),'');
  }
  const u=p.upset,d=p.draw;
@@ -986,8 +1005,13 @@ function related(g,p,cold){
  if(!isCold(g))return '';
  if(!cold)return `<button class="other-view" data-view="cold"><span>冷门高赔</span>
   <b>${escapeText(coldName(p))}　${odds(p.upset?.price??p.draw.odds)}</b><i class="arrow"></i></button>`;
- const different=p.upset && p.main!==p.upset.code && p.main!=='D';
- const text=different?'两种判断仅平局重合':(p.upset&&p.draw?'普通平局 '+odds(p.draw.odds):'查看主判断');
+ let text='查看主判断';
+ if(p.upset){
+   const common=[...p.main].filter(code=>p.upset.code.includes(code));
+   if(!common.length)text='两项方向相反，没有重合';
+   else if(p.main===p.upset.code)text='与主判断一致';
+   else text='仅'+common.map(code=>labels[code]).join('、')+'重合';
+ }
  return `<button class="other-view main-view" data-view="all"><span>主判断 · ${labels[p.main]}</span><b>${text}</b><i class="arrow"></i></button>`;
 }
 function fullDetails(g,p,cold){
@@ -1048,17 +1072,20 @@ function changeFilter(kind,match){
  setGames(match||(kind==='all'?savedGame:null));
  topView();
 }
-function lock(){
+function lock(event){
+ const previous=event?.type==='pagehide'?{url:location.href,state:history.state}:null;
  closePicker();
  el('gate').textContent='';
  positionByList.clear();
  const num=filter==='all'?current()?.num:savedGame;
  unlocked=null;filter='all';
  if(day())setGames(num);
+ if(previous)history.replaceState(previous.state,'',previous.url);
 }
+addEventListener('pageshow',event=>{if(event.persisted && day())readRoute()});
 bindAccessForm(data=>{
  if(!day()){unlocked=data;return}
- const num=filter==='all'?current().num:null;
+ const num=filter==='all'?current()?.num:(current()?.num||savedGame);
  unlocked=data;
  setGames(num);topView();
 });
@@ -1090,6 +1117,11 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('hashchange',()=>{closePicker();readRoute()});
 addEventListener('pagehide',lock);
+if(typeof window.setInterval==='function'){
+  window.setInterval(refreshGameTimes,10000);
+  addEventListener('focus',refreshGameTimes);
+  document.addEventListener('visibilitychange',refreshGameTimes);
+}
 
 // Beijing time. Retire the old issue at 11:00 and open the new one at 11:05.
 const fixtures=JSON.parse(el('fixture-data').textContent);
