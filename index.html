@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
-<meta name="description" content="北京时间每日早上6点切换当期赛程。逐场查看赛前看点、关键判断、反证和冷门高赔。">
+<meta name="description" content="北京时间每日 11:05 起更新赛程。逐场查看赛前看点、关键判断、反证和冷门高赔。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2042%2042%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2222%22%20r%3D%2216%22%20stroke%3D%22%230864cc%22%20stroke-width%3D%222.2%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M21%2014l7%205-3%208H16l-3-8%208-5zm0%200V7m7%2012%207-2M13%2019l-8-2m11%2010-5%207m14-7%205%207%22%20stroke%3D%22%230864cc%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%229%22%20r%3D%226%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20fill%3D%22%2344bada%22/%3E%0A%20%20%20%20%20%20%3C/svg%3E">
 <title>菡洁真诚日记全赛事调查解析</title>
 <style>
@@ -290,6 +290,8 @@ body:has(#picker[open]){overflow:hidden}
 #morningState i{flex:0 0 8px;height:8px;border-radius:50%;background:#087ae5;margin-left:3px;box-shadow:0 0 0 4px #0070e51a;animation:breathe 2.8s ease-out infinite}
 @keyframes breathe{0%,100%{box-shadow:0 0 0 3px #0070e525}60%{box-shadow:0 0 0 7px #0070e505}}
 #pendingHelp{padding:36px 24px;text-align:center;color:#475469}
+#pendingText{margin:0;font-size:15px;line-height:1.6;text-wrap:balance}
+#morningState,#issueStamp{font-variant-numeric:tabular-nums}
 #pendingHelp a{margin-top:14px;display:inline-flex;align-items:center;min-height:44px;gap:8px;background:#ebf5ff;padding-inline:19px;border-radius:14px;font-weight:600}
 .slate-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 13px}
 .slate-head h2{font-size:21px;line-height:1.3;letter-spacing:-.02em}
@@ -560,7 +562,7 @@ summary.pre-row:active{background:#edf6ff}
 <body>
 <header class="journal-masthead">
   <div class="journal-inner">
-    <a class="journal-brand" href="index.html?v=nav2" aria-label="菡洁真诚日记全赛事调查解析">
+    <a class="journal-brand" href="index.html?v=nav3" aria-label="菡洁真诚日记全赛事调查解析">
       <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
         <circle cx="20" cy="22" r="16" stroke="#0864cc" stroke-width="2.2"/>
         <path d="M21 14l7 5-3 8H16l-3-8 8-5zm0 0V7m7 12 7-2M13 19l-8-2m11 10-5 7m14-7 5 7" stroke="#0864cc" stroke-width="2.1" stroke-linejoin="round"/>
@@ -569,14 +571,14 @@ summary.pre-row:active{background:#edf6ff}
       <span>菡洁真诚日记<small>全赛事调查解析</small></span>
     </a>
     <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-scan" href="index.html?v=nav2" aria-current="page">
+      <a class="journal-scan" href="index.html?v=nav3" aria-current="page">
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true">
           <rect x="1.75" y="4.5" width="24.5" height="19" rx="3.25"/>
           <path d="M14 4.5v19M2 10h4v8H2m24-8h-4v8h4"/>
           <circle cx="14" cy="14" r="4.15"/>
         </svg>全赛事调查
       </a>
-      <a class="journal-board" href="reviews.html?v=nav2" >
+      <a class="journal-board" href="reviews.html?v=nav3" >
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
           <path d="M6.5 3.5h15v5.8c0 5.5-3.3 9.2-7.5 9.2s-7.5-3.7-7.5-9.2zM6.5 6H2c0 5 2.1 8 6.2 8.5M21.5 6H26c0 5-2.1 8-6.2 8.5M14 18.5v4.75M9 25h10M11.5 24l2.5-1 2.5 1"/>
           <path d="m14 6.5 1.35 2.7 3 .45-2.18 2.1.5 3-2.67-1.4-2.67 1.4.5-3-2.18-2.1 3-.45z" fill="currentColor" stroke="none"/>
@@ -623,7 +625,7 @@ summary.pre-row:active{background:#edf6ff}
     <div id="agenda"></div>
     <p id="sourceTime"></p>
   </section>
-  <div id="pendingHelp" hidden><p>赛程确认后会自动显示在这里。</p><a href="reviews.html?v=nav2">查看龙虎榜 <i class="arrow"></i></a></div>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav2">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" hidden>
   <h1 class="sr">全赛事调查</h1>
@@ -661,7 +663,7 @@ summary.pre-row:active{background:#edf6ff}
   <div><span id="issueFooter"></span><a href="./share.html">分享网站 <span aria-hidden="true">↗</span></a></div>
   <details>
     <summary>数据来源与阅读说明</summary>
-    <p>每天早上 6 点按竞彩业务日切换。次日凌晨开球的比赛仍归所属期。时间均为北京时间，预告场次以体彩最新安排为准。</p>
+    <p>每日 11:00 收起上期内容，11:05 起更新当日赛程，赛前调查完成后陆续发布。次日凌晨开球的比赛仍归所属期。时间均为北京时间，预告场次以体彩最新安排为准。</p>
     <p>赔率取自中国体彩赛前快照。三项色条按对应赔率的倒数占比绘制，反映当时的定价，不能当作真实概率。普通胜平负未开售时，显示带主队让球数的让球胜平负。双选综合价按两项赔率倒数之和取倒数。</p>
     <p>主客数据来自该期核过的赛事记录，列出比赛范围与样本场次。杯赛可能借用联赛作背景，两队比赛范围不同时不可直接对比。赛果按主队在前列示。</p>
     <p>冷门高赔汇总当期单列的冷门方向，以及赛前选出的高赔平局、让平。每场仅列一次。不同玩法各自成立的条件可能不同。研究仅供参考。</p>
@@ -1055,7 +1057,7 @@ function lock(){
  if(day())setGames(num);
 }
 bindAccessForm(data=>{
- if(!day())return;
+ if(!day()){unlocked=data;return}
  const num=filter==='all'?current().num:null;
  unlocked=data;
  setGames(num);topView();
@@ -1089,10 +1091,17 @@ document.addEventListener('keydown',e=>{
 addEventListener('hashchange',()=>{closePicker();readRoute()});
 addEventListener('pagehide',lock);
 
-// The journal rolls over at 06:00 Beijing time, including an already open tab.
+// Beijing time. Retire the old issue at 11:00 and open the new one at 11:05.
 const fixtures=JSON.parse(el('fixture-data').textContent);
 function businessDay(now=Date.now()){
- return new Date(now+(8-6)*3600000).toISOString().slice(0,10);
+ return new Date(now+(8-11)*3600000).toISOString().slice(0,10);
+}
+function issueClock(now=Date.now()){
+ const ms=(now+8*3600000)%86400000;
+ const retire=11*3600000,open=retire+5*60000;
+ const previous=ms<retire,changeover=!previous&&ms<open;
+ const wait=(previous?retire:changeover?open:86400000)-ms;
+ return {date:businessDay(now),previous,changeover,wait};
 }
 function dayText(key){
  const d=new Date(key+'T00:00:00Z');
@@ -1127,29 +1136,35 @@ function agendaRow(g){
  if(!facts)return '<div class="pre-row">'+row+'</div>';
  return '<details class="forecast" data-fixture="'+g.num.slice(-3)+'"><summary class="pre-row">'+row+'<i class="arrow"></i></summary><div class="pre-data">'+facts+'</div></details>';
 }
-function showAgenda(){
- const slate=fixtures.days[activeDay], upcoming=slate?.games||[];
- const previous=new Date(Date.now()+8*3600000).toISOString().slice(0,10)!==activeDay;
- el('morningDate').textContent=dayText(activeDay);
+function showAgenda({date,previous,changeover}){
+ const slate=changeover?null:fixtures.days[date], upcoming=slate?.games||[];
+ el('morningDate').textContent=dayText(date);
  el('morningTitle').textContent=previous?'上期赛程':'今日赛程';
  el('morningTotals').innerHTML=upcoming.length?'<b>'+upcoming.length+'</b> 场比赛<span></span><b>'+new Set(upcoming.map(g=>g.league)).size+'</b> 项赛事':'';
- el('morningState').querySelector('span').textContent=previous?'每日 06:00 切换新一期':upcoming.length?'赛前调查待发布，分析完成后自动更新':'正在等待今日赛程';
+ const status=el('morningState').querySelector('span');
+ if(previous)status.textContent='11:05 起更新下一期赛程';
+ else if(changeover)status.textContent='11:05 起更新今日赛程';
+ else status.textContent=upcoming.length?'赛前调查完成后，本页自动更新':'等待赛程确认';
+ el('pendingText').textContent=previous||changeover?'新一期赛程将自动显示，无需刷新。':'赛程确认后，本页将自动更新。';
  el('agenda').innerHTML=upcoming.map(agendaRow).join('');
  el('sourceTime').textContent=upcoming.length?'赛程来源　中国体育彩票 · '+slate.stamp.slice(5).replace("-","/")+' 更新':'';
  el('slate').hidden=!upcoming.length;
  el('pendingHelp').hidden=!!upcoming.length;
- el('issueFooter').textContent=activeDay+' · 北京时间';
+ el('issueFooter').textContent=date+' · 北京时间';
  el('morning').hidden=false;
 }
 function redrawDay(){
- const fresh=businessDay();
+ const clock=issueClock();
+ // No archive key during the gap, even when a new analysis is already embedded.
+ const fresh=clock.changeover?clock.date+'-changeover':clock.date;
  if(fresh!==activeDay){
    const changed=!!activeDay;
    closePicker();
    activeDay=fresh;
-   games=[];index=0;unlocked=null;savedGame='';filter='all';
+   games=[];index=0;savedGame='';filter='all';
+   unlocked=unlocked?.[clock.date]?{[clock.date]:unlocked[clock.date]}:null;
    positionByList.clear();
-   for(const id of ['matches','choices','copy','hero','gate','source','agenda'])el(id).replaceChildren();
+   for(const id of ['matches','choices','copy','hero','gate','source','agenda','issueStamp','position','pickerTitle','dayLabel','total','coldCount'])el(id).replaceChildren();
    el('published').hidden=true;
    el('morning').hidden=true;
    if(day()){
@@ -1157,18 +1172,17 @@ function redrawDay(){
      readRoute();
    }else{
      if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-     showAgenda();
+     showAgenda(clock);
    }
    if(changed)topView();
  }
- const past=new Date(Date.now()+8*3600000).toISOString().slice(0,10)!==activeDay;
  if(day()){
-   el('issueStamp').textContent=dayText(activeDay)+(past?'　上期分析 · 06:00 更新赛程':'　赛前分析已发布');
- }else if(past && el('morningTitle').textContent==='今日赛程')showAgenda();
+   el('issueStamp').textContent=dayText(activeDay)+(clock.previous?'　上期分析 · 11:05 起更新赛程':'　赛前分析已发布');
+ }else if(clock.previous && el('morningTitle').textContent==='今日赛程')showAgenda(clock);
 }
 let probing=false,lastProbe=0,clockTimer;
 async function checkNewIssue(){
- if(document.hidden||probing||day()||!/^https?:$/.test(location.protocol)||el('loginPanel').open)return;
+ if(document.hidden||probing||day()||activeDay!==businessDay()||!/^https?:$/.test(location.protocol)||el('loginPanel').open)return;
  const stamp=Date.now();
  if(lastProbe && stamp-lastProbe<45000)return;
  lastProbe=stamp;probing=true;
@@ -1194,15 +1208,13 @@ async function checkNewIssue(){
  finally{probing=false;clearTimeout(limit)}
 }
 function refreshIssue(){
- const was=activeDay;
+ const was=activeDay,started=Date.now();
  redrawDay();
  if(was!==activeDay)lastProbe=0;
  checkNewIssue();
  clearTimeout(clockTimer);
- const now=Date.now(),shifted=now+2*3600000;
- const toSix=86400000-(shifted%86400000);
- const toMidnight=86400000-((now+8*3600000)%86400000);
- clockTimer=setTimeout(refreshIssue,Math.min(toSix,toMidnight,day()?300000:60000));
+ const delay=Math.min(issueClock(started).wait,day()?300000:60000);
+ clockTimer=setTimeout(refreshIssue,Math.max(0,started+delay-Date.now()));
 }
 for(const signal of ['focus','pageshow','online'])addEventListener(signal,refreshIssue);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshIssue()});
