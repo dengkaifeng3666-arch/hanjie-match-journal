@@ -552,6 +552,30 @@ summary.pre-row:active{background:#edf6ff}
   .journal-brand small{letter-spacing:.24em}
 }
 
+#browserHint:not([hidden]){
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:1px 8px;
+  max-width:680px;
+  margin:10px auto;
+  padding:12px 16px;
+  font:500 15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  color:#264261;
+  background:#e7f2ff;
+  border-radius:16px
+}
+#browserHint strong{color:#0058b6;font-weight:650;font-size:17px}
+#browserHint button{
+  grid-column:2;grid-row:1/3;
+  min-height:44px;border:0;background:white;border-radius:24px;
+  color:#0058b6;padding:0 14px;font:inherit;cursor:pointer
+}
+#browserHint input,#browserHint [role=status]:not(:empty){grid-column:1/-1;margin-top:8px}
+#browserHint input{font:inherit;font-size:16px;width:100%;min-width:0;border-radius:8px;color:#1d1d1f;background:white;border:1px solid #b0bfd1;padding:8px}
+#browserHint [role=status]:empty{display:none}
+@media(max-width:710px){#browserHint:not([hidden]){margin-inline:3%}}
+
 </style>
 </head>
 <body>
@@ -588,6 +612,13 @@ summary.pre-row:active{background:#edf6ff}
     </div>
   </div>
 </header>
+<div id="browserHint" hidden>
+  <strong>请用手机浏览器打开</strong>
+  <span>可复制链接后粘贴访问</span>
+  <button type="button">复制链接</button>
+  <input aria-label="当前页面链接" readonly hidden>
+  <span role="status"></span>
+</div>
 <dialog id="loginPanel" aria-labelledby="loginTitle" aria-describedby="loginHint">
   <div class="login-line">
     <h2 id="loginTitle">网站登录</h2>
@@ -655,7 +686,7 @@ summary.pre-row:active{background:#edf6ff}
   </article>
 </main>
 <footer>
-  <div><span id="issueFooter"></span><a href="./share.html?from=scan">分享网站 <span aria-hidden="true">↗</span></a></div>
+  <div><span id="issueFooter"></span><a href="./share.html?from=scan&amp;v=ccb07190">分享网站 <span aria-hidden="true">↗</span></a></div>
   <details>
     <summary>数据来源与阅读说明</summary>
     <p>每日 11:00 收起上期内容，11:05 起更新当日赛程，赛前调查完成后陆续发布。次日凌晨开球的比赛仍归所属期。时间均为北京时间，预告场次以体彩最新安排为准。</p>
@@ -680,6 +711,23 @@ function openSiteLogin(){
   }
 }
 function bindAccessForm(afterUnlock){
+  if(/MicroMessenger/i.test(navigator.userAgent)){
+    const hint=document.getElementById('browserHint');
+    const url=location.origin+location.pathname;
+    const field=hint.querySelector('input'),status=hint.querySelector('[role=status]');
+    hint.hidden=false;
+    hint.querySelector('button').onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(url);
+        field.hidden=true;
+        status.textContent='已复制，请粘贴到手机浏览器打开';
+      }catch{
+        field.value=url;field.hidden=false;field.focus();field.select();
+        field.setSelectionRange(0,url.length);
+        status.textContent='请长按链接复制，粘贴到手机浏览器打开';
+      }
+    };
+  }
   const panel=document.getElementById('loginPanel'),toggle=document.getElementById('siteLogin');
   const form=panel.querySelector('form'),input=form.querySelector('input');
   const message=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]');
