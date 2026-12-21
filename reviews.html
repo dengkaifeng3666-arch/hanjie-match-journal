@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="board-version" content="2026-12-21.1797836149667.5d6f78c97ed705a6">
+<meta name="board-version" content="2026-12-21.1797836376328.e38186f1e4d87b8e">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -28,7 +28,10 @@
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
-  background:#f6f8fb;
+  background:
+    radial-gradient(ellipse at 38% 42%,#dbedff6e,transparent 58%),
+    radial-gradient(ellipse at 74% 65%,#eeedff85,transparent 66%),
+    #fafbfd;
 }
 .orb-viewport::-webkit-scrollbar {display:none}
 .orb-space {position: relative; height: 100%; pointer-events: none}
@@ -56,21 +59,66 @@
   box-sizing: border-box;
   white-space: nowrap;
   line-height: 1.2;
-  color:#1d1d1f;
-  border-radius:50%;
-  pointer-events:none;
-  background:#fff;
-  border:1px solid #dee5ee;
-  box-shadow:0 3px 10px #22395309;
+  color: var(--orb-ink);
+  border: 1px solid rgb(var(--orb-rgb) / .38);
+  border-radius: 50%;
+  pointer-events: none;
+  isolation: isolate;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 33% 14%,#ffffffcf 0,transparent 32%),
+    radial-gradient(ellipse at 50% 93%,#ffffff99,transparent 24%),
+    radial-gradient(circle at 44% 38%,rgb(var(--orb-rgb) / .09) 13%,rgb(var(--orb-rgb) / .32) 60%,rgb(var(--orb-rgb) / .56) 85%),
+    #fff;
+  box-shadow:
+    0 7px 15px -6px rgb(var(--orb-rgb) / .33),
+    inset 0 2px 3px #fffffffa,
+    inset 0 -1px 3px #ffffffdc,
+    inset 0 0 calc(var(--orb-size)*.1) rgb(var(--orb-rgb) / .3);
+}
+.orb-face::before {
+  content: "";
+  position: absolute;
+  inset: 5% 12% 63%;
+  border-radius: 50%;
+  background: linear-gradient(163deg,#fffd 0%,#fff3 42%,transparent 64%);
+  transform: rotate(-9deg);
+  pointer-events: none;
+  z-index: -1;
+}
+.orb-face::after {
+  content: "";
+  position: absolute;
+  inset: 3% 4%;
+  border-radius: 50%;
+  border-bottom: 1px solid #ffffffb3;
+  pointer-events: none;
+  z-index: -1;
+}
+.orb-blue {
+  --orb-ink:#fff;
+  --orb-rgb:0 99 232;
 }
 .orb-blue .orb-face {
-  color:white;
-  border:0;
-  background:linear-gradient(145deg,#0873db,#0055b3);
-  box-shadow:0 6px 15px #125cb424;
+  background:
+    radial-gradient(ellipse at 35% 0%,#b0eeffba,transparent 41%),
+    radial-gradient(ellipse at 60% 110%,#31cdff 0%,transparent 46%),
+    linear-gradient(145deg,#3477f7 12%,#0664e1 48%,#0445bd 91%);
+  box-shadow:
+    0 12px 26px -10px #155fdf93,
+    inset 0 2px 3px #fff9,
+    inset 0 -2px 6px #ffffffad,
+    inset 0 0 12px #217bea;
+  text-shadow: 0 1px 5px #0451b982;
 }
-.orb-dot:not(.orb-blue) .orb-first {max-width:88%;color:#506075;letter-spacing:0;font-size:11px}
-.orb-dot:not(.orb-blue) .orb-record {color:#005cb6}
+.orb-blue .orb-face::before {opacity:.52}
+.orb-mint {--orb-ink:#104d43; --orb-rgb:26 196 148}
+.orb-violet {--orb-ink:#46227b; --orb-rgb:147 96 239}
+.orb-rose {--orb-ink:#862e4b; --orb-rgb:255 106 130}
+.orb-sky {--orb-ink:#164779; --orb-rgb:76 160 242}
+.orb-aqua {--orb-ink:#0a5163; --orb-rgb:11 191 215}
+.orb-peach {--orb-ink:#813d1c; --orb-rgb:255 149 87}
+.orb-lilac {--orb-ink:#46387b; --orb-rgb:125 126 246}
 .orb-face > span {
   display:block;
   overflow:hidden;
@@ -135,9 +183,14 @@
 @media(hover:hover) {
   .orb-field .orb-arrow:not(:disabled):hover::before {background:#dcecff}
   .orb-field .orb-home:not(:disabled):hover {text-decoration:underline}
-  .orb-field .orb-dot:hover .orb-face {border-color:#85bfff}
+  .orb-field .orb-dot:hover {color: var(--orb-ink)}
 }
 @media(prefers-reduced-motion:no-preference) {
+  .orb-visible .orb-face {animation:orb-float var(--float-period) ease-in-out var(--float-delay) infinite}
+  .orb-dot:nth-child(even) {--drift:-1.25px}
+  .orb-dot:nth-child(odd) {--drift:1.25px}
+  .orb-blue.orb-dot {--drift:0px}
+  .orb-viewport:is(:active,.orb-scrolling,.orb-dragging,.orb-touching) .orb-face {animation-play-state:paused}
   .orb-face {transition:scale .22s ease}
   .orb-dot:active .orb-face {scale:.97}
   .orb-dot:focus-visible .orb-face {animation-play-state:paused}
@@ -145,10 +198,17 @@
     .orb-viewport:not(.orb-dragging) .orb-dot:hover .orb-face {scale:1.025;animation-play-state:paused}
   }
 }
+@keyframes orb-float {
+  0%,100% {transform:translate3d(var(--drift),-4.25px,0)}
+  50% {transform:translate3d(calc(-1 * var(--drift)),4.25px,0)}
+}
 @media(max-width:760px) {
-  .orb-viewport {height:clamp(254px,69vw,300px);border-radius:16px}
+  .orb-viewport {height:clamp(284px,calc(510px - 56vw),332px);border-radius:16px}
   .orb-controls {height:48px}
 }
+
+.orb-dot:not(.orb-blue) .orb-first {max-width:88%;font-size:11px;letter-spacing:0}
+.orb-viewport.orb-touching .orb-face,.orb-dot:focus-visible .orb-face {animation-play-state:paused}
 
 .journal-slip {
   margin-block: 16px;
@@ -319,16 +379,25 @@ main {padding:0 0 35px}
 footer {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 0 max(20px,env(safe-area-inset-bottom));border-top:1px solid #dce0e6;color:var(--soft);font-size:13px}
 footer a {padding:12px 0}
 .board-heading,.filter-line,.list-heading,.profile-head,.line,.detail-title {display:flex;align-items:center;justify-content:space-between;gap:10px}
-.board-heading {padding-top:clamp(18px,3vw,36px)}
-.actions,.sports {display:flex;align-items:center;gap:16px}
-.actions button,#searchOpen,#searchClose,#back,.return {min-height:44px;color:var(--blue);font-size:15px;font-weight:550}
-#today {padding-inline:15px;border-radius:24px;color:white;background:var(--blue);white-space:nowrap}
-#today[aria-expanded=true] {background:#deebfc;color:#065bad}
-#todayPanel {margin-bottom:16px;padding:var(--gutter)}
-#todayModes {max-width:410px;margin-bottom:12px}
+.board-heading {padding:clamp(14px,2.2vw,26px) 0 12px}
+.sports {display:flex;align-items:center;gap:16px}
+#today,#rule,#searchOpen,#searchClose,#back,.return {min-height:44px;color:var(--blue);font-size:15px;font-weight:550}
+#todayHub {padding:18px var(--gutter) 8px;scroll-margin-top:calc(var(--journal-height) + 8px)}
+.today-head {position:relative}
+#todayTitle {font-size:clamp(20px,2.25vw,27px);line-height:1.35;letter-spacing:-.02em}
+#todayTitle span {white-space:nowrap;font-weight:600;color:var(--blue)}
+#todayTitle b {font-weight:680}
+#today {position:absolute;right:0;top:3px;padding:0 19px;background:var(--blue);border-radius:28px;color:white;white-space:nowrap}
+#today::after {display:inline-block;content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:rotate(45deg);margin:0 1px 3px 10px}
+#today[aria-expanded=true] {background:#e8f2ff;color:#005dbf}
+#today[aria-expanded=true]::after {transform:rotate(225deg);margin-bottom:0}
+#todayPanel {padding:14px 0 10px;border-top:1px solid var(--line)}
+#todayModes {width:min(100%,430px)}
 #todayModes button {font-size:15px;min-height:44px}
 #todayModes button[aria-pressed=true] {color:var(--blue)}
-#todayModes span {margin-left:2px;font-size:14px;font-variant-numeric:tabular-nums}
+#todayModes span {margin-left:3px;font-variant-numeric:tabular-nums}
+.today-action {display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;color:var(--blue)}
+#todayList button span:first-child {min-width:0}
 #todayList {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));max-height:44vh;overflow-y:auto;gap:8px;margin-top:14px}
 #todayList button {background:#f4f7fc;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border-radius:12px;padding:10px 16px 10px 13px;overflow-wrap:anywhere}
 #todayList button:focus-visible {outline-offset:-2px}
@@ -336,14 +405,19 @@ footer a {padding:12px 0}
 #todayList small {display:block;font-size:12px;color:var(--soft)}
 #todayList i {flex-shrink:0}
 #loading {padding:24px 0}
-.board-meta,.sheet-summary {display:flex;align-items:center;gap:10px;justify-content:space-between;margin:3px 0 10px}
+.sheet-summary {display:flex;align-items:center;gap:10px;justify-content:space-between;margin:3px 0 10px}
 .refresh-data {color:var(--blue);background:#e8f1ff;border-radius:14px;padding:8px 12px;min-height:42px;font-size:14px;font-weight:550;white-space:nowrap;margin-left:auto}
 .refresh-data::before {content:"↻";display:inline-block;font-size:18px;line-height:1;vertical-align:-1px;margin-right:5px}
 .refresh-data:active {background:#d6e7ff}
-#saleNotice {color:var(--soft);margin-bottom:10px;font-size:14px}
-#updateHub {position:relative;margin:0 0 14px;padding:12px var(--gutter) 4px;border-radius:18px}
-#pendingNotice {line-height:1.6;font-size:14px;color:#47566c;padding-bottom:8px;border-bottom:1px solid #e9eef5}
-#pendingNotice::before {content:"";display:inline-block;background:#1472d1;width:7px;height:7px;border-radius:50%;margin:0 9px 2px 3px;box-shadow:0 0 0 3px #e4f2ff}
+#saleNotice,#pendingNotice {font-size:14px;line-height:1.55;color:#545a66;margin-bottom:10px}
+#updateHub {margin:10px 0 0}
+#updateHub .quick-tools button {background:white;color:#075eae;box-shadow:0 2px 6px #18295304}
+#updateHub .quick-tools button[aria-expanded=true] {background:#e1efff;color:#004d9e}
+#following {margin-top:10px;border-radius:18px;background:white;padding:6px var(--gutter)}
+.history-head {display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+#dashboard {scroll-margin-top:calc(var(--journal-height) + 8px)}
+#dashboard h2#historyTitle {font-size:clamp(21px,2.3vw,28px)}
+#rule {padding:0 2px}
 #followOpen,#followToggle {display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--blue);min-height:44px;font-size:14px;font-weight:600;white-space:nowrap}
 #followOpen {float:right;position:relative;padding-left:10px;min-height:46px}
 #followOpen::before {content:'☆';font-size:18px;line-height:1}
@@ -357,27 +431,20 @@ footer a {padding:12px 0}
 #followToggle span {color:inherit;font-size:15px}
 #followToggle[aria-pressed=true] {background:#e5f0ff;color:#065ebc}
 #followToggle[aria-pressed=true] svg {fill:currentColor}
-#updateHub .update-time,#matchesFound .update-time {text-align:right}
-#updateHub .update-time small,#matchesFound .update-time small {display:block;white-space:nowrap;font-size:12px}
-#updateHub #pendingCount {color:#4c5b71}
-#updateHub #pendingAction {margin:0}
-#updateHub #pendingAction::after {margin-left:0}
-#updateHub::after {content:'';display:block;clear:both}
-#coverage {color:var(--soft);font-size:14px}
+:is(#updateHub,#pendingList) .update-time {text-align:right}
+:is(#updateHub,#pendingList) .update-time small {display:block;white-space:nowrap;font-size:12px}
+#coverage {color:#555c67;font-size:14px;margin:-5px 0 7px}
 #coverage summary {cursor:pointer;padding-block:7px;list-style:none;width:fit-content;max-width:100%}
 #coverage summary::-webkit-details-marker {display:none}
 #coverage summary::after,.chevron {display:inline-block;width:7px;height:7px;border:solid #939ca9;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
 #coverage summary::after {content:'';margin:0 2px 3px 11px;transform:rotate(135deg)}
 #coverage details[open] summary::after {transform:rotate(-45deg);margin-bottom:0}
-#coverage span {margin-left:13px}
-#coverage summary span {white-space:nowrap}
 #coverage p {padding:6px 0 10px;max-width:800px}
-#updateHub #updates {margin:0;padding:0}
-#updates summary {display:flex;align-items:center;gap:clamp(10px,3vw,25px);font-size:14px;min-height:46px;cursor:pointer;list-style:none;color:#454d5b}
+#todayHub #updates {padding:0;margin:0}
+#todayHub #updates summary {display:flex;align-items:center;gap:0;min-height:44px;width:fit-content;cursor:pointer;list-style:none;font-size:14px;color:#555d69}
 #updates summary::-webkit-details-marker {display:none}
-#updates summary b {font-size:16px;color:var(--blue)}
-#updates summary {width:fit-content}
-#pendingAction {color:var(--blue);margin-left:auto;font-size:13px}
+#todayDate::after {content:'·';padding:0 9px}
+#updates summary b {font-weight:560}
 #pendingAction::after {content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 8px}
 #updates[open] #pendingAction::after {transform:rotate(225deg);margin-bottom:0}
 #pendingNote {font-size:13px;color:var(--soft);padding-bottom:10px}
@@ -401,9 +468,6 @@ footer a {padding:12px 0}
 .sheet-dialog .sheet-date {display:block;margin-top:3px;font-size:13px;font-weight:500;color:#0060b7;white-space:nowrap}
 #sheetStatus.pending,.sheet-dialog .sheet-date.pending,.entry .rank small {color:#435a76}
 @media (max-width:375px) {
-  #updates {padding-inline:10px}
-  #updates summary {gap:8px;font-size:13px}
-  #updates summary b {font-size:14px}
   #pendingAction,:is(#pendingList,#followList) small {font-size:12px}
 }
 .panel {border-radius:var(--radius);background:white;box-shadow:0 2px 6px #18295304,0 8px 24px #18295304}
@@ -520,7 +584,7 @@ footer a {padding:12px 0}
 @media(hover:hover){
   .entry:hover,#matchesFound a:hover {background:#f4f9ff}
   #categories button:hover {border-color:#7eb8f5}
-  .actions button:hover,#searchOpen:hover,footer a:hover {text-decoration:underline}
+  #rule:hover,#searchOpen:hover,footer a:hover {text-decoration:underline}
 }
 @media(max-width:900px){
   .columns,.entry {grid-template-columns:42px minmax(0,1.4fr) 1fr 1fr .9fr 16px;gap:6px}
@@ -529,11 +593,8 @@ footer a {padding:12px 0}
 }
 @media(max-width:760px){
   :root {--journal-width:calc(100% - 24px);--radius:20px}
-  .actions {gap:13px}
-  #today {padding-inline:12px}
   #coverage {font-size:13px}
-  #coverage span {margin-left:8px}
-  .board-meta,.sheet-summary {margin-bottom:8px}
+  .sheet-summary {margin-bottom:8px}
   .refresh-data {font-size:13px;padding:7px 9px}
   #pendingNotice,#saleNotice,#sheetStatus {font-size:13px}
   #wall {padding:12px 6px 0}
@@ -573,12 +634,8 @@ footer a {padding:12px 0}
 }
 @media(max-width:365px){
   #coverage {font-size:12px}
-  #coverage span {margin-left:3px}
   #categories button {font-size:13px;gap:3px}
   #categories small {font-size:11px}
-  .actions {gap:9px}
-  .actions button {font-size:14px}
-  #today {padding-inline:9px}
   #openMaterials {gap:6px;padding:8px 11px;font-size:14px}
   #openMaterials span {font-size:13px}
   .columns,.entry {padding-inline:5px;gap:2px;grid-template-columns:26px minmax(0,1fr) 25% 23% 8px}
@@ -593,11 +650,8 @@ footer a {padding:12px 0}
   .line small {font-size:11px}
 }
 @media(max-width:475px) {
-  #updateHub {padding:10px 12px 2px}
-  #updates summary {gap:9px}
   #followOpen {font-size:13px;padding-left:3px;gap:2px}
   #followOpen::before {font-size:16px}
-  #pendingNotice {font-size:clamp(11px,3.4vw,13px)}
   #matchesFound a {padding-inline:10px;gap:6px}
   #profile .sheet-summary {padding-inline:12px}
   #followToggle {padding-inline:12px}
@@ -607,13 +661,10 @@ footer a {padding:12px 0}
 }
 @media(max-width:365px) {
   #updateHub {padding-inline:8px}
-  #coverage summary span:first-child::before {content:"";display:block}
-  #coverage summary span:first-child {margin:0}
   #coverage summary::after {margin-left:8px}
   #followCount {max-width:26px;overflow:hidden}
   #followOpen::before {display:none}
-  #updates summary {font-size:12px;gap:6px}
-  #updateHub .update-time small,#matchesFound .update-time small {font-size:11px}
+  :is(#updateHub,#pendingList) .update-time small {font-size:11px}
 }
 @media(prefers-reduced-motion:no-preference){
   #profile:not([hidden]),#content .list {animation:enter-view .28s cubic-bezier(.2,.7,.2,1)}
@@ -624,13 +675,13 @@ footer a {padding:12px 0}
 #updateHub {scroll-margin-top:calc(var(--journal-height) + 10px)}
 .quick-tools {display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
 .quick-tools #searchOpen,.quick-tools #followOpen {float:none;display:flex;align-items:center;justify-content:center;border:0;min-height:44px;border-radius:13px;gap:6px;padding:0 5px;font-size:15px;font-weight:550;background:#f5f5f7;color:#242629}
-.quick-tools #searchOpen,.quick-tools #followOpen[aria-expanded=true] {background:#eaf3ff;color:#0059b4}
-#pendingNotice {margin-bottom:9px;font-size:14px;color:#444b54;border:0;padding:0}
-#pendingNotice::before {display:none}
-#updateHub #updates summary {width:100%;justify-content:center;gap:16px;color:#555b64}
-#updateHub.has-query #updates {display:none}
+
 #matchesFound .panel {box-shadow:none;border:0}
-#matchesFound a {padding-inline:4px}
+#matchesFound a {padding-inline:14px}
+.update-time .source-mark {margin-left:5px}
+#todayTitle #openToday {color:inherit;text-align:left;font:inherit;letter-spacing:inherit;padding-block:8px;margin-block:-8px}
+#todayTitle #openToday:disabled {color:inherit;cursor:default}
+#todayTitle #openToday:disabled span {color:#535860}
 #searchClose,.jump-search,#rule,.refresh-data,#top {min-width:44px;min-height:44px}
 .jump-search {color:var(--blue);font-weight:550;font-size:14px}
 #refreshNote {position:fixed;z-index:30;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#25262bf5;color:white;font-size:15px;padding:11px 20px;border-radius:20px;width:max-content;max-width:94vw;pointer-events:none}
@@ -644,10 +695,8 @@ footer a {padding:12px 0}
   .wall-note {font-size:13px}
 }
 @media(max-width:365px){
-  #updateHub #updates summary {gap:8px}
   .quick-tools {gap:5px}
   .quick-tools #searchOpen,.quick-tools #followOpen {font-size:13px}
-  #pendingNotice {font-size:13px}
 }
 
 #todayQuery {appearance:none;background:#f5f5f7;margin-top:10px;font-size:16px;border:1px solid #e4e7ec;border-radius:12px;width:100%;min-height:44px;padding:0 12px}
@@ -667,14 +716,48 @@ footer a {padding:12px 0}
   .columns #top {margin-right:-4px}
   .columns,.entry {grid-template-columns:27px minmax(0,1fr) 24% 24% 10px}
 }
-@media(min-width:880px) {
-  #updateHub {padding-block:16px}
-  .quick-tools {max-width:430px;margin-left:auto}
-  #pendingNotice {position:absolute;top:16px;left:var(--gutter);width:calc(100% - 490px)}
-  #updateHub #updates summary {justify-content:flex-start;min-height:44px}
-  #updateHub:has(.brand-search[hidden]) #updates {margin-top:-21px}
-  #updateHub:has(.brand-search[hidden]) #updates summary {width:fit-content}
-  #updateHub:has(.brand-search[hidden]) #updates:not([open]) {margin-bottom:-12px}
+@media(min-width:880px){
+  #board {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  #board > * {grid-column:1/-1;min-width:0}
+  #board .board-heading {grid-column:1/-1;grid-row:1;min-height:96px;align-items:center;padding-block:20px}
+  #board #updateHub {display:contents}
+  #board #updateHub > :not(.quick-tools) {grid-column:1/-1;min-width:0}
+  #board #searchForm {max-width:760px;width:100%;justify-self:center;margin-block:20px 10px}
+  #board #matchesFound {width:100%;max-width:760px;justify-self:center}
+  #board .quick-tools {grid-column:2;grid-row:1;align-self:center;width:355px;margin-right:139px}
+  #todayTitle {font-size:24px}
+  #today {font-size:16px;min-width:146px;top:9px}
+  #todayHub {padding-top:21px;padding-bottom:13px}
+  #todayQuery {max-width:480px}
+  #todayList {max-height:min(48vh,470px)}
+  #todayPanel:has(#todayModes:not([hidden])) {display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);column-gap:24px;align-items:center}
+  #todayPanel:has(#todayModes:not([hidden])) #todayQuery {max-width:none;margin:0}
+  :is(#todayList,#todayEmpty) {grid-column:1/-1}
+  #followList {overflow:auto}
+  #dashboard {margin-top:5px}
+  #dashboard .history-head {margin-top:21px}
+}
+@media(max-width:600px) {
+  #todayHub {padding:15px 16px 5px;border-radius:19px}
+  #todayHub #updates summary {font-size:13px}
+  #today {padding:0 15px;top:6px;font-size:15px}
+  #todayModes button {font-size:14px}
+  .history-head {margin-top:14px}
+  #coverage {margin:-7px 0 5px;font-size:14px}
+  #wallMode {margin-bottom:8px}
+}
+@media(max-width:365px) {
+  #todayHub {padding-inline:12px}
+  #todayTitle {font-size:17px}
+  #todayHub #updates summary {font-size:12px}
+  #today {font-size:14px;padding-inline:11px;top:4px}
+  #today::after {margin-left:6px}
+  #todayDate::after {padding:0 5px}
+  #todayModes button {font-size:12px}
+  #todayModes span {margin-left:0}
+  #coverage {font-size:12px}
+  #todayList b {font-size:14px}
+  .today-action {font-size:12px}
 }
 
 :root { --journal-height: 72px }
@@ -901,28 +984,23 @@ footer a {padding:12px 0}
   <section id="board">
     <div class="board-heading">
       <h1>龙虎榜</h1>
-      <div class="actions">
-        <button type="button" id="today" aria-expanded="false" aria-controls="todayPanel" hidden>今日推荐</button>
-        <button id="rule" aria-expanded="false" aria-controls="help">排名规则</button>
-      </div>
-    </div>
-    <div class="board-meta">
-      <div id="coverage"></div>
       <button id="refreshData" class="refresh-data" type="button">刷新数据</button>
     </div>
-    <p id="saleNotice" hidden>当前休市，今日原表仅供回看。</p>
-    <section id="todayPanel" class="panel" aria-label="今日推荐" hidden></section>
-    <section id="help" class="panel" hidden>
-      <h2>排名规则</h2>
-      <p><b>综合实力</b>　最近连续记录与最佳段各占一半，比较同赔率档其他产品的命中率，短样本权重较低。近期或参照不足 7 期不排名。</p>
-      <p><b>近期命中</b>　以最新一期为终点，在 7 至 20 期中取命中率最高的一段。同率取较长段，排名同率再看连红。</p>
-      <p><b>连红</b>　连续记录至少 10 期且最后一期命中，按连红期数排名。策略单只排连红。</p>
-      <p><b>近 20 期与长期</b>　分别比较固定 20 期和表内至少 50 期的命中率。未换表的产品保留上期位置，不补记输赢。</p>
-      <p><b>记录来源</b>　成绩按原表统计。「自报」沿用原表说明。「未核」表示暂无可独立核对的整单。有缺口的连黑长度只表示可见下限。</p>
-      <p class="risk-note"><b>风险说明</b>　历史成绩仅供参考，近期连红不代表下期仍会命中。请理性购彩，量力而行。</p>
+    <section id="todayHub" class="panel" aria-label="今日已更新的推荐" hidden>
+      <div class="today-head">
+        <h2 id="todayTitle"><button id="openToday" type="button" aria-expanded="false" aria-controls="todayPanel">今日已更新 <span><b id="updatedCount"></b> 款</span></button></h2>
+        <button type="button" id="today" aria-expanded="false" aria-controls="todayPanel" hidden>查看推荐</button>
+        <details id="updates" hidden>
+          <summary><time id="todayDate"></time><span>待更新 <b id="pendingCount"></b> 款</span><span id="pendingAction" aria-label="查看待更新名单"></span></summary>
+          <p id="pendingNote"></p>
+          <div id="pendingList" aria-label="待更新产品"></div>
+        </details>
+      </div>
+      <p id="pendingNotice" hidden></p>
+      <p id="saleNotice" hidden>已休市，今天的原表仅供回看。</p>
+      <section id="todayPanel" aria-label="今日已更新的推荐列表" hidden></section>
     </section>
-    <section class="panel" id="updateHub" aria-label="今日动态" hidden>
-    <p id="pendingNotice" hidden></p>
+    <section id="updateHub" aria-label="全站查找与关注" hidden>
     <div class="quick-tools"><button type="button" id="searchOpen" aria-expanded="false" aria-controls="searchForm">查找品牌或产品</button>
     <button type="button" id="followOpen" aria-expanded="false" aria-controls="following">我的关注<span id="followCount"></span></button></div>
         <form class="brand-search" role="search" id="searchForm" hidden>
@@ -931,15 +1009,6 @@ footer a {padding:12px 0}
           <small role="status" id="search-count"></small>
         </form>
         <section id="matchesFound" aria-label="全榜搜索结果" hidden></section>
-    <details id="updates" hidden>
-      <summary>
-        <span>今日更新 <b id="updatedCount"></b></span>
-        <span>待更新 <b id="pendingCount"></b></span>
-        <span id="pendingAction" aria-label="查看名单"></span>
-      </summary>
-      <p id="pendingNote"></p>
-      <div id="pendingList" aria-label="待更新产品"></div>
-    </details>
     <section id="following" aria-label="我的关注" hidden>
       <p id="followTip"></p>
       <div id="followList"></div>
@@ -948,19 +1017,34 @@ footer a {padding:12px 0}
     </section>
     <section id="empty" class="panel" hidden><h2>等待同步</h2><p>本期还没有已结算的推荐单。</p></section>
     <p id="loading" class="muted" role="status">正在载入榜单… 如长时间未显示，请<a href="">重新加载</a>。</p>
-    <section id="dashboard" hidden>
+    <section id="dashboard" aria-labelledby="historyTitle" hidden>
+      <div class="history-head">
+        <h2 id="historyTitle">历史综合排名</h2>
+        <button id="rule" aria-expanded="false" aria-controls="help">排名规则</button>
+      </div>
+      <div id="coverage"></div>
+    <section id="help" class="panel" hidden>
+      <h2>排名规则</h2>
+      <p><b>排名范围</b>　全站气泡榜、足球榜和篮球榜均按已结算的历史成绩排名。已更新和未更新的产品都在统计范围内，更新状态不代表成绩。</p>
+      <p><b>综合实力</b>　最近连续记录与最佳段各占一半，比较同赔率档其他产品的命中率，短样本权重较低。近期或参照不足 7 期不排名。</p>
+      <p><b>近期命中</b>　以最新一期为终点，在 7 至 20 期中取命中率最高的一段。同率取较长段，排名同率再看连红。</p>
+      <p><b>连红</b>　连续记录至少 10 期且最后一期命中，按连红期数排名。策略单只排连红。</p>
+      <p><b>近 20 期与长期</b>　分别比较固定 20 期和表内至少 50 期的命中率。未换表的产品保留上期位置，不补记输赢。</p>
+      <p><b>记录来源</b>　成绩按原表统计。「自报」沿用原表说明。「未核」表示暂无可独立核对的整单。有缺口的连黑长度只表示可见下限。</p>
+      <p class="risk-note"><b>风险说明</b>　历史成绩仅供参考，近期连红不代表下期仍会命中。请理性购彩，量力而行。</p>
+    </section>
       <section id="wall" class="panel">
-        <div id="wallMode" class="switch" role="group" aria-label="全站排行"></div>
+        <div id="wallMode" class="switch" role="group" aria-label="全站历史排名"></div>
         <p class="wall-note"></p><div id="bubbleField"></div>
       </section>
-      <section id="filters">
+      <section id="filters" aria-label="足球和篮球历史分类排名">
         <div class="filter-line">
           <div id="sports" class="sports" role="group" aria-label="运动"></div>
           <button class="jump-search" type="button">查找品牌</button>
         </div>
         <div id="facets">
           <div id="categories" role="group" aria-label="推荐单类别"></div>
-          <div id="mode" class="switch" role="group" aria-label="分类排名"></div>
+          <div id="mode" class="switch" role="group" aria-label="历史分类排名"></div>
           <div id="content"></div>
         </div>
       </section>
@@ -1204,6 +1288,7 @@ function mountBubbles(container, items, onSelect) {
   viewport.append(space);
   field.append(viewport, controls);
 
+  const palette = ['blue', 'mint', 'violet', 'rose', 'sky', 'aqua', 'peach', 'lilac'];
   function compactLabel(name) {
     if (name.length <= 6) return name;
     return name.replace(/（(\d+)）/g, '($1)').replace('专业抄底','抄底')
@@ -1217,11 +1302,15 @@ function mountBubbles(container, items, onSelect) {
     const streak = item.win == null ? '' : item.win + '连红';
     const rank = item.rank || i + 1;
     const rankLabel=(item.previous?'上期':'')+'第'+rank+'名';
-    const orb = create('button', i ? 'orb-dot' : 'orb-dot orb-blue');
+    const color = i === 0 ? 'blue' : palette[1 + (i - 1) % (palette.length - 1)];
+    const orb = create('button', 'orb-dot orb-' + color);
     orb.dataset.held=String(!!item.held);
     orb.setAttribute('aria-label', [rankLabel, item.origin||'',item.sport, brand, product, record, streak, item.pending?'等待今日更新':''].filter(Boolean).join('，'));
     orb.title = (item.display_name || brand + ' · ' + product) + ' · '+rankLabel+(item.pending?' · 等待今日更新':'');
     orb.tabIndex = i === 0 ? 0 : -1;
+    const period = 4.2 + (i * 3 % 5) * .17;
+    orb.style.setProperty('--float-period', period + 's');
+    orb.style.setProperty('--float-delay', -((i * 1.37 + .55) % period) + 's');
     const face = create('span', 'orb-face');
     const visibleRank=(item.previous&&!allPrevious?'上期':'第')+rank+'名';
     const source=item.origin==='表内自报'?'自报':item.origin?'未核':'';
@@ -2235,8 +2324,8 @@ const content = byId('content');
 const titles = {strength:'综合实力榜', density:'近期命中榜', recent:'近20期', long:'长期', streak:'连红'};
 const initialTitle = document.title;
 let unlocked = null, activeProfile = null, activeRank = null;
-let todayOpen=false, todayKind='plan', todayQuery='';
-const todayScroll={plan:0,crop:0};
+let todayOpen=false, todayKind='all', todayQuery='';
+const todayScroll={all:0,plan:0,crop:0};
 const day = archive.active || '';
 const beijingToday=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const isCurrentDay=()=>day===beijingToday();
@@ -2271,9 +2360,8 @@ function coverage() {
   const pictures=Number.isInteger(c.available) && Number.isInteger(c.images) ? `可用图片 ${c.available}/${c.images} 张` : '';
   const counts=[pictures,Number.isInteger(c.records)?`来源记录 ${c.records} 份`:'',
     Number.isInteger(c.complete)?`其中完整 ${c.complete} 份`:'',...(c.notes||[])].filter(Boolean);
-  byId('coverage').innerHTML=`<details><summary>${report.mode==='historical'?'历史样本':'数据截至'} · ${day}
-    <span>${report.total} 款产品</span></summary>
-    <p>本站收录 ${report.sheets} 张原表。${counts.join('，')}。${report.partial?'其中 '+report.partial+' 张原表仅展示局部。':''}每款产品在全站榜只计一次。</p></details>`;
+  byId('coverage').innerHTML=`<details><summary>全部 ${report.total} 款 · 含今日已更新和未更新的产品</summary>
+    <p>榜单日期 ${day}，仅统计已结算成绩。标有「上期」的产品沿用上次排名。本站收录 ${report.sheets} 张原表。${counts.length?counts.join('，')+'。':''}${report.partial?'其中 '+report.partial+' 张原表仅展示局部。':''}每款产品在全站榜只计一次。</p></details>`;
 }
 function wallModes() {
   if (!report.has_sequence) return ['recent','long'];
@@ -2513,7 +2601,7 @@ window.addEventListener('storage',e=>{
 });
 function renderUpdates() {
   const updates=byId('updates'), today=beijingToday();
-  byId('updateHub').hidden=updates.hidden=!report;
+  byId('todayHub').hidden=byId('updateHub').hidden=updates.hidden=!report;
   displayFollows();
   byId('saleNotice').hidden=!report || salesOpen() || !reports[day].profiles.some(r=>sheetCurrent(r,today));
   if (!report || updates.dataset.checked===today) return;
@@ -2522,11 +2610,14 @@ function renderUpdates() {
   pending.sort((a,b)=>labelsFor(a).full.localeCompare(labelsFor(b).full,'zh-CN'));
   byId('updatedCount').textContent=rows.length-pending.length;
   byId('pendingCount').textContent=pending.length;
+  const stamp=byId('todayDate');
+  stamp.dateTime=today;
+  stamp.textContent=Number(today.slice(5,7))+'月'+Number(today.slice(8))+'日';
   byId('pendingAction').setAttribute('aria-label',pending.length?'查看待更新名单':'查看详情');
   const message=byId('pendingNotice');
-  message.hidden=false;
-  message.textContent=pending.length===rows.length?
-    '今日暂无可用推荐 · 以下为 '+day.slice(5).replace('-','月')+'日历史榜':pending.length?'原表陆续更新，标有「上期」的仅供回看。':'今日推荐已全部更新，榜单仅统计已结算成绩。';
+  message.hidden=pending.length!==rows.length;
+  message.textContent='今天还没有新推荐。下方为 '+Number(day.slice(5,7))+' 月 '+Number(day.slice(8))+' 日的历史排名。';
+  if(updates.dataset.checked)updates.open=false;
   const retained=pending.filter(r=>r.has_sheet).length, missing=pending.length-retained;
   const note=[retained?retained+' 款保留上次原表，仅供回看':'',missing?missing+' 款暂无原表':''].filter(Boolean).join('，');
   const waiting=rows.length===pending.length?'原表核准后陆续上架，可先关注产品。':archive.waiting_note?.includes('第一时间推送')?'尚未收到今日推荐，部分产品可能休息。点开产品选择「关注」，即可集中查看更新。':archive.waiting_note?.trim();
@@ -2559,7 +2650,6 @@ function filterByName() {
   const rows=report?reports[day].profiles:[];
   const found=report && lookupProducts(searchText,rows,archive.directory,labelsFor);
   byId('dashboard').hidden=!report || !!found;
-  byId('updateHub').classList.toggle('has-query',!!found);
   byId('facets').hidden=!!found;
   byId('filters').classList.toggle('searching',!!found);
   results.hidden=!found;
@@ -2613,7 +2703,7 @@ function showList() {
   const eligible=listing.filter(item=>item.eligible);
   const note={strength:'综合实力 · 近期命中展示最佳段',density:'近 7–20 期最佳段 · 截至最新一期',recent:'最近连续 20 期 · 满 20 期排名',long:'表内全部记录 · 满 50 期排名',streak:'最近连续至少 10 期 · 仅列正在连红的产品'}[mode];
   const gapNote=rows.some(r=>r.summary.includes('缺口'))?' · ⁺ 为可见连黑下限':'';
-  const head=`<div class="list-heading"><h2>${sport} · ${category}</h2><span>${eligible.length} / ${listing.length} 入榜</span></div><p class="muted rule-note">${note}${gapNote}</p>`;
+  const head=`<div class="list-heading"><h2>${sport} · ${category==='全部'?'历史总榜':category+' 历史榜'}</h2><span>${eligible.length} / ${listing.length} 入榜</span></div><p class="muted rule-note">${note}${gapNote}</p>`;
   const labels=`<div class="columns"><span>名次</span><span>品牌 / 产品</span><span>${mode==='long'?'表内命中':mode==='recent'?'近20期':'最佳段'}</span>
     <span>当前连红</span><span class="full-rate">表内命中率</span>
     <button id="top" aria-label="回到筛选区">↑</button></div>`;
@@ -2639,45 +2729,51 @@ function showList() {
 }
 function resetToday() {
   todayOpen=false;
-  todayKind='plan';
+  todayKind='all';
   todayQuery='';
-  todayScroll.plan=todayScroll.crop=0;
+  todayScroll.all=todayScroll.plan=todayScroll.crop=0;
+}
+// Today follows publication dates. Sale eligibility only affects the action for each entry.
+function updatedRecommendations(rows,records,calendar,open){
+  const plan=[], crop=[], labels=new Map();
+  for(const row of rows){
+    if(!sheetCurrent(row))continue;
+    const record=records?.[row.id];
+    const ready=open && record?.plan && mountSlip.available(record.plan,{...row,calendar:calendar||{}});
+    (ready?plan:crop).push(row);
+    labels.set(row.id,ready?'核对方案':!open||record?.plan?'仅回看':'看原表');
+  }
+  const compare=(a,b)=>labelsFor(a).full.localeCompare(labelsFor(b).full,'zh-CN');
+  plan.sort(compare);
+  crop.sort(compare);
+  return {all:[...plan,...crop],plan,crop,labels};
 }
 function renderToday() {
   const button=byId('today'), panel=byId('todayPanel');
-  const available=!!report && salesOpen() && isCurrentDay() && reports[day].profiles.some(r=>sheetCurrent(r));
+  const available=!!report && isCurrentDay() && reports[day].profiles.some(r=>sheetCurrent(r));
   if (!available) resetToday();
   button.hidden=!available;
-  button.setAttribute('aria-expanded',String(todayOpen));
-  button.textContent=todayOpen?'收起推荐':'今日推荐';
+  const expanded=!!(todayOpen && unlocked && !activeProfile);
+  button.setAttribute('aria-expanded',String(expanded));
+  byId('openToday').disabled=!available;
+  byId('openToday').setAttribute('aria-expanded',String(expanded));
+  button.textContent=expanded?'收起推荐':salesOpen()?'查看推荐':'回看推荐';
   panel.replaceChildren();
   panel.hidden=!todayOpen || !unlocked || !!activeProfile;
   if (panel.hidden) return;
-  const groups={plan:[],crop:[]};
-  const names={plan:'方案核对',crop:'原表核对'};
-  for (const r of reports[day].profiles) {
-    if (!sheetCurrent(r)) continue;
-    const data=unlocked[day]?.[r.id];
-    if (data?.plan) {
-      if(mountSlip.available(data.plan,{...r,calendar:archive.calendar||{}}))groups.plan.push(r);
-    } else if (r.has_sheet && data?.sheet) groups.crop.push(r);
-  }
-  const kinds=Object.keys(groups).filter(k=>groups[k].length);
-  if (!kinds.length) {
-    panel.innerHTML='<p class="muted">当前没有可生成的方案，原表可从产品详情回看。</p>';
-    return;
-  }
-  if (!kinds.includes(todayKind)) todayKind=kinds[0];
+  const groups=updatedRecommendations(reports[day].profiles,unlocked[day],archive.calendar,salesOpen());
+  const names={all:'全部',plan:'方案核对',crop:'原表查看'};
+  const kinds=groups.plan.length && groups.crop.length?['all','plan','crop']:['all'];
+  if(!kinds.includes(todayKind))todayKind='all';
   const rows=groups[todayKind];
-  rows.sort((a,b)=>labelsFor(a).full.localeCompare(labelsFor(b).full,'zh-CN'));
-  panel.innerHTML=`<div id="todayModes" class="switch" role="group" aria-label="出单方式">
+  panel.dataset.planCount=String(groups.plan.length);
+  panel.innerHTML=`<div id="todayModes" class="switch" role="group" aria-label="今日推荐分类" ${kinds.length===1?'hidden':''}>
       ${kinds.map(k=>`<button type="button" data-kind="${k}" aria-pressed="${k===todayKind}" aria-controls="todayList">${names[k]} <span>${groups[k].length}</span></button>`).join('')}
     </div>
-    <p class="muted">${todayKind==='plan'?'请核对场次与时间，销售状态以门店为准。':'本栏只有原表，可放大核对，暂不支持一键出单。'}</p>
-    <input type="search" id="todayQuery" aria-label="查找本栏推荐" placeholder="查找本栏品牌、产品或编号" maxlength="64" autocomplete="off">
-    <p id="todayEmpty" class="muted" role="status" hidden>本栏未找到，试试换个关键词或切换上方分类。</p>
+    <input type="search" id="todayQuery" aria-label="搜索今日已更新的推荐" placeholder="${todayKind==='all'?'搜索今日已更新的推荐':'查找本栏品牌、产品或编号'}" maxlength="64" autocomplete="off">
+    <p id="todayEmpty" class="muted" role="status" hidden>${todayKind==='all'?'今天没有匹配的推荐，请换个关键词。':'本栏没有匹配项，可切回「全部」查找。'}</p>
     <div id="todayList">${rows.map((r,i)=>`<button type="button" data-index="${i}">
-      <span><b>${nameHTML(labelsFor(r).full)}</b><small>${r.sport}${sourceLabel(r)?' · '+sourceLabel(r):''}${r.display_name?.trim()?'':' · '+r.id}</small></span><i class="chevron"></i>
+      <span><b>${nameHTML(labelsFor(r).full)}</b><small>${r.sport}${sourceLabel(r)?' · '+sourceLabel(r):''}${r.display_name?.trim()?'':' · '+r.id}</small></span><span class="today-action">${groups.labels.get(r.id)}<i class="chevron"></i></span>
     </button>`).join('')}</div>`;
   const list=byId('todayList');
   const input=byId('todayQuery');
@@ -2703,7 +2799,7 @@ function renderToday() {
   list.onclick=event=>{
     const choice=event.target.closest('[data-index]');
     if (!choice || !unlocked) return;
-    if (!isCurrentDay() || !salesOpen()) {renderToday();return}
+    if (!isCurrentDay()) {renderToday();return}
     const row=rows[Number(choice.dataset.index)];
     todayScroll[todayKind]=list.scrollTop;
     visit('#'+new URLSearchParams({date:day,sport:row.sport,category:row.board_category,mode,id:row.id}));
@@ -2976,11 +3072,12 @@ function refreshBoard() {
 }
 byId('refreshData').onclick=refreshBoard;
 byId('loginPanel').addEventListener('close',()=>{if(!unlocked && !byId('loginPanel').open) resetToday()});
+byId('openToday').onclick=()=>byId('today').click();
 byId('today').onclick=()=>{
-  if (!salesOpen() || !isCurrentDay()) return;
+  if (!isCurrentDay() || byId('today').hidden) return;
   if (!todayOpen) resetToday();
   openFollows(false);
-  if(searchExpanded)byId('searchClose').click();
+  if(searchExpanded){byId('searchClose').click();byId('todayHub').scrollIntoView({block:'nearest'})}
   byId('updates').open=false;
   byId('help').hidden=true;
   byId('rule').setAttribute('aria-expanded','false');
@@ -2991,8 +3088,13 @@ byId('today').onclick=()=>{
   }
   todayOpen=!todayOpen;
   renderToday();
-  if(todayOpen)byId('todayPanel').scrollIntoView({block:'nearest'});
+  if(todayOpen)revealToday();
 };
+function revealToday(){
+  const hub=byId('todayHub');
+  const rect=hub.getBoundingClientRect();
+  if(rect.bottom>innerHeight || rect.top<parseFloat(getComputedStyle(hub).scrollMarginTop))hub.scrollIntoView({block:'start'});
+}
 function closeToday(){
   if(todayOpen){resetToday();renderToday()}
 }
@@ -3026,7 +3128,7 @@ byId('searchOpen').onclick=()=>{
   searchExpanded=true;
   searchForm.hidden=false;
   byId('searchOpen').setAttribute('aria-expanded','true');
-  searchForm.scrollIntoView({block:'start'});
+  searchForm.scrollIntoView({block:innerWidth>=880?'nearest':'start'});
   searchField.focus();
 };
 byId('searchClose').onclick=()=>{
@@ -3037,7 +3139,7 @@ byId('searchClose').onclick=()=>{
   if (history.state?.lookup) history.replaceState({...history.state,lookup:null},'',location.href);
   refreshSelection();
   byId('searchOpen').focus({preventScroll:true});
-  byId('updateHub').scrollIntoView({block:'start'});
+  byId('updateHub').getClientRects().length?byId('updateHub').scrollIntoView({block:'start'}):window.scrollTo(0,0);
 };
 function openProduct(event) {
   const anchor=event.target.closest('a[data-visit]');
@@ -3059,14 +3161,10 @@ function openFollows(open) {
   if (open) byId('updates').open=false;
 }
 byId('followOpen').onclick=()=>openFollows(byId('following').hidden);
-byId('updates').querySelector('summary').addEventListener('click',event=>{
-  if(!byId('today').hidden && event.target.closest('span')===byId('updatedCount').parentElement){
-    event.preventDefault();
-    if(!todayOpen)byId('today').click();
-    else byId('todayPanel').scrollIntoView({block:'nearest'});
-    return;
-  }
-  closeToday();openFollows(false);
+byId('updates').querySelector('summary').addEventListener('click',()=>{
+  closeToday();
+  openFollows(false);
+  if(searchExpanded)byId('searchClose').click();
 });
 byId('findFollow').onclick=()=>{openFollows(false);byId('searchOpen').click()};
 history.scrollRestoration='manual';
@@ -3095,7 +3193,7 @@ function checkDay(event) {
   if (!changedDay && open===checkedSales) {
     if(event?.type!=='click' && todayOpen && !activeProfile && unlocked) {
       const count=reports[day].profiles.filter(r=>sheetCurrent(r)&&mountSlip.available(unlocked[day]?.[r.id]?.plan,{...r,calendar:archive.calendar||{}})).length;
-      if(count!==Number(byId('todayModes')?.querySelector('[data-kind=plan] span')?.textContent||0)){
+      if(count!==Number(byId('todayPanel').dataset.planCount||0)){
         todayScroll[todayKind]=byId('todayList')?.scrollTop||0;
         const field=byId('todayQuery'),editing=field && document.activeElement===field;
         const cursor=field?.selectionStart;
@@ -3107,8 +3205,9 @@ function checkDay(event) {
   }
   checkedDay=today;
   checkedSales=open;
+  if(changedDay)resetToday();
   // A tap can wake a suspended mobile page before its midnight timer runs.
-  if (event?.type==='click' && event.target.closest('#today,#todayPanel,#materials,dialog')) {
+  if (event?.type==='click' && event.target.closest('#today,#openToday,#todayPanel,#materials,dialog')) {
     event.preventDefault();
     event.stopImmediatePropagation();
   }
@@ -3134,7 +3233,7 @@ bindAccessForm(data=>{
   unlocked=data;
   renderMaterials();
   renderToday();
-  if(todayOpen&&!activeProfile)byId('todayPanel').scrollIntoView({block:'nearest'});
+  if(todayOpen&&!activeProfile)revealToday();
 });
 try{
   const key='hj-return:'+location.pathname;
@@ -3166,7 +3265,7 @@ byId('loading').hidden=true;
   function keepView(target) {
     if(typeof history==='undefined')return;
     const saved={url:target.href,sport,category,mode,wallMode,y:window.scrollY,searchText,searchExpanded,
-      detail:!!history.state?.detail,following:!byId('following').hidden,updates:byId('updates').open,
+      day,detail:!!history.state?.detail,following:!byId('following').hidden,updates:byId('updates').open,
       wall:byId('bubbleField').querySelector('.orb-viewport')?.scrollLeft,todayOpen,todayKind,todayQuery,list:byId('todayList')?.scrollTop};
     try{sessionStorage.setItem(resumeKey,JSON.stringify(saved))}
     catch{
@@ -3186,7 +3285,8 @@ byId('loading').hidden=true;
       wallPosition=view.wall;
       searchExpanded=!!view.searchExpanded;
       searchText=String(view.searchText||'').slice(0,64);
-      todayOpen=!!view.todayOpen;todayKind=view.todayKind==='crop'?'crop':'plan';
+      todayOpen=view.day===day && !!view.todayOpen;
+      todayKind=['crop','plan'].includes(view.todayKind)?view.todayKind:'all';
       todayQuery=String(view.todayQuery||'').slice(0,64);
       todayScroll[todayKind]=view.list||0;
       showDay();
