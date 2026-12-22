@@ -457,7 +457,7 @@ summary.pre-row:active{background:#edf6ff}
 .journal-nav svg {width:21px;height:21px;flex:none}
 .journal-nav a[aria-current="page"] {color:#0061be;background:white;font-weight:650;box-shadow:0 1px 5px #1d28321a}
 @media(hover:hover){.journal-nav a:hover{color:#0061be}}
-.journal-tools {justify-self:end}
+.journal-tools {justify-self:end;display:flex;align-items:center;gap:7px}
 #siteLogin {
   display:flex;
   align-items:center;
@@ -590,12 +590,108 @@ summary.pre-row:active{background:#edf6ff}
 #browserHint [role=status]:empty{display:none}
 @media(max-width:710px){#browserHint:not([hidden]){margin-inline:3%}}
 
+/* The inbox shares the existing masthead row on both pages. */
+#noticeButton,#noticeClose {
+  position:relative;display:grid;place-items:center;flex:none;
+  width:44px;height:44px;min-height:44px;padding:0;
+  border-radius:50%;border:0;color:#0061be;cursor:pointer;
+  touch-action:manipulation;background:transparent;
+}
+#noticeBadge {
+  position:absolute;top:0;right:0;min-width:20px;height:20px;
+  display:grid;place-items:center;padding-inline:4px;
+  border:1.5px solid white;border-radius:12px;box-sizing:border-box;
+  background:#d82838;color:white;font:650 12px/1 -apple-system,BlinkMacSystemFont,sans-serif;
+  font-variant-numeric:tabular-nums;pointer-events:none;
+}
+html.reading-notices {overflow:hidden}
+#noticePanel {
+  --edge:clamp(16px,4.5vw,24px);
+  position:fixed;z-index:45;inset:calc(var(--journal-height) + 10px) max(3%,(100% - 1120px)/2) auto auto;
+  margin:0;border:0;border-radius:24px;padding:0;
+  background:#fff;color:#191c23;overflow:hidden;
+  box-shadow:0 12px 54px #12233e30,0 1px 4px #14274810;
+  width:min(430px,calc(100% - 24px));max-width:none;
+  max-height:calc(100vh - var(--journal-height) - 28px);
+  max-height:calc(100dvh - var(--journal-height) - 28px - env(safe-area-inset-bottom));
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+#noticePanel[open] {display:flex;flex-direction:column}
+#noticePanel:not([open]) {display:none}
+#noticePanel::backdrop {background:#14233b42}
+.notice-heading {
+  display:flex;flex:none;align-items:center;gap:10px;min-height:64px;
+  padding:6px calc(var(--edge) - 7px) 6px var(--edge);
+  border-bottom:1px solid #e7eaf0;
+}
+.notice-heading h2 {font-size:21px;letter-spacing:0;line-height:1.35;color:#161a21}
+#noticeCount {font-size:13px;color:#5c6777}
+#noticeClose {color:#526071;margin-left:auto;background:radial-gradient(circle,#f0f2f6 15px,transparent 15.5px)}
+#noticeList {min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 var(--edge)}
+.journal-notice {margin:0;border-bottom:1px solid #e7eaf0}
+.journal-notice:last-of-type {border:0}
+.journal-notice summary {
+  display:block;position:relative;color:inherit;list-style:none;cursor:pointer;
+  padding:17px 24px 17px 16px;min-height:58px;touch-action:manipulation;
+}
+.journal-notice summary::-webkit-details-marker {display:none}
+.journal-notice summary:focus-visible {outline-offset:-3px;border-radius:10px}
+.journal-notice summary::after {
+  content:'';position:absolute;right:4px;top:calc(50% - 6px);
+  width:8px;height:8px;border:solid #748194;border-width:0 1.7px 1.7px 0;
+  transform:rotate(45deg)
+}
+.journal-notice[open] summary::after {transform:rotate(225deg);top:calc(50% - 2px)}
+.journal-notice.is-unread summary::before {
+  content:'';position:absolute;top:calc(50% + 8px);left:0;
+  width:8px;height:8px;border-radius:50%;background:#0071e3;
+}
+.notice-meta,.notice-title {display:block}
+.notice-meta {font-size:13px;line-height:1.5;color:#606b7a;font-weight:450}
+.notice-title {margin-top:4px;font-size:17px;font-weight:550;line-height:1.45;overflow-wrap:anywhere}
+.journal-notice.is-unread .notice-title {font-weight:650}
+.journal-notice[open] .notice-title {color:#005dbd}
+.notice-body {padding:0 4px 20px 16px;color:#374150;overflow-wrap:anywhere}
+.notice-body p {margin:0;font-size:16px;line-height:1.7}
+.notice-body p+p {margin-top:12px}
+.notice-body strong {display:block;color:#161a21;font-weight:630;font-size:15px;margin-bottom:2px}
+#noticeEmpty,#noticeMemory {text-align:center;color:#606b7a;font-size:14px;padding:24px 0;margin:0}
+#noticeMemory {padding:12px 0;font-size:13px}
+@media(hover:hover){
+  #noticeButton:hover {background:#eaf3ff}
+  .journal-notice summary:hover .notice-title {color:#005dbd}
+}
+@media(max-width:760px){
+  .journal-tools {gap:4px}
+  #siteLogin {min-width:44px;padding:0 6px}
+  #noticePanel {inset-inline:0;margin-inline:auto;border-radius:21px}
+}
+@media(max-width:359px){
+  .journal-inner {column-gap:4px}
+  .journal-brand {font-size:16px;gap:5px}
+  .journal-brand svg {width:27px;height:27px}
+  .journal-brand small {font-size:10px}
+  .journal-tools,#siteSession {gap:2px}
+  .notice-title,.notice-body p {font-size:15px}
+  .notice-body {padding-right:0}
+}
+@media(max-height:640px) {
+  .notice-heading {min-height:50px;padding-block:3px}
+  .journal-notice summary {padding-block:12px}
+  .notice-body {padding-bottom:14px}
+  .notice-body p {line-height:1.6}
+}
+@media(max-height:520px) {
+  #noticePanel {top:10px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px)}
+  .notice-heading {min-height:48px;padding-block:2px}
+}
+
 </style>
 </head>
 <body>
 <header class="journal-masthead">
   <div class="journal-inner">
-    <a class="journal-brand" href="index.html?v=nav5" aria-label="菡洁真诚日记全赛事调查解析">
+    <a class="journal-brand" href="index.html?v=nav6-85334de39b" aria-label="菡洁真诚日记全赛事调查解析">
       <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
         <circle cx="20" cy="22" r="16" stroke="#0864cc" stroke-width="2.2"/>
         <path d="M21 14l7 5-3 8H16l-3-8 8-5zm0 0V7m7 12 7-2M13 19l-8-2m11 10-5 7m14-7 5 7" stroke="#0864cc" stroke-width="2.1" stroke-linejoin="round"/>
@@ -604,13 +700,13 @@ summary.pre-row:active{background:#edf6ff}
       <span>菡洁真诚日记<small>全赛事调查解析</small></span>
     </a>
     <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-board" href="reviews.html?v=nav5" >
+      <a class="journal-board" href="reviews.html?v=nav6-85334de39b" >
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
           <path d="M6.5 3.5h15v5.8c0 5.5-3.3 9.2-7.5 9.2s-7.5-3.7-7.5-9.2zM6.5 6H2c0 5 2.1 8 6.2 8.5M21.5 6H26c0 5-2.1 8-6.2 8.5M14 18.5v4.75M9 25h10M11.5 24l2.5-1 2.5 1"/>
           <path d="m14 6.5 1.35 2.7 3 .45-2.18 2.1.5 3-2.67-1.4-2.67 1.4.5-3-2.18-2.1 3-.45z" fill="currentColor" stroke="none"/>
         </svg>龙虎榜
       </a>
-      <a class="journal-scan" href="scan.html?v=nav5" aria-current="page">
+      <a class="journal-scan" href="scan.html?v=nav6-85334de39b" aria-current="page">
         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true">
           <rect x="1.75" y="4.5" width="24.5" height="19" rx="3.25"/>
           <path d="M14 4.5v19M2 10h4v8H2m24-8h-4v8h4"/>
@@ -619,6 +715,13 @@ summary.pre-row:active{background:#edf6ff}
       </a>
     </nav>
     <div class="journal-tools">
+      <button id="noticeButton" type="button" aria-haspopup="dialog" aria-controls="noticePanel" aria-label="网站公告" title="网站公告">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="2" y="4.5" width="20" height="15" rx="3.2"/>
+          <path d="m3.2 6.3 7.2 5.6a2.6 2.6 0 0 0 3.2 0l7.2-5.6"/>
+        </svg>
+        <span id="noticeBadge" aria-hidden="true" hidden></span>
+      </button>
       <button type="button" id="siteLogin" aria-haspopup="dialog" aria-controls="loginPanel">登录</button>
       <span id="siteSession" role="status" hidden>
         <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8.5" fill="#138a62"/><path d="m5.2 9 2.5 2.5 5.2-5.25" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>已登录 <button type="button" id="siteLogout">退出</button>
@@ -626,6 +729,114 @@ summary.pre-row:active{background:#edf6ff}
     </div>
   </div>
 </header>
+<dialog id="noticePanel" aria-labelledby="noticeTitle" aria-modal="true">
+  <div class="notice-heading">
+    <h2 id="noticeTitle">网站公告</h2>
+    <span id="noticeCount" role="status"></span>
+    <button type="button" id="noticeClose" aria-label="关闭公告" autofocus>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m3 3 10 10M13 3 3 13"/></svg>
+    </button>
+  </div>
+  <div id="noticeList">
+    <details class="journal-notice" data-id="20261222-welcome" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">建站说明 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">菡洁真诚日记正在建设中</span></summary><div class="notice-body"><p>我们建站的初衷是让您找推荐单、查赛事资料更省心。近期我们会陆续完善页面和功能，感谢您的耐心与支持。</p></div></details>
+<details class="journal-notice" data-id="20261222-guide" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">功能指南 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">龙虎榜和全赛事调查怎么用？</span></summary><div class="notice-body"><p><strong>龙虎榜</strong>我们从全网收录推荐单，按历史成绩排名。点选足球或篮球，就能比较各家表现，无需逐一查找。</p><p><strong>全赛事调查</strong>我们逐场核对资料，筛去无关信息，为您提炼两队近况、比赛看点和风险。</p></div></details>
+    <p id="noticeEmpty" hidden>暂无公告</p>
+    <p id="noticeMemory" hidden>浏览器未保存已读记录，刷新后可能再次提醒。</p>
+  </div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const get = id => document.getElementById(id);
+  const trigger = get('noticeButton'), panel = get('noticePanel'), close = get('noticeClose');
+  const rows = [...get('noticeList').querySelectorAll('.journal-notice')];
+  // Per announcement, not per page or login. Independent keys avoid lost reads across tabs.
+  const prefix = 'hanjie:notice:' + location.pathname.replace(/[^/]*$/, '') + ':';
+  const inPage = new Set();
+  const key = row => prefix + row.dataset.id;
+  let rollover;
+  function wasRead(row) {
+    if (inPage.has(key(row))) return true;
+    try { return localStorage.getItem(key(row)) === '1'; }
+    catch { return false; }
+  }
+  function markRead(row) {
+    if (wasRead(row)) return;
+    try { localStorage.setItem(key(row), '1'); }
+    catch {
+      inPage.add(key(row));
+      get('noticeMemory').hidden = false;
+    }
+  }
+  function refresh() {
+    const local = Date.now() + 8 * 3600000;
+    const today = new Date(local).toISOString().slice(0, 10);
+    let total = 0, unread = 0, dated = false;
+    for (const row of rows) {
+      const {date, until} = row.dataset;
+      row.hidden = date > today || !!until && until < today;
+      if (date > today || until && until >= today) dated = true;
+      if (row.hidden) { row.open = false; continue; }
+      total++;
+      const fresh = !wasRead(row);
+      row.classList.toggle('is-unread', fresh);
+      row.querySelector('summary').setAttribute('aria-label',
+        (fresh ? '未读，' : '') + row.querySelector('.notice-title').textContent + '，' + date);
+      if (fresh) unread++;
+    }
+    get('noticeEmpty').hidden = total > 0;
+    get('noticeCount').textContent = unread ? unread + ' 条未读' : total ? '全部已读' : '';
+    get('noticeBadge').hidden = !unread;
+    get('noticeBadge').textContent = unread ? String(unread) : '';
+    trigger.setAttribute('aria-label', unread ? '网站公告，' + unread + ' 条未读' : '网站公告');
+    clearTimeout(rollover);
+    if (dated) rollover = setTimeout(refresh, 86400000 - local % 86400000 + 20);
+  }
+  for (const row of rows) {
+    row.addEventListener('toggle', () => {
+      if (!panel.open || !row.open || row.hidden) return;
+      markRead(row);
+      refresh();
+      const list = get('noticeList');
+      if (list.scrollHeight > list.clientHeight)
+        list.scrollTop += row.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    });
+  }
+  function reset() {
+    for (const row of rows) row.open = false;
+    get('noticeList').scrollTop = 0;
+    document.documentElement.classList.remove('reading-notices');
+    trigger.focus({preventScroll:true});
+  }
+  function dismiss() {
+    if (!panel.open) return;
+    if (panel.close) panel.close();
+    else { panel.removeAttribute('open'); reset(); }
+  }
+  trigger.addEventListener('click', () => {
+    refresh();
+    if (panel.open) return;
+    if (panel.showModal) panel.showModal();
+    else { panel.setAttribute('open', ''); close.focus(); }
+    document.documentElement.classList.add('reading-notices');
+  });
+  panel.addEventListener('close', reset);
+  close.addEventListener('click', dismiss);
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const box = panel.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dismiss();
+  });
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key.startsWith(prefix)) refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh();
+})();
+
+</script>
 <div id="browserHint" hidden>
   <strong>请用手机浏览器打开</strong>
   <span>可复制链接后粘贴访问</span>
@@ -701,7 +912,7 @@ summary.pre-row:active{background:#edf6ff}
     <div id="agenda"></div>
     <p id="sourceTime"></p>
   </section>
-  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav5">查看龙虎榜 <i class="arrow"></i></a></div>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav6-85334de39b">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" hidden>
   <h1 class="sr">全赛事调查</h1>
@@ -1421,7 +1632,7 @@ async function checkNewIssue(){
  const clock=issueClock();
  const yesterday=activeDay===clock.yesterday;
  if(document.hidden||probing||clock.previous||clock.changeover||!/^https?:$/.test(location.protocol)||
-    el('loginPanel').open||(!yesterday&&(day()||activeDay!==clock.date)))return;
+    el('loginPanel').open||el('noticePanel')?.open||(!yesterday&&(day()||activeDay!==clock.date)))return;
  const stamp=Date.now();
  if(lastProbe && stamp-lastProbe<45000)return;
  lastProbe=stamp;probing=true;
@@ -1434,7 +1645,7 @@ async function checkNewIssue(){
    if(!response.ok)return;
    const text=await response.text();
    const info=text.match(/<script id="fixture-data" type="application\/json">([^<]+)<\/script>/);
-   if(!info||target!==activeDay||calendarDate!==businessDay()||el('loginPanel').open||document.hidden)return;
+   if(!info||target!==activeDay||calendarDate!==businessDay()||el('loginPanel').open||el('noticePanel')?.open||document.hidden)return;
    const newer=JSON.parse(info[1]);
    if(yesterday){
      // Do not interrupt an article or a login just to refresh scores.
