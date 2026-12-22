@@ -1,0 +1,1482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="description" content="北京时间每日 11:05 起更新赛程。逐场了解两队近况、阵容和打法，查看基础方向与每日冷门。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2042%2042%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2222%22%20r%3D%2216%22%20stroke%3D%22%230864cc%22%20stroke-width%3D%222.2%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M21%2014l7%205-3%208H16l-3-8%208-5zm0%200V7m7%2012%207-2M13%2019l-8-2m11%2010-5%207m14-7%205%207%22%20stroke%3D%22%230864cc%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%229%22%20r%3D%226%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20fill%3D%22%2344bada%22/%3E%0A%20%20%20%20%20%20%3C/svg%3E">
+<title>菡洁真诚日记全赛事调查解析</title>
+<style>
+:root{
+ color-scheme:light;
+ --ink:#16191f;--meta:#606976;--line:#e3e7eb;--blue:#0066cc;
+ --journal-width:min(1144px,calc(100% - 48px));
+ --paper:#fff;--canvas:#f5f5f7;--sky:#eaf4ff;
+ font:16px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+ color:var(--ink);background:var(--canvas);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;font-variant-numeric:tabular-nums}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;gap:6px;justify-content:center;align-items:center;color:var(--blue);padding:0 10px;font-weight:550;background:none;border:0;min-height:44px;cursor:pointer;transition:background .16s,color .16s,transform .16s}
+button:active{transform:scale(.975)}
+button:disabled{color:#949da8;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2088f5;outline-offset:1px}
+a{color:var(--blue);text-decoration:none}
+[hidden]{display:none!important}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+main,footer{width:var(--journal-width);margin:auto}
+main{display:grid;grid-template-columns:clamp(295px,30%,350px) minmax(0,1fr);gap:22px;align-items:start;margin-top:clamp(14px,2.8vh,28px)}
+.fixtures,.card{background:var(--paper);box-shadow:0 3px 14px rgb(21 45 77 / 3%),0 0 0 1px rgb(25 55 91 / 5%);border-radius:23px}
+.fixtures{padding:13px;position:sticky;top:12px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;background:#edeef1;border-radius:14px}
+.filters button{border-radius:11px;min-height:40px;font-size:15px;color:#464e5a;padding:0 4px}
+.filters button span{font-size:13px;font-weight:500;display:flex;align-items:center}
+.filters button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 5px #17263a1c;font-weight:650}
+.key{display:inline-block;width:11px;height:9px;border:1.4px solid;border-radius:2px;position:relative;margin-top:4px}
+.key::before{position:absolute;content:"";width:5px;height:5px;bottom:100%;left:50%;transform:translateX(-50%);border:1.4px solid;border-radius:5px 5px 0 0;border-bottom:0}
+.day-heading,.switch-title,.line,footer>div,.market-info,.evidence{display:flex;align-items:center;justify-content:space-between}
+.day-heading{padding:17px 11px 8px}
+.day-heading span,.line{font-size:13px;color:var(--meta);font-weight:450}
+.fixture{min-height:73px;display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;text-align:left;border-radius:14px;color:var(--ink);position:relative}
+.fixture+.fixture::before{position:absolute;content:"";height:1px;background:#eff1f4;top:0;left:12px;right:12px}
+.fixture[aria-pressed=true]{background:var(--sky);color:#005db9}
+.fixture[aria-pressed=true] .line{color:#005db9}
+.fixture[aria-pressed=true]::before,.fixture[aria-pressed=true]+.fixture::before{display:none}
+.line{width:100%;gap:9px}
+.line b{font-weight:700;letter-spacing:.05em}
+.line time{margin-left:auto}
+.line strong{color:#a14d00;font-weight:600}
+.pair{font-size:16px;font-weight:620;line-height:1.4}
+.pair i{font:500 13px/1.5 system-ui;color:var(--meta);margin-inline:3px}
+.arrow{display:inline-block;width:.53em;height:.53em;border:solid currentColor;border-width:1.7px 1.7px 0 0;transform:rotate(45deg);margin-right:2px}
+.arrow.prev{transform:rotate(-135deg)}
+.arrow.down{transform:rotate(135deg);margin:-3px 1px 0 2px}
+.card{overflow:hidden}
+.scoreboard{text-align:center;padding:20px 9% 11px;position:relative;background:linear-gradient(165deg,#e5f2ff 0%,#f3f8ff 43%,#f0f7ff 75%,#e5f1ff 100%);isolation:isolate}
+.scoreboard::before,.scoreboard::after{content:"";position:absolute;z-index:-1;top:8%;height:63%;width:13%;border:1px solid #c0d8ef90;border-radius:0 27px 27px 0;background:linear-gradient(#c0d8ef80,#c0d8ef80) 44% 50%/1px 48% no-repeat,linear-gradient(#c0d8ef80,#c0d8ef80) 0 26%/44% 1px no-repeat,linear-gradient(#c0d8ef80,#c0d8ef80) 0 74%/44% 1px no-repeat;mask-image:linear-gradient(#000,transparent);pointer-events:none}
+.scoreboard::before{left:-1px}
+.scoreboard::after{right:-1px;transform:scaleX(-1)}
+.meta{display:flex;gap:13px;align-items:center;justify-content:center;position:relative;font-size:14px;color:#50647b}
+.meta b{color:#165ca6;font-weight:650}
+.meta:has(#result){padding-right:0;flex-wrap:wrap;row-gap:2px}
+#result{font-size:13px;min-width:44px;padding:0;white-space:nowrap;margin-block:-10px}
+.teams{display:grid;align-items:end;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);padding:12px 0 20px}
+.teams small{display:block;color:#5c6f82;font-size:13px;margin-bottom:3px}
+.teams strong{display:block;font-weight:690;font-size:clamp(23px,2.45vw,32px);line-height:1.3;letter-spacing:-.022em}
+.teams strong.long{font-size:clamp(19px,2vw,27px)}
+.teams em{font:italic 750 20px/1.9 system-ui;color:#7894ae}
+.teams em.final{font-style:normal;color:var(--ink)}
+.market,.scale{display:flex;align-items:center}
+.market div{flex:1;display:flex;align-items:baseline;gap:9px;justify-content:center;line-height:1.35}
+.market span,.market-info{font-size:14px;color:#53677b}
+.market b{font-size:22px;font-weight:650;letter-spacing:-.03em}
+.market-info{font-size:12px}
+.scale{border-radius:5px;overflow:hidden;height:5px;gap:3px;margin:7px 0 6px}
+.scale i{height:100%;background:#0072dc}
+.scale i:nth-child(2){background:#95a5b9}
+.scale i:nth-child(3){background:#28a9ab}
+.reading{padding:22px 6% 16px}
+.page,.teams{animation:arrive .22s ease-out}
+@keyframes arrive{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page{display:grid;gap:14px}
+.block h3{font-size:14px;font-weight:650;color:#145ea8;margin:0 0 4px}
+.block.warning h3{color:#a14d00}
+.block p{font-size:17px;line-height:1.65;color:#222a34;text-wrap:pretty}
+.call{background:linear-gradient(108deg,#edf6ff,#f5f9ff);padding:12px 17px;border-radius:15px}
+.call div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;color:#0b5cae}
+.call div span{font-size:14px;font-weight:550}
+.call strong,.call b{font-weight:660;font-size:24px}
+.result-tick{display:inline-block;width:16px;height:16px;vertical-align:baseline;margin-inline-start:4px;color:#248057}
+.call b{margin-left:auto}
+.call small,.sub{font-size:13px;color:var(--meta)}
+table{width:100%;text-align:center;border-collapse:collapse;font-size:16px}
+thead{color:var(--meta);font-size:13px}
+th{font-weight:550}
+td,th{border-bottom:1px solid var(--line);padding:6px}
+th:first-child{text-align:left}
+th small{font-weight:450;display:block;color:var(--meta)}
+.evidence{color:var(--meta);font-size:13px;gap:6px;margin-top:15px}
+.evidence>span{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}
+.evidence button{font-size:14px;font-weight:500;padding:0;white-space:nowrap}
+footer{padding:20px 0 calc(26px + env(safe-area-inset-bottom));color:var(--meta);font-size:13px}
+footer summary{cursor:pointer;padding-block:10px}
+footer p{margin:5px 0;max-width:75ch}
+.study{min-width:0}
+.quick{display:none}
+#matches,#choices{overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b9c9d9 transparent}
+#matches{max-height:calc(100vh - 190px - var(--journal-height));max-height:max(212px,calc(100dvh - 190px - var(--journal-height)))}
+.fixture{padding-block:12px}
+.fixture[aria-pressed=true] .pair{font-weight:700}
+.filters .key{margin-inline-start:2px}
+.arrow.up{transform:rotate(-45deg);margin:4px 0 0 3px}
+.index-guide{padding:18px 11px}
+.index-guide p{color:var(--meta);font-size:14px;margin-bottom:22px}
+.index-guide b{font-size:15px}
+.scoreboard.cover{padding-block:42px;background:linear-gradient(120deg,#fffaf4,#fff3e3);color:#854018}
+.cover-kicker{font-size:14px;color:#755e48}
+.cover h2{font-size:26px;margin:8px 0}
+.cover-count strong{font-size:44px;font-weight:650;letter-spacing:-.025em}
+.match-stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:15px;padding:13px 0;text-align:center;margin:18px 0}
+.match-stats div+div{border-left:1px solid var(--line)}
+.match-stats small{color:var(--meta)}
+.match-stats b{display:block;font-size:16px;font-weight:600;margin-top:2px}
+#more{gap:11px;min-height:42px}
+#deeper{display:grid;gap:18px;padding-top:17px;margin-top:16px;border-top:1px solid var(--line)}
+#deeper a{font-size:15px;justify-self:start}
+.opened~.evidence{margin-top:8px}
+.opened .block h3{font-size:15px}
+.call.amber{background:linear-gradient(105deg,#fff4e1,#fffaf3)}
+.call.amber div{color:#9d4800}
+.call.amber small{color:#78583d}
+.call small{display:block;line-height:1.5;margin-top:2px}
+.other-view{display:flex;width:100%;gap:12px;min-height:46px;padding:8px 15px;font-size:15px;color:#974605;background:#fff6ea;border-radius:12px;text-align:left}
+.other-view b{margin-left:auto;font-weight:580}
+.main-view{background:#eef6ff;color:#075eae}
+#picker{color:var(--ink);border:0;border-radius:23px;padding:0;width:min(466px,calc(100% - 24px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);box-shadow:0 15px 45px #29384b22;overflow:hidden;background:#fff}
+#picker::backdrop{background:#14203366;backdrop-filter:blur(5px)}
+#picker:not([open]){display:none}
+#picker[open]{display:flex;flex-direction:column;position:fixed;z-index:10;inset:0;margin:auto}
+body:has(#picker[open]){overflow:hidden}
+#choices{max-height:70vh;max-height:70dvh;min-height:0;padding:6px 10px 12px}
+.switch-title{flex:none;padding:7px 10px 7px 20px;border-bottom:1px solid var(--line)}
+.switch-title button{font-size:15px}
+#picker .fixture{min-height:68px;gap:2px}
+@media(hover:hover){
+ .fixture:hover,.quick button:hover{background:#f3f8ff;color:#035aaf}
+ a:hover{text-decoration:underline}
+}
+@media(max-width:1000px){
+ :root{--journal-width:calc(100% - 28px)}
+ main{gap:14px}
+ .scoreboard{padding-inline:5%}
+ .reading{padding-inline:4%}
+}
+@media(max-width:870px){
+ :root{--journal-width:min(670px,calc(100% - 24px))}
+ main{display:block;margin-top:11px}
+ .fixture-index{display:none}
+ .fixtures{padding:0;background:none;box-shadow:none;position:static}
+ .filters{background:#e6e8ed}
+ .filters button{min-height:40px}
+ .quick{display:block;position:sticky;top:0;background:var(--canvas);z-index:2;margin:0;padding:5px 0}
+ .quick[hidden]+.card{margin-top:12px}
+ #pick{display:flex;justify-content:space-between;width:100%;padding:0 10px;font-size:15px}
+ .pick-day{color:#515e6e;font-weight:550;font-size:14px}
+ .pick-cta{display:inline-flex;align-items:center;gap:9px}
+ .list-icon{width:15px;height:12px;background:repeating-linear-gradient(currentColor 0 1.6px,transparent 1.6px 5px);position:relative;margin-left:5px}
+ .list-icon::before{content:"";width:2px;position:absolute;inset:0 0 0 -4px;background:inherit}
+ .scoreboard{padding:13px 6% 9px}
+ .teams strong{font-size:26px}
+ .teams strong.long{font-size:22px}
+ .reading{padding:16px 5% 10px}
+ .block p{font-size:16px}
+ .evidence{margin-top:12px}
+}
+@media(max-width:580px){
+ .card{border-radius:19px}
+ .meta{font-size:13px;gap:9px}
+ .teams:has(.final){grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr)}
+ .result-tick{width:14px;height:14px;margin-inline-start:3px}
+ .teams{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);padding:10px 0 13px}
+ .teams small{font-size:12px}
+ .teams strong{font-size:clamp(17px,5.2vw,25px)}
+ .teams strong.long{font-size:clamp(15px,4.4vw,21px)}
+ .teams em{font-size:16px;line-height:1.7}
+ .market div{gap:5px}
+ .market span{font-size:13px}
+ .market b{font-size:19px}
+ .scale{margin-top:5px;height:4px}
+ .reading{padding-inline:16px}
+ .block p{line-height:1.55}
+ .page{gap:12px}
+ .call{padding:9px 12px}
+ .call div{gap:7px}
+ .call strong,.call b{font-size:20px}
+ .call div span,.call small{font-size:13px}
+ .other-view{gap:7px;font-size:14px;padding:6px 10px}
+ .main-view{font-size:13px}
+ footer{padding-top:17px}
+ #picker[open]{margin:auto 0 0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom);animation:rise .22s ease-out}
+ #picker::before{content:"";width:38px;height:4px;flex:none;border-radius:8px;background:#d6dbe1;margin:8px auto 0}
+ .switch-title{padding-block:2px 6px}
+ .pair{font-size:16px}
+ th,td{padding:5px 2px}
+ th small{font-size:12px}
+ @keyframes rise{from{transform:translateY(20%);opacity:.5}to{transform:none;opacity:1}}
+}
+@media(max-width:370px){
+ :root{--journal-width:calc(100% - 16px)}
+ .meta{font-size:12px}
+ .teams{margin-inline:-8px}
+ .market span{font-size:12px}
+ .market b{font-size:18px}
+ .call div span,.call small{font-size:12px}
+ .call strong,.call b{font-size:18px}
+ .reading{padding-inline:12px}
+ .pair{font-size:14px}
+ .main-view{font-size:12px}
+ .other-view{gap:5px;padding-inline:8px}
+ .match-stats b{font-size:14px}
+ .evidence{font-size:12px}
+}
+@media(max-height:805px) and (max-width:870px),(max-width:369px){
+ main{margin-top:6px}
+ .quick{padding:1px 0}
+ .scoreboard{padding-block:8px}
+ .teams{padding:4px 0 8px}
+ .reading{padding-block:10px 5px}
+ .block p{font-size:15px;line-height:1.48}
+ .call{padding:7px 11px}
+ .call small{font-size:12px}
+ .page{gap:9px}
+ .match-stats{padding-block:8px;margin:12px 0}
+ .opened~.evidence{margin-top:3px}
+}
+@media(max-height:724px) and (max-width:870px),(max-width:354px){
+
+ .teams{padding:6px 0}
+ .scale{height:3px;margin:3px 0}
+ .market-info{font-size:11px}
+ .market b{font-size:17px}
+ .scoreboard{padding-block:6px}
+ .page .block h3,.page .block p{display:inline;font-size:15px}
+ .page .block h3{margin-right:.65em}
+ .page .block{line-height:1.4}
+ .page .block p{line-height:inherit}
+ .call strong,.call b{font-size:18px}
+ .call{padding-block:6px}
+ .page{gap:7px}
+ .other-view{min-height:40px}
+}
+@media(max-height:645px) and (max-width:870px){
+ .match-stats{display:none}
+
+
+ .study:has(.opened) .teams{padding:4px 0 0}
+ .page .block h3,.page .block p{font-size:14px}
+ .page .block{line-height:1.36}
+ .call{padding:4px 9px;border-radius:10px}
+ .page{gap:5px}
+ .other-view{min-height:36px}
+ .opened~.evidence{margin-top:0}
+ .reading{padding-block:8px 3px}
+ .preview .block p{font-size:14px}
+}
+@media(min-width:871px) and (max-height:840px){
+ main{margin-top:14px}
+ .scoreboard{padding-block:12px}
+ .teams{padding:7px 0 12px}
+ .reading{padding-block:15px 8px}
+ .page{gap:10px}
+ .block p{font-size:16px;line-height:1.5}
+ .call{padding-block:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gate { margin-top:16px }
+#openReading { width:100%;min-height:46px;gap:10px;border-radius:14px;color:white;background:#0066cc;font-size:16px }
+
+#gameState{width:fit-content;margin:8px auto 0;padding:4px 12px;border-radius:99px;background:#fff2d7;color:#734307;font-size:13px;font-weight:600}
+.elapsed-label{display:none}
+.past .elapsed-label{display:inline}
+.fixture.past time{color:#804300;font-size:12px}
+.fixture.past .line{flex-wrap:wrap;row-gap:4px}
+.call.research div {color:#594718}
+.call.research {background:#fff6e2}
+.call.research small {color:#654a16}
+footer a, footer summary,#more,#closePicker{min-height:44px;display:inline-flex;align-items:center;min-width:44px}
+footer summary::before{content:"﹢";margin-right:6px}
+footer details[open] summary::before{content:"−"}
+.filters button{min-height:44px}
+@media(max-width:380px){
+  .market-info{font-size:12px}
+  .meta{flex-wrap:wrap;gap:4px 8px}
+  .market-info,.market{padding-top:5px}
+  .other-view {flex-wrap:wrap}
+}
+
+.filters.only-all{grid-template-columns:1fr}
+.step-up{background:#fff7ec;border-radius:12px;overflow:hidden}
+.step-up .call{border-radius:0;padding-bottom:3px;background:transparent}
+.step-up>p{margin:0;padding:5px 14px 12px;font-size:15px;line-height:1.65;color:#513c26}
+.step-up .call div{color:#8a4807}
+.step-up .call small{color:#805528}
+@media(max-width:540px){.step-up>p{font-size:14px;padding:3px 10px 10px}.opened .other-view{flex-wrap:wrap}}
+
+.issue-bar{width:var(--journal-width);margin:14px auto 12px;display:flex;gap:8px;align-items:center;padding-inline:3px}
+#issueStamp{color:#47566a;font-size:15px;font-weight:550;line-height:1.35}
+#issueRefresh{padding:0 5px;min-width:44px;font-size:14px;white-space:nowrap}
+.issue-switch{margin-left:auto;display:flex;isolation:isolate;position:relative;padding-inline:3px;gap:2px}
+.issue-switch::before,.issue-switch button[aria-pressed=true]::before{content:'';position:absolute;inset:3px 0;border-radius:13px;background:#e6e8ed;z-index:-1}
+.issue-switch button{position:relative;isolation:isolate;padding-inline:17px;font-size:14px;min-height:44px;color:#515a69;white-space:nowrap}
+.issue-switch button[aria-pressed=true]{color:#005fbe;font-weight:650}
+.issue-switch button[aria-pressed=true]::before{inset:6px 0;border-radius:10px;box-shadow:0 1px 4px #2028391a;background:#fff}
+.issue-bar~main{margin-top:0}
+#morning{display:grid;grid-template-columns:minmax(278px,34%) minmax(0,1fr);gap:26px;align-items:start}
+.day-cover,#agenda,#pendingHelp{border-radius:24px;box-shadow:0 0 0 1px #0e32500a,0 5px 24px #243b6106;background:white;overflow:hidden}
+.day-cover{isolation:isolate;position:sticky;top:calc(var(--journal-height) + 20px);padding:29px 24px 23px;background:linear-gradient(125deg,#fff 5%,#f3f9ff 45%,#d9edff 100%)}
+.field-mark{color:#4d9ced;opacity:.26;position:absolute;z-index:-1;right:-88px;top:-13px;width:254px;transform:rotate(-28deg);mask-image:linear-gradient(80deg,transparent,#000 48%)}
+#morningTitle{font-size:34px;line-height:1.26;letter-spacing:-.025em;margin:8px 0 14px}
+#morningTotals{display:flex;align-items:baseline;gap:6px;font-size:14px;color:#50617a}
+#morningTotals b{font-size:26px;font-weight:650;letter-spacing:-.03em;line-height:1.25;color:#152d4a}
+#morningTotals span{width:1px;height:14px;background:#c4d7eb;margin-inline:10px;align-self:center}
+#morningState{display:flex;align-items:center;gap:10px;font-size:14px;color:#135ea4;font-weight:500;margin-top:22px;padding-top:15px;border-top:1px solid #aaccdf6b}
+#morningState i{flex:0 0 8px;height:8px;border-radius:50%;background:#087ae5;margin-left:3px;box-shadow:0 0 0 4px #0070e51a;animation:breathe 2.8s ease-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 3px #0070e525}60%{box-shadow:0 0 0 7px #0070e505}}
+#pendingHelp{padding:36px 24px;text-align:center;color:#475469}
+#pendingText{margin:0;font-size:15px;line-height:1.6;text-wrap:balance}
+#morningState,#issueStamp{font-variant-numeric:tabular-nums}
+#pendingHelp a{margin-top:14px;display:inline-flex;align-items:center;min-height:44px;gap:8px;background:#ebf5ff;padding-inline:19px;border-radius:14px;font-weight:600}
+.slate-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 13px}
+.slate-head h2{font-size:21px;line-height:1.3;letter-spacing:-.02em}
+.slate-head span,#sourceTime,.pre-meta,.pre-data small{font-size:13px;color:#637083}
+#sourceTime{margin:15px 5px 0;text-align:right}
+#agenda>*+*{border-top:1px solid #ebedf2}
+.forecast{scroll-margin-top:calc(var(--journal-height) + 8px)}
+.forecast[open]{background:#f8fbff}
+.pre-row{display:grid;grid-template-columns:76px 1fr 10px;align-items:center;padding:17px 22px;gap:14px;line-height:1.35;list-style:none}
+summary.pre-row:active{background:#edf6ff}
+.pre-row::-webkit-details-marker{display:none}
+.pre-row time{color:#192d47;font-size:20px;font-weight:650;letter-spacing:-.025em}
+.pre-row time small{font-size:12px;font-weight:500;display:block;color:#5e7084;margin-bottom:1px;letter-spacing:0}
+.pre-row .arrow{color:#8c96a4;transition:transform .2s}
+.forecast[open] .arrow{transform:rotate(135deg);color:var(--blue)}
+.pre-pair{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px}
+.pre-pair strong{font-size:19px;font-weight:650}
+.pre-pair i{color:#8191a5;font-size:13px;font-weight:600}
+.pre-teams{border-left:1px solid #e2eaf4;padding-left:22px;min-width:0;overflow-wrap:anywhere}
+.pre-data{padding:0 22px 17px;color:#4f6279;text-align:center}
+.pre-stat,.pre-market{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;padding-block:6px;font-size:13px}
+.pre-stat b,.pre-market b{font-size:15px;color:#1e3247;font-weight:600}
+.pre-stat b span{font-size:13px;display:inline-block;line-height:1.6;width:1.55em;margin:1px;border-radius:5px}
+.form-W{color:#ad341e;background:#ffeae6}
+.form-D{color:#445268;background:#e5ecf2}
+.form-L{color:#137056;background:#dff6ee}
+.pre-past{font-size:14px;padding-top:6px}
+.pre-data small{display:block;font-size:12px;margin-top:6px}
+.pre-market{grid-template-columns:repeat(3,1fr);background:white;border:1px solid #e1ebf7;border-radius:12px;margin-top:13px}
+.pre-market b{display:block;font-size:17px}
+.pre-market div+div{border-left:1px solid #e6ecf3}
+@media(max-width:870px){
+ .issue-bar{margin:7px auto;gap:5px}
+ #issueStamp{font-size:14px}
+ .issue-switch button{padding-inline:14px}
+ #morning{display:block}
+ .day-cover{position:relative;top:auto;padding:19px 20px 16px;border-radius:20px}
+ #morningTitle{font-size:30px;margin:5px 0 10px}
+ #morningTotals b{font-size:24px}
+ #morningState{margin-top:15px;padding-top:12px;font-size:13px}
+ .field-mark{width:214px;top:-17px;right:-81px}
+ #slate,#pendingHelp{margin-top:22px}
+ .slate-head{margin:0 5px 10px}
+ .slate-head h2{font-size:19px}
+ #agenda{border-radius:19px}
+ .pre-row{grid-template-columns:52px 1fr 8px;padding:15px;gap:10px}
+ .pre-row time{font-size:17px}
+ .pre-pair{column-gap:7px}
+ .pre-pair strong{font-size:16px}
+ .pre-pair i{font-size:11px}
+ .pre-teams{padding-left:12px}
+ .pre-data{padding-inline:10px}
+ .pre-stat b{font-size:14px}
+}
+@media(max-width:375px){
+ .issue-bar{margin:4px auto}
+ #issueStamp{font-size:13px}
+ .issue-switch button{padding-inline:11px}
+ .pre-row{grid-template-columns:46px 1fr 7px;gap:7px;padding:14px 11px}
+ .pre-pair{column-gap:5px}
+ .pre-pair strong,.pre-row time{font-size:15px}
+ .pre-teams{padding-left:9px}
+ .pre-stat b span{width:1.38em}
+ .pre-stat b{font-size:13px}
+ .pre-data{padding-inline:6px}
+ .pre-stat{gap:3px}
+ #morningState{font-size:12px}
+}
+
+:root { --journal-height: 72px }
+.journal-masthead {
+  position:sticky;
+  top:0;
+  z-index:9;
+  background:rgb(255 255 255 / 97%);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #e3e7ee;
+  font:500 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+.journal-inner {
+  width: min(1120px,94%);
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:1fr minmax(345px, 39%) 1fr;
+  align-items:center;
+  gap:16px;
+  height:calc(var(--journal-height) - 1px);
+}
+.journal-masthead a {
+  display:flex;
+  align-items:center;
+  white-space:nowrap;
+  text-decoration:none;
+  min-height:44px;
+  touch-action:manipulation;
+}
+.journal-masthead a:focus-visible {outline:3px solid #134589;outline-offset:2px}
+.journal-brand {
+  justify-self:start;
+  gap:9px;
+  color:#151a21;
+  font-size:20px;
+  font-weight:720;
+  line-height:1.26;
+  letter-spacing:.07em;
+}
+.journal-brand svg {width:40px;height:40px}
+.journal-brand small {
+  display:block;
+  color:#5c6777;
+  font-size:12px;
+  letter-spacing:.42em;
+  font-weight:500;
+  margin-top:2px;
+}
+.journal-nav {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.journal-nav {gap:2px; padding:3px;background:#f1f2f4;border-radius:16px}
+.journal-nav a {
+  justify-content:center;gap:7px;padding-inline:8px;min-height:44px;
+  border-radius:13px;color:#4c5561;font-weight:550;font-size:16px;
+}
+.journal-nav svg {width:21px;height:21px;flex:none}
+.journal-nav a[aria-current="page"] {color:#0061be;background:white;font-weight:650;box-shadow:0 1px 5px #1d28321a}
+@media(hover:hover){.journal-nav a:hover{color:#0061be}}
+.journal-tools {justify-self:end}
+#siteLogin {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 20px;
+  font-size:15px;
+  font-weight:600;
+  border-radius:22px;
+  background:#e9f3ff;
+  color:#005ebb;
+  white-space:nowrap;
+}
+#siteSession {display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:14px;color:#526071}
+@media(max-width:870px) {
+  .journal-inner {grid-template-columns:1fr minmax(328px,45%) 1fr;gap:10px}
+  .journal-brand {font-size:17px;gap:6px}
+  .journal-brand svg {width:34px;height:34px}
+  .journal-brand small {font-size:11px;letter-spacing:.36em}
+}
+@media(max-width:760px) {
+  :root {--journal-height:calc(108px + env(safe-area-inset-top))}
+  .journal-inner {
+    width:min(670px,calc(100% - 24px));
+    grid-template-columns:1fr auto;
+    grid-template-rows:44px 50px;
+    gap:1px 10px;
+    padding:calc(5px + env(safe-area-inset-top)) 0 8px;
+  }
+  .journal-brand {font-size:18px;letter-spacing:.07em;gap:7px}
+  .journal-brand small {letter-spacing:.45em}
+  .journal-brand svg {width:36px;height:36px}
+  .journal-tools {grid-column:2;grid-row:1}
+  .journal-nav {grid-column:1/-1;grid-row:2}
+  .journal-nav a {height:44px;font-size:16px;gap:8px}
+  #siteLogin {min-height:44px;padding:0 18px}
+}
+@media(max-width:374px), (max-height:660px) and (max-width:760px) {
+  :root {--journal-height:calc(106px + env(safe-area-inset-top))}
+  .journal-inner {grid-template-rows:44px 50px;row-gap:1px;padding-block:calc(3px + env(safe-area-inset-top)) 6px}
+  .journal-nav {gap:8px}
+  .journal-nav a {height:44px;border-radius:13px;font-size:16px;letter-spacing:0;gap:6px;padding:0 4px}
+  .journal-nav svg {width:22px;height:22px}
+  .journal-nav a:not([aria-current]) {padding-right:16px}
+  .journal-nav a:not([aria-current])::after {right:10px;width:6px;height:6px}
+}
+@media(max-width:339px) {
+  .journal-nav a {font-size:16px}
+  #loginPanel {padding-inline:14px}
+}
+#loginPanel {
+  z-index:40;
+  --view-height: 100vh;
+  --view-offset: 0px;
+  --panel-top: min(calc(var(--journal-height) + 10px), max(10px,calc(var(--view-height) - 250px)));
+  position:fixed;
+  inset:calc(var(--view-offset) + var(--panel-top)) 0 auto;
+  margin:0 auto;
+  width:min(388px,calc(100% - 24px));
+  max-width:none;
+  max-height:calc(var(--view-height) - var(--panel-top) - 8px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  background:white;
+  border:1px solid #e4e9f0;
+  color:#191d25;
+  padding:12px 20px 20px;
+  border-radius:24px;
+  box-shadow:0 12px 60px #14223930;
+}
+#loginPanel:not([open]) {display:none}
+#loginPanel::backdrop {background:#172b4545}
+#loginPanel .login-line {display:flex;align-items:center;justify-content:space-between}
+#loginPanel h2 {font-size:21px;letter-spacing:0}
+#closeLogin {font-size:15px;color:#0066cc;min-height:44px;padding:0 3px 0 14px}
+#loginHint {font-size:14px;color:#596579}
+#loginPanel .access-form {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 8px;margin-top:15px}
+#loginPanel .access-form :is(button,input) {font:inherit;font-size:16px;border-radius:12px;min-height:46px;padding:0 12px}
+#loginPanel input {width:100%;border:1px solid #c0cad8;background:#fcfcfe;color:#191c23}
+#loginPanel input:focus {outline:2px solid #1786f5;outline-offset:0}
+#loginPanel .access-form button {font-weight:600;background:#ecf5ff;color:#0061bd}
+#loginPanel .access-form [type=submit] {grid-column:1/-1;background:#0066cc;color:#fff}
+#loginPanel [role=status] {grid-column:1/-1;font-size:14px;color:#884604}
+#loginPanel [role=status]:empty {display:none}
+.quick,.columns,.profile-head {top:var(--journal-height)}
+.fixtures {top:calc(var(--journal-height) + 12px)}
+#filters {scroll-margin-top:calc(var(--journal-height) + 12px)}
+#materials,#materials .journal-slip,.journal-slip .slip-output {scroll-margin-top:calc(var(--journal-height) + 68px)}
+@media(max-height:300px){
+  #loginHint {display:none}
+  #loginPanel {padding-block:3px 12px}
+  #loginPanel .access-form {margin-top:4px}
+}
+
+.journal-masthead{background:rgb(255 255 255 / 93%);border-color:#dfe3e9}
+.journal-brand{letter-spacing:.015em}
+.journal-brand small{letter-spacing:.31em}
+#siteSession{font-size:13px;gap:4px}
+#siteLogout{display:inline-flex;align-items:center;justify-content:center;font:inherit;min-width:44px;min-height:44px;color:#065eb9}
+#siteLogin{font-size:15px;background:transparent;color:#0061be}
+@media(max-width:760px){
+  .journal-inner{padding:calc(4px + env(safe-area-inset-top)) 0 7px}
+  .journal-nav svg{width:20px;height:20px}
+  .journal-nav a{padding-inline:4px;gap:6px}
+  .journal-brand svg{width:31px;height:31px}
+  .journal-brand small{letter-spacing:.24em}
+}
+
+#browserHint:not([hidden]){
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:1px 8px;
+  max-width:680px;
+  margin:10px auto;
+  padding:12px 16px;
+  font:500 15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  color:#264261;
+  background:#e7f2ff;
+  border-radius:16px
+}
+#browserHint strong{color:#0058b6;font-weight:650;font-size:17px}
+#browserHint button{
+  grid-column:2;grid-row:1/3;
+  min-height:44px;border:0;background:white;border-radius:24px;
+  color:#0058b6;padding:0 14px;font:inherit;cursor:pointer
+}
+#browserHint input,#browserHint [role=status]:not(:empty){grid-column:1/-1;margin-top:8px}
+#browserHint input{font:inherit;font-size:16px;width:100%;min-width:0;border-radius:8px;color:#1d1d1f;background:white;border:1px solid #b0bfd1;padding:8px}
+#browserHint [role=status]:empty{display:none}
+@media(max-width:710px){#browserHint:not([hidden]){margin-inline:3%}}
+
+</style>
+</head>
+<body>
+<header class="journal-masthead">
+  <div class="journal-inner">
+    <a class="journal-brand" href="index.html?v=nav5" aria-label="菡洁真诚日记全赛事调查解析">
+      <svg viewBox="0 0 42 42" fill="none" aria-hidden="true">
+        <circle cx="20" cy="22" r="16" stroke="#0864cc" stroke-width="2.2"/>
+        <path d="M21 14l7 5-3 8H16l-3-8 8-5zm0 0V7m7 12 7-2M13 19l-8-2m11 10-5 7m14-7 5 7" stroke="#0864cc" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="33" cy="9" r="6" stroke="#ffffff" stroke-width="2" fill="#44bada"/>
+      </svg>
+      <span>菡洁真诚日记<small>全赛事调查解析</small></span>
+    </a>
+    <nav class="journal-nav" aria-label="网站板块">
+      <a class="journal-board" href="reviews.html?v=nav5" >
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M6.5 3.5h15v5.8c0 5.5-3.3 9.2-7.5 9.2s-7.5-3.7-7.5-9.2zM6.5 6H2c0 5 2.1 8 6.2 8.5M21.5 6H26c0 5-2.1 8-6.2 8.5M14 18.5v4.75M9 25h10M11.5 24l2.5-1 2.5 1"/>
+          <path d="m14 6.5 1.35 2.7 3 .45-2.18 2.1.5 3-2.67-1.4-2.67 1.4.5-3-2.18-2.1 3-.45z" fill="currentColor" stroke="none"/>
+        </svg>龙虎榜
+      </a>
+      <a class="journal-scan" href="scan.html?v=nav5" aria-current="page">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true">
+          <rect x="1.75" y="4.5" width="24.5" height="19" rx="3.25"/>
+          <path d="M14 4.5v19M2 10h4v8H2m24-8h-4v8h4"/>
+          <circle cx="14" cy="14" r="4.15"/>
+        </svg>全赛事调查
+      </a>
+    </nav>
+    <div class="journal-tools">
+      <button type="button" id="siteLogin" aria-haspopup="dialog" aria-controls="loginPanel">登录</button>
+      <span id="siteSession" role="status" hidden>
+        <svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8.5" fill="#138a62"/><path d="m5.2 9 2.5 2.5 5.2-5.25" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>已登录 <button type="button" id="siteLogout">退出</button>
+      </span>
+    </div>
+  </div>
+</header>
+<div id="browserHint" hidden>
+  <strong>请用手机浏览器打开</strong>
+  <span>可复制链接后粘贴访问</span>
+  <button type="button">复制链接</button>
+  <input aria-label="当前页面链接" readonly hidden>
+  <span role="status"></span>
+</div>
+<dialog id="loginPanel" aria-labelledby="loginTitle" aria-describedby="loginHint">
+  <div class="login-line">
+    <h2 id="loginTitle">网站登录</h2>
+    <button id="closeLogin" type="button" aria-label="关闭登录" autofocus>关闭</button>
+  </div>
+  <p id="loginHint">登录一次，通用全赛事调查和龙虎榜。</p>
+  <form class="access-form">
+    <input type="password" required autocomplete="current-password" aria-label="访问密码" enterkeyhint="go" placeholder="输入访问密码">
+    <button type="button" data-paste-password>粘贴密码</button>
+    <button type="submit">登录并解锁</button>
+    <p role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<script>
+// The existing QR page returns through its nav4 links. Preserve only the
+// selected match or public board filters for that one same-tab return.
+(()=>{
+  if(!/^https?:$/.test(location.protocol))return;
+  const board=!!document.querySelector('.journal-board[aria-current]');
+  const key='journal-return-'+(board?'board':'scan');
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(key));
+    sessionStorage.removeItem(key);
+    const ref=document.referrer && new URL(document.referrer);
+    const viaIndex=!board && ref && ref.href===new URL('index.html?v=nav4',location.href).href;
+    if(saved && !location.hash && new URLSearchParams(location.search).get('v')==='nav4' &&
+       ref.origin===location.origin && (viaIndex || ref.pathname===new URL('share.html',location.href).pathname) &&
+       Date.now()-saved.at<1800000){
+      const url=new URL(location.href);
+      url.hash=saved.hash;
+      history.replaceState(board && saved.filters?{filters:saved.filters,lastScroll:0}:null,'',url);
+    }
+  }catch{}
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('footer a[href^="./share.html?"]') || event.metaKey || event.ctrlKey || event.shiftKey)return;
+    try{
+      const filters=board?history.state?.filters:null;
+      sessionStorage.setItem(key,JSON.stringify({at:Date.now(),hash:location.hash,filters}));
+    }catch{}
+  });
+})();
+</script>
+
+<div class="issue-bar">
+  <time id="issueStamp" aria-live="polite"></time>
+  <button type="button" id="issueRefresh" aria-label="有新资料，刷新此页" hidden>刷新</button>
+  <div class="issue-switch" role="group" aria-label="切换赛事日期">
+    <button type="button" id="showYesterday" aria-pressed="false">昨日</button>
+    <button type="button" id="showToday" aria-pressed="true">今日</button>
+  </div>
+</div>
+<main id="morning" hidden aria-labelledby="morningTitle">
+  <section class="day-cover">
+    <svg class="field-mark" viewBox="0 0 218 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="4" y="4" width="210" height="152" rx="7"/>
+      <path d="M109 4v152M4 35h33v90H4m0-66h14v42H4m210-66h-33v90h33m0-66h-14v42h14"/>
+      <circle cx="109" cy="80" r="29"/><circle cx="109" cy="80" r="3" fill="currentColor"/>
+      <path d="M37 60a24 24 0 0 1 0 40m144 0a24 24 0 0 1 0-40"/>
+    </svg>
+    <h1 id="morningTitle">今日赛程</h1>
+    <div id="morningTotals"></div>
+    <div id="morningState" role="status"><i></i><span></span></div>
+  </section>
+  <section id="slate" aria-label="当期赛程">
+    <div class="slate-head"><h2>全部赛事</h2><span>北京时间</span></div>
+    <div id="agenda"></div>
+    <p id="sourceTime"></p>
+  </section>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav5">查看龙虎榜 <i class="arrow"></i></a></div>
+</main>
+<main id="published" hidden>
+  <h1 class="sr">全赛事调查</h1>
+  <section class="fixtures" aria-label="选场">
+    <div class="filters">
+      <button data-filter="all" aria-pressed="true">全部赛事 <span id="total"></span></button>
+      <button data-filter="cold" aria-pressed="false">每日冷门 <span id="coldCount"></span><i class="key" id="coldLock" aria-label="需要解锁"></i></button>
+    </div>
+    <div class="fixture-index">
+      <div class="day-heading"><b id="dayLabel"></b><span>北京时间</span></div>
+      <div id="matches" aria-label="当期场次"></div>
+    </div>
+  </section>
+  <article class="study" aria-label="单场调查">
+    <nav class="quick" aria-label="选择比赛">
+      <button id="pick" aria-haspopup="dialog">
+        <span class="pick-day" id="position"></span>
+        <span class="pick-cta"><i class="list-icon" aria-hidden="true"></i>选场<i class="arrow down"></i></span>
+      </button>
+    </nav>
+    <div class="card">
+      <section class="scoreboard" aria-live="polite" id="hero"></section>
+      <section class="reading">
+        <div id="copy" aria-live="polite"></div>
+        <div id="gate" hidden></div>
+        <div class="evidence">
+          <span id="source"></span>
+        </div>
+      </section>
+    </div>
+  </article>
+</main>
+<footer>
+  <div><span id="issueFooter"></span><a href="./share.html?from=scan&amp;v=ccb07190">分享网站 <span aria-hidden="true">↗</span></a></div>
+  <details>
+    <summary>数据来源与阅读说明</summary>
+    <p>每日 11:05 起更新今日赛程，赛前调查完成后陆续发布。点「昨日」可查看昨日原文，次日凌晨开球的比赛仍归原销售日。时间均为北京时间，预告场次以体彩最新安排为准。</p>
+    <p>赔率取自中国体彩赛前快照。三项色条按对应赔率的倒数占比绘制，反映当时的定价，不能当作真实概率。普通胜平负未开售时，显示带主队让球数的让球胜平负。双选综合价按两项赔率倒数之和取倒数。</p>
+    <p>主客数据来自该期核过的赛事记录，列出比赛范围与样本场次。杯赛可能借用联赛作背景，两队比赛范围不同时不可直接对比。赛果按主队在前列示。</p>
+    <p>基础方向按常规时间含补时判断。有充分依据时，才补充条件更严格的看法。每日冷门只选与基础方向一致的一场，可能留空。相对热门表示该队胜出的报价在三项中最低，但去除定价差额后的占比未超过一半。赛前分析仅供参考。</p>
+  </details>
+</footer>
+<dialog id="picker" aria-labelledby="pickerTitle">
+  <div class="switch-title"><b id="pickerTitle"></b><button id="closePicker" autofocus>关闭</button></div>
+  <div id="choices"></div>
+</dialog>
+<noscript>请启用 JavaScript 查看比赛档案。</noscript>
+<script id="vault" type="application/json">{"rounds":600000,"salt":"A7E8tQZCrqcNOpkvutuyrA==","iv":"APCxLQ1oSPsfGUt+","payload":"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"}</script>
+<script>// Same-tab login. Store only the derived session key, never a password or rendered record.
+function openSiteLogin(){
+  const panel=document.getElementById('loginPanel');
+  if(!panel.open && !document.getElementById('siteLogin').hidden){
+    if(panel.showModal)panel.showModal();
+    else panel.setAttribute('open','');
+    panel.scrollTop=0;
+  }
+}
+function bindAccessForm(afterUnlock){
+  if(/MicroMessenger/i.test(navigator.userAgent)){
+    const hint=document.getElementById('browserHint');
+    const url=location.origin+location.pathname;
+    const field=hint.querySelector('input'),status=hint.querySelector('[role=status]');
+    hint.hidden=false;
+    hint.querySelector('button').onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(url);
+        field.hidden=true;
+        status.textContent='已复制，请粘贴到手机浏览器打开';
+      }catch{
+        field.value=url;field.hidden=false;field.focus();field.select();
+        field.setSelectionRange(0,url.length);
+        status.textContent='请长按链接复制，粘贴到手机浏览器打开';
+      }
+    };
+  }
+  const panel=document.getElementById('loginPanel'),toggle=document.getElementById('siteLogin');
+  const form=panel.querySelector('form'),input=form.querySelector('input');
+  const message=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]');
+  const vault=JSON.parse(document.getElementById('vault').textContent);
+  const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const session='hj-login:'+location.pathname.replace(/[^/]*$/,'')+':'+vault.salt;
+  let revision=0;
+  function saved(){
+    try{return sessionStorage.getItem(session)}catch{return null}
+  }
+  function storeKey(value){
+    try{
+      if(value)sessionStorage.setItem(session,value);
+      else sessionStorage.removeItem(session);
+    }catch{/* The current page still works when browser storage is disabled. */}
+  }
+  function showState(open){
+    toggle.hidden=open;
+    document.getElementById('siteSession').hidden=!open;
+  }
+  function reset(){
+    ++revision;
+    input.value='';
+    message.textContent='';
+    button.disabled=false;
+    if(panel.close && panel.open)panel.close();
+    else panel.removeAttribute('open');
+  }
+  function resize(){
+    const box=window.visualViewport;
+    panel.style.setProperty('--view-height',(box?.height??innerHeight)+'px');
+    panel.style.setProperty('--view-offset',(box?.offsetTop??0)+'px');
+    const field=document.activeElement;
+    if(field?.matches('.brand-search input') && (innerWidth<=760||matchMedia('(pointer:coarse)').matches)){
+      const rect=field.getBoundingClientRect();
+      const position=rect.top-(box?.offsetTop??0);
+      const desired=document.querySelector('.journal-masthead').offsetHeight+18;
+      if(position<desired-8||position+rect.height>(box?.height??innerHeight)-30)window.scrollBy(0,position-desired);
+    }
+  }
+  resize();
+  window.visualViewport?.addEventListener('resize',resize);
+  window.visualViewport?.addEventListener('scroll',()=>{if(panel.open)resize()});
+  window.addEventListener('resize',resize);
+  document.addEventListener('focusin',e=>{
+    if(e.target.matches('.brand-search input')){
+      document.body.classList.add('password-editing');
+      requestAnimationFrame(resize);
+    }
+  });
+  document.addEventListener('focusout',e=>{
+    if(e.target.matches('.brand-search input'))setTimeout(()=>{
+      if(!document.activeElement?.matches('.brand-search input'))document.body.classList.remove('password-editing');
+    },350);
+  });
+  async function login(cached){
+    const attempt=++revision;
+    let data,token=cached;
+    try{
+      if(!window.crypto?.subtle)throw Error('browser');
+      if(!cached){
+        button.disabled=true;message.textContent='正在登录…';
+        const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value.trim()),'PBKDF2',false,['deriveBits']);
+        const raw=await crypto.subtle.deriveBits({name:'PBKDF2',salt:decode(vault.salt),iterations:vault.rounds,hash:'SHA-256'},material,256);
+        token=btoa(String.fromCharCode(...new Uint8Array(raw)));
+      }
+      const key=await crypto.subtle.importKey('raw',decode(token),{name:'AES-GCM'},false,['decrypt']);
+      const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(vault.iv)},key,decode(vault.payload));
+      data=JSON.parse(new TextDecoder().decode(bytes));
+    }catch(error){
+      if(attempt!==revision)return;
+      if(cached){storeKey(null);return}
+      button.disabled=false;
+      message.textContent=error.message==='browser'?'请使用支持 HTTPS 的新版浏览器。':
+        error.name==='OperationError'?'密码未通过，请重新输入。':'页面数据不完整，请刷新后重试。';
+      input.focus();input.select();
+      return;
+    }
+    if(attempt!==revision || (!cached&&!panel.open))return;
+    if(!cached)storeKey(token);
+    reset();
+    showState(true);
+    afterUnlock(data);
+  }
+  function restore(){
+    const token=saved();
+    if(token)login(token);
+  }
+  document.getElementById('siteLogout').onclick=()=>{
+    reset();
+    storeKey(null);
+    showState(false);
+    lock();
+    toggle.focus({preventScroll:true});
+  };
+  toggle.onclick=openSiteLogin;
+  document.getElementById('closeLogin').onclick=reset;
+  panel.oncancel=e=>{e.preventDefault();reset()};
+  panel.onclick=e=>{
+    if(e.target!==panel)return;
+    const r=panel.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reset();
+  };
+  form.querySelector('[data-paste-password]').onclick=async()=>{
+    const attempt=revision;
+    try{
+      const value=await navigator.clipboard.readText();
+      if(attempt!==revision||!panel.open)return;
+      if(!value?.trim()){message.textContent='剪贴板为空，请先复制密码。';return}
+      input.value=value.trim();
+      message.textContent='已粘贴，点击登录并解锁。';
+    }catch{
+      if(attempt!==revision||!panel.open)return;
+      message.textContent='请长按密码框，选择“粘贴”。';
+      input.focus();
+    }
+  };
+  form.onsubmit=e=>{e.preventDefault();if(!button.disabled)login(null)};
+  addEventListener('pagehide',()=>{reset();showState(false)});
+  addEventListener('pageshow',e=>{if(e.persisted)restore()});
+  showState(false);
+  restore();
+}
+</script>
+<script id="fixture-data" type="application/json">{"formal":null,"days":{"2026-12-22":{"stamp":"2026-12-21 12:08","games":[{"num":"周二001","at":"2026-12-23T02:45","league":"葡超","home":"布拉加","away":"维塞乌","ranks":["",""],"form":["DWLLW","WLLLD"],"venue":[[4,0,0],[2,0,4]],"h2h":[1,0,0],"round":"第15轮"},{"num":"周二002","at":"2026-12-23T04:00","league":"意超杯","home":"国际米兰","away":"拉齐奥","ranks":["",""],"form":["WDLDW","WWDWW"],"venue":[[4,1,0],[4,1,0]],"h2h":[8,2,0]},{"num":"周二003","at":"2026-12-23T04:45","league":"葡超","home":"里斯本竞技","away":"埃斯托里尔","ranks":["",""],"form":["LWDWW","LLLDW"],"venue":[[4,1,0],[0,1,4]],"h2h":[10,0,0],"round":"第15轮"}]}},"yesterday":"2026-12-21","settled":5,"resultsVersion":"0d061f105680e072"}</script>
+<script>
+const archive={"2026-12-21":{"label":"周一","games":[{"num":"001","home":"麦克阿瑟FC","away":"中央海岸水手","league":"澳大利亚超级联赛","at":"12/21 16:00","stamp":"11:31:37","checked":"11:42:03","statsAt":"11:32:59","market":[1.54,3.85,4.35],"handicap":null,"stats":[{"n":4,"scope":"澳超","胜":2,"平":1,"负":1,"进":5,"失":3},{"n":3,"scope":"澳超","胜":0,"平":1,"负":2,"进":2,"失":7}],"neutral":false,"phase":"","lead":"主队在主场4场打进5球，失3球。客队在客场3场打进2球，失7球。","result":"2:3"},{"num":"002","home":"里奥阿维","away":"本菲卡","league":"葡萄牙超级联赛","at":"12/22 02:45","stamp":"11:31:37","checked":"11:42:03","statsAt":"11:32:59","market":[2.8,4.15,1.85],"handicap":2,"stats":[{"n":7,"scope":"葡超","胜":1,"平":2,"负":4,"进":8,"失":18},{"n":7,"scope":"葡超","胜":6,"平":0,"负":1,"进":24,"失":6}],"neutral":false,"phase":"","lead":"主队在主场7场打进8球，失18球。客队在客场7场打进24球，失6球。","result":"2:5"},{"num":"003","home":"切尔西","away":"阿斯顿维拉","league":"英格兰超级联赛","at":"12/22 04:00","stamp":"11:31:37","checked":"11:42:03","statsAt":"11:32:59","market":[1.91,3.3,3.2],"handicap":null,"stats":[{"n":8,"scope":"英超","胜":5,"平":1,"负":2,"进":19,"失":13},{"n":7,"scope":"英超","胜":3,"平":3,"负":1,"进":16,"失":12}],"neutral":false,"phase":"","lead":"主队在主场8场打进19球，失13球。客队在客场7场打进16球，失12球。","result":"0:2"},{"num":"004","home":"毕尔巴鄂竞技","away":"皇家贝蒂斯","league":"西班牙甲级联赛","at":"12/22 04:00","stamp":"11:31:37","checked":"11:42:03","statsAt":"11:32:59","market":[1.83,3.3,3.45],"handicap":null,"stats":[{"n":8,"scope":"西甲","胜":3,"平":3,"负":2,"进":12,"失":7},{"n":8,"scope":"西甲","胜":4,"平":3,"负":1,"进":15,"失":13}],"neutral":false,"phase":"","lead":"主队在主场8场打进12球，失7球。客队在客场8场打进15球，失13球。","result":"2:1"},{"num":"005","home":"法马利康","away":"波尔图","league":"葡萄牙超级联赛","at":"12/22 04:45","stamp":"11:31:37","checked":"11:42:03","statsAt":"11:32:59","market":[7.8,4.35,1.28],"handicap":null,"stats":[{"n":6,"scope":"葡超","胜":2,"平":2,"负":2,"进":7,"失":8},{"n":7,"scope":"葡超","胜":6,"平":1,"负":0,"进":16,"失":5}],"neutral":false,"phase":"","lead":"主队在主场6场打进7球，失8球。客队在客场7场打进16球，失5球。","result":"3:4"}],"coldCount":1,"reader":true,"sections":false}};
+'use strict';
+const el=id=>document.getElementById(id);
+let activeDay='';
+const labels={H:'主胜',D:'平局',A:'客胜',HD:'主队不败',DA:'客队不败'};
+const signed=n=>(n>0?'+':'')+n;
+const odds=n=>Number(n).toFixed(2);
+const escapeText=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let games=[], index=0, unlocked=null, filter='all', savedGame='';
+const day=()=>archive[activeDay];
+const entry=g=>unlocked?.[activeDay]?.[g.num];
+const isCold=g=>entry(g)?.upset || entry(g)?.draw;
+const current=()=>games[index];
+const coldGate=()=>filter==='cold'&&!unlocked?.[activeDay];
+const positionByList=new Map();
+const picker=el('picker');
+const listKey=()=>activeDay+filter;
+function startOfGame(g){
+ const month=g.at.slice(0,2);
+ const year=Number(activeDay.slice(0,4))+(activeDay.slice(5,7)==='12'&&month==='01'?1:0);
+ return Date.parse(year+'-'+g.at.slice(0,5).replace('/','-')+'T'+g.at.slice(6,11)+':00+08:00');
+}
+function firstUpcoming(){
+ if(activeDay===issueClock().yesterday)return day().games[0]?.num;
+ return (day().games.find(g=>startOfGame(g)>Date.now())||day().games[0])?.num;
+}
+function elapsed(g){return startOfGame(g)<=Date.now()}
+function refreshGameTimes(){
+ if(!day() || !current() || coldGate())return;
+ for(const list of [el('matches'),el('choices')]){
+   for(const btn of list.querySelectorAll('[data-game]')){
+     const game=games[Number(btn.dataset.game)];
+     if(game)btn.classList.toggle('past',elapsed(game));
+   }
+ }
+ const mark=el('gameState');
+ if(mark)mark.hidden=!elapsed(current());
+}
+function readRoute(){
+ if(!day())return;
+ const params=new URLSearchParams(location.hash.slice(1));
+ const previous=params.has('date')&&params.get('date')!==activeDay;
+ savedGame=(!previous&&params.get('match'))||firstUpcoming();
+ filter=!previous&&params.get('view')==='cold'?'cold':'all';
+ setGames(savedGame);
+}
+function renderUrl(){
+ const url=new URL(location.href);
+ const params=new URLSearchParams({date:activeDay});
+ if(!coldGate())params.set('match',current().num);
+ else if(savedGame)params.set('match',savedGame);
+ if(filter==='cold')params.set('view','cold');
+ url.hash=params;
+ if(location.href!==url.href)history.replaceState(null,'',url);
+}
+function setGames(num){
+ const all=day().games;
+ if(!day().coldCount)filter='all';
+ games=filter==='cold'&&!coldGate() ? all.filter(isCold).sort((a,b)=>Number(!!entry(b).upset)-Number(!!entry(a).upset)) : all;
+ el('dayLabel').textContent=day().label+' · '+(filter==='cold'?(day().reader?'每日冷门':'冷门高赔'):'赛程');
+ const coldButton=document.querySelector('[data-filter="cold"]');
+ coldButton.hidden=!!day().reader&&!day().coldCount;
+ if(coldButton.parentElement)coldButton.parentElement.classList.toggle('only-all',coldButton.hidden);
+ if(coldButton.firstChild)coldButton.firstChild.nodeValue=day().reader?'每日冷门 ':'冷门高赔 ';
+ el('total').textContent=all.length;
+ el('coldCount').textContent=day().coldCount;
+ el('coldLock').hidden=!!unlocked?.[activeDay];
+ document.querySelector('[data-filter="cold"]').disabled=!day().coldCount;
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
+ el('issueFooter').textContent=activeDay+' 赛前档案 · 北京时间';
+ el('matches').innerHTML=coldGate()?coldIndex():fixtureRows();
+ move(Math.max(0,games.findIndex(g=>g.num===num)));
+}
+function move(next){
+ if (next<0 || next>=games.length) return;
+ index=next;
+ if(filter==='all')savedGame=current().num;
+ renderUrl();
+ const locked=coldGate(),g=current();
+ document.querySelector('.quick').hidden=locked;
+ el('position').textContent=locked?'':day().label+g.num+'  ·  第 '+(index+1)+' / '+games.length+' 场';
+ el('hero').innerHTML=locked?coldCover():scoreboard(g);
+ el('hero').classList.toggle('cover',locked);
+ for(const b of el('matches').querySelectorAll('[data-game]'))b.setAttribute('aria-pressed',Number(b.dataset.game)===index);
+ revealSelected(el('matches'));
+ showReading();
+}
+function coldCover(){
+ return `<div class="cover-kicker">${activeDay}　·　共 ${day().games.length} 场</div>
+   <h2>${day().reader?'每日冷门':'冷门高赔'}</h2><div class="cover-count"><strong>${day().coldCount}</strong> 场入选</div>`;
+}
+function coldIndex(){
+ if(day().reader)return '<div class="index-guide"><b>热门球队能赢吗？</b><p>看看对手能从哪里找到机会，以及热门一方能怎样应对。</p></div>';
+ return `<div class="index-guide">
+  <b>热门不胜</b><p>看热门一方的优势能否变成胜局。</p>
+  <b>普通平局</b><p>两队在常规时间内打平。</p>
+  <b>让球平局</b><p>把主队让球数计入后，两队得分相同。</p>
+ </div>`;
+}
+function coldTag(p){
+ return p.upset?(p.upset.relative?'相对热门不胜':'热门不胜'):p.draw.line?'让球平局':'普通平局';
+}
+function fixtureRows(){
+ return games.map((g,i)=>{
+   const p=entry(g);
+   const detail=filter==='cold'?`<strong>${coldTag(p)} · ${odds(p.upset?.price??p.draw.odds)}</strong>`:escapeText(g.league);
+   const time=(g.at.slice(3,5)===activeDay.slice(-2)?'':'次日 ')+g.at.slice(6);
+   return `<button data-game="${i}" aria-pressed="${i===index}" class="fixture${elapsed(g)?' past':''}">
+     <span class="line"><b>${g.num}</b><span>${detail}</span><time><span class="elapsed-label">已到开球时间 · </span>${time}</time></span>
+     <span class="pair">${escapeText(g.home)} <i>vs</i> ${escapeText(g.away)}</span></button>`;
+ }).join('');
+}
+function revealSelected(list){
+ const button=list.querySelector('[aria-pressed="true"]');
+ if(!button||!list.clientHeight)return;
+ const y=button.getBoundingClientRect().top-list.getBoundingClientRect().top;
+ if(y<0||y+button.offsetHeight>list.clientHeight)list.scrollTop+=y-(list.clientHeight-button.offsetHeight)/2;
+}
+function pickGame(){
+ if(coldGate()||picker.open)return;
+ el('pickerTitle').textContent=day().label+' · '+(filter==='cold'?(day().reader?'每日冷门':'冷门高赔'):'全部赛事')+' '+games.length+' 场';
+ el('choices').innerHTML=fixtureRows();
+ if(picker.showModal)picker.showModal();
+ else picker.setAttribute('open','');
+ el('choices').scrollTop=positionByList.get(listKey())||0;
+ revealSelected(el('choices'));
+}
+function closePicker(){
+ if(!picker.hasAttribute('open'))return;
+ rememberList();
+ if(picker.close)picker.close();
+ else picker.removeAttribute('open');
+ el('choices').textContent='';
+}
+function rememberList(){
+ if(el('choices').clientHeight)positionByList.set(listKey(),el('choices').scrollTop);
+}
+el('choices').addEventListener('scroll',rememberList,{passive:true});
+picker.addEventListener('cancel',rememberList);
+picker.addEventListener('close',()=>{if(!picker.open)el('choices').textContent=''});
+picker.addEventListener('click',e=>{
+ if(e.target!==picker)return;
+ const box=picker.getBoundingClientRect();
+ if(e.clientY<box.top||e.clientY>box.bottom||e.clientX<box.left||e.clientX>box.right)closePicker();
+});
+function finalScore(g){
+ return activeDay===issueClock().yesterday && typeof g?.result==='string' &&
+   /^(?:0|[1-9]\d?):(?:0|[1-9]\d?)$/.test(g.result) ? g.result : '';
+}
+function scoreboard(g){
+ const total=g.market.reduce((a,v)=>a+1/v,0);
+ const titles=g.handicap!=null?['让胜','让平','让负']:['主胜','平局','客胜'];
+ const name=g.handicap!=null?'主'+signed(g.handicap)+' 让球胜平负':'胜平负';
+ const market=g.market.map((v,i)=>`<div><span>${titles[i]}</span><b>${odds(v)}</b></div>`).join('');
+ const scale=g.market.map(v=>`<i style="flex:${(1/v/total).toFixed(6)}"></i>`).join('');
+ const team=(name,role)=>`<div><small>${role}</small><strong class="${name.length>6?'long':''}">${escapeText(name)}</strong></div>`;
+ return `<div class="meta"><b>${escapeText(g.league)}</b><span>${g.at} 开球</span>${g.neutral?'<span>中立场</span>':''}
+   ${finalScore(g)?'<button type="button" id="result" aria-controls="versus" aria-expanded="false">查赛果</button>':''}</div>
+  ${activeDay===issueClock().yesterday?'':'<p id="gameState" '+(elapsed(g)?'':'hidden')+'>已到计划开球时间 · 赛前存档</p>'}
+  <div class="teams">${team(g.home,'主队')}<em id="versus">VS</em>${team(g.away,'客队')}</div>
+  ${market?`<div class="market">${market}</div><div class="scale" aria-hidden="true">${scale}</div>`:''}
+  <div class="market-info">${market?name:'未开售'} <span>体彩报价 · ${g.stamp}</span></div>`;
+}
+function showResult(){
+ const button=el('result'), mark=el('versus');
+ const score=finalScore(current());
+ if(!score||!button||!mark)return;
+ const reveal=mark.textContent==='VS';
+ mark.textContent=reveal?score:'VS';
+ mark.classList.toggle('final',reveal);
+ button.setAttribute('aria-expanded',String(reveal));
+ button.textContent=reveal?'收起赛果':'查赛果';
+}
+
+function block(title,copy,tone=''){
+ return copy?`<section class="block ${tone}"><h3>${escapeText(title)}</h3><p>${escapeText(copy)}</p></section>`:'';
+}
+function stats(g){
+ const rows=g.stats.map((r,k)=>{
+   if(!r)return '<tr><td colspan="6">缺少可比样本</td></tr>';
+   return `<tr><th scope="row">${k?'客队客场':'主队主场'}<small>${escapeText(r.scope)} · ${r.n}场</small></th>
+     ${['胜','平','负','进','失'].map(key=>`<td>${r[key]}</td>`).join('')}</tr>`;
+ }).join('');
+ const limit=g.neutral?'中立场比赛，主客记录仅供背景参考。':g.stats.some(s=>s&&s.scope!==g.league)&&g.league.includes('杯')?'杯赛参考了联赛记录，注意比赛范围。':g.phase==='季后赛'?'仅计入季后赛。':'';
+ return `<table><thead><tr><th>对应场地</th><th>胜</th><th>平</th><th>负</th><th>进</th><th>失</th></tr></thead>
+   <tbody>${rows}</tbody></table><p class="sub">${limit} ${g.espn?'ESPN · ':''}赛前样本 ${g.statsAt||''}</p>`;
+}
+
+function summaryStats(g){
+ if(g.neutral||!g.stats.every(Boolean)||g.stats[0].scope!==g.stats[1].scope)return '';
+ return `<div class="match-stats">${g.stats.map((r,k)=>`<div><small>${k?'客队客场':'主队主场'} · ${r.n} 场</small><b>${r.胜} 胜 ${r.平} 平 ${r.负} 负</b></div>`).join('')}</div>`;
+}
+function drawInfo(d){
+ return d.line?'主'+signed(d.line)+' 让平':'普通平局';
+}
+function drawCondition(d,g){
+ return d.line?`${d.line<0?g.home:g.away}恰好净胜${Math.abs(d.line)}球`:'90 分钟含补时打平';
+}
+function coldName(p){
+ return p.upset?p.upset.favorite+'不胜':drawInfo(p.draw);
+}
+// Only mark the displayed selection. The sealed side of the article holds
+// each separate judgement, never an inferred result for the whole match.
+function tickFor(kind){
+ const g=current();
+ if(!kind||!finalScore(g)||entry(g)?.ticks?.[kind]!==true)return '';
+ return '<svg class="result-tick" viewBox="0 0 16 16" role="img" aria-label="与赛果一致"><path d="M2.5 8.3 6.3 12 13.5 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function callout(tag,name,price,info,tone,kind){
+ return `<div class="call ${tone}"><div><span>${escapeText(tag)}</span><strong>${escapeText(name)}${tickFor(kind)}</strong><b>${escapeText(price)}</b></div>
+  <small>${escapeText(info)}</small></div>`;
+}
+function decision(g,p,cold){
+ if(!cold){
+   const info=p.quoteName.replace('普通胜平负 · ','').replace(' ＋ ','＋');
+   if(!p.price && p.quoteName.includes('普通胜平负未开售')){
+     return callout('仅作判断','普通'+labels[p.main],'','普通胜平负未开售，与上方让球玩法不同','research','main');
+   }
+   return callout('赛前判断',labels[p.main],p.price,info+(+p.price>0&&+p.price<1?' · 仅作判断':''),'','main');
+ }
+ const u=p.upset,d=p.draw;
+ return callout(u?'冷门方向':'高赔方向',coldName(p),odds(u?.price??d.odds),u?u.quoteName:drawCondition(d,g)+' · '+d.sale,'amber',u?'upset':'draw');
+}
+function related(g,p,cold){
+ if(!isCold(g))return '';
+ if(!cold)return `<button class="other-view" data-view="cold"><span>冷门高赔</span>
+  <b>${escapeText(coldName(p))}　${odds(p.upset?.price??p.draw.odds)}</b><i class="arrow"></i></button>`;
+ let text='查看主判断';
+ if(p.upset){
+   const common=[...p.main].filter(code=>p.upset.code.includes(code));
+   if(!common.length)text='两项方向相反，没有重合';
+   else if(p.main===p.upset.code)text='与主判断一致';
+   else text='仅'+common.map(code=>labels[code]).join('、')+'重合';
+ }
+ return `<button class="other-view main-view" data-view="all"><span>主判断 · ${labels[p.main]}</span><b>${text}</b><i class="arrow"></i></button>`;
+}
+function fullDetails(g,p,cold){
+ const parts=[];
+ if(cold){
+   const coldEvidence=p.upset||p.draw;
+   parts.push(block('成立条件',coldEvidence.why||p.supportMore),block('不利因素',coldEvidence.risk||p.riskMore,'warning'));
+   if(p.upset&&p.draw)parts.push('<section class="block"><h3>同场高赔方向</h3><p>'+
+     escapeText(drawInfo(p.draw))+tickFor('draw')+
+     escapeText(' '+odds(p.draw.odds)+'，'+drawCondition(p.draw,g)+'，'+p.draw.sale+'。'+p.supportMore)+'</p></section>');
+   if(p.upset&&p.main!==p.upset.code&&p.main!=='D')parts.push(block('主判断为何不同',p.supportMore));
+ }else{
+   parts.push(block('赛前事实',p.support),block('如何影响判断',p.review||p.supportMore));
+ }
+ parts.push(stats(g));
+ if(p.context)parts.push(block('赛程与动机',p.context));
+ if(p.homePlan)parts.push(block(g.home+'的取胜条件',p.homePlan+p.homeRisk),block(g.away+'的取胜条件',p.awayPlan+p.awayRisk));
+ if(!cold)parts.push(block('需要防范的变化',p.riskMore,'warning'));
+ parts.push(`<p class="sub">资料核至 ${escapeText(g.checked)}　登记 ${escapeText(p.registered)}</p>`);
+ return `<div id="deeper" hidden>${parts.join('')}</div>`;
+}
+function readerContent(g,p,cold){
+ const who={H:g.home+'胜',A:g.away+'胜',HD:g.home+'不败',DA:g.away+'不败',D:'双方打平'};
+ const text=cold?p.coldBrief:p.brief;
+ let content='';
+ if(p.observe){
+   content=block('本场看点',p.readerDetail||g.lead);
+ }else{
+   const u=p.upset;
+   const desc=cold?(u.relative?'相对热门 · ':'热门 · ')+u.favorite+'不胜':'基础方向';
+   const play=p.price?p.quoteName:(p.quoteName.includes('普通胜平负未开售')?'普通胜平负未开售，仅作赛前判断':p.quoteName);
+   const direction=callout(desc,who[p.main],p.price,play,cold?'amber':p.price?'':'research',cold?'upset':'main');
+   content=block(cold?'为什么可能出冷':'比赛看点',text.why)+direction+
+     block('要留意',text.risk,'warning');
+   if(!cold&&p.extra){
+     const x=p.extra;
+     content+='<div class="step-up">'+callout('进取方向',x.title,odds(x.price),x.play+' · '+x.sale,'amber','extra')+
+       '<p>'+escapeText(x.why)+'</p></div>';
+   }
+   if(u)content+='<button class="other-view" data-view="'+(cold?'all':'cold')+'"><span>'+
+       (cold?'回到本场':'每日冷门')+'</span><b>'+(cold?'查看比赛分析':'为什么看好'+escapeText(who[p.main])+'？')+'</b><i class="arrow"></i></button>';
+ }
+ const detail=p.observe?'':block('两队近况',p.readerDetail||p.support)+
+   (!p.readerDetail?block('关键对位',p.supportMore):'');
+ return '<div class="page">'+content+'</div><div id="deeper" hidden>'+detail+stats(g)+
+   block('赛程与阵容',p.context)+
+   (!p.observe&&!p.readerDetail&&p.homePlan?block(g.home+'的机会',p.homePlan+p.homeRisk)+block(g.away+'的机会',p.awayPlan+p.awayRisk):'')+
+   (p.credit?'<p class="sub">资料来源　'+escapeText(p.credit)+'</p>':'')+
+   '<p class="sub">资料核至 '+escapeText(g.checked)+'　基础登记 '+escapeText(p.registered)+'　分析更新 '+escapeText(p.edition)+'</p></div>';
+}
+function showReading(){
+ const g=current(),p=entry(g),cold=filter==='cold',locked=coldGate();
+ const gate=el('gate');
+ gate.hidden=!!p;
+ el('copy').className=p?'opened':'preview';
+ if(p&&day().reader){
+   el('copy').innerHTML=readerContent(g,p,cold);
+   gate.textContent='';
+ }else if(p){
+   const brief=cold?p.coldBrief:p.brief;
+   el('copy').innerHTML=`<div class="page">${decision(g,p,cold)}
+      ${block(cold?'成立依据':'关键依据',brief.why)}
+      ${block('反证',brief.risk,'warning')}
+      ${related(g,p,cold)}
+    </div>${fullDetails(g,p,cold)}`;
+   gate.textContent='';
+ }else{
+   el('copy').innerHTML=locked
+     ?day().reader?block('本期看什么','从主客场表现、人员变化和比赛过程，分析热门球队为什么可能赢不了。登录查看本场资料。'):block('本期看什么','哪些热门球队可能赢不了？哪些比赛值得看平局或恰好赢一球？解锁后查看入选对阵、赛前报价、判断依据和反证。')
+     :block('赛前看点',g.lead)+summaryStats(g);
+   gate.innerHTML='<button type="button" id="openReading" aria-haspopup="dialog"><i class="key" aria-hidden="true"></i>登录查看'+(locked?(day().reader?'每日冷门':'冷门高赔'):'深度调查')+'</button>';
+ }
+ const sourceLink=!locked&&g.link?`<a href="${escapeText(g.link[1])}" target="_blank" rel="noopener noreferrer">${escapeText(g.link[0])} ↗</a>`:'';
+ el('source').innerHTML=p?'':locked?(day().reader?'基础方向与冷门方向一致':'入选场次按比赛去重'):`<span>赛前资料 · ${g.checked}</span>${sourceLink}`;
+ if(p){
+   if(sourceLink)el('deeper').insertAdjacentHTML('beforeend',sourceLink);
+   el('source').innerHTML='<button id="more" aria-controls="deeper" aria-expanded="false">展开调查细节<i class="arrow down"></i></button>';
+ }
+}
+function toggleDetails(){
+ const extra=el('deeper'),button=el('more');
+ extra.hidden=!extra.hidden;
+ button.setAttribute('aria-expanded',String(!extra.hidden));
+ button.innerHTML=extra.hidden?'展开调查细节<i class="arrow down"></i>':'收起调查细节<i class="arrow up"></i>';
+ if(extra.hidden)topView();
+}
+function topView(){if(window.scrollY>0)window.scrollTo(0,0)}
+function changeFilter(kind,match){
+ if(kind===filter)return;
+ closePicker();
+ filter=kind;
+ setGames(match||(kind==='all'?savedGame:null));
+ topView();
+}
+function lock(event){
+ const previous=event?.type==='pagehide'?{url:location.href,state:history.state}:null;
+ closePicker();
+ el('gate').textContent='';
+ positionByList.clear();
+ dayRoutes.clear();
+ const num=filter==='all'?current()?.num:savedGame;
+ unlocked=null;filter='all';
+ if(day())setGames(num);
+ if(previous)history.replaceState(previous.state,'',previous.url);
+}
+addEventListener('pageshow',event=>{if(event.persisted && day())readRoute()});
+bindAccessForm(data=>{
+ if(!day()){unlocked=data;return}
+ const num=filter==='all'?current()?.num:(current()?.num||savedGame);
+ unlocked=data;
+ setGames(num);topView();
+});
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');
+ if(!b||b.disabled)return;
+ const d=b.dataset;
+ if(!day())return;
+ if(d.filter){changeFilter(d.filter);return}
+ if(d.view){changeFilter(d.view,current().num);return}
+ if(d.game!=null){
+   closePicker();move(Number(d.game));topView();
+ }else if(b.id==='more')toggleDetails();
+ else if(b.id==='result')showResult();
+ else if(b.id==='pick')pickGame();
+ else if(b.id==='closePicker')closePicker();
+ else if(b.id==='openReading')openSiteLogin();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&picker.hasAttribute('open')){closePicker();return}
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,select,textarea,form'))return;
+ if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+ const step=e.key==='ArrowUp'?-1:1;
+ const list=picker.hasAttribute('open')?el('choices'):el('matches');
+ if(!list.clientHeight||coldGate())return;
+ if(!picker.hasAttribute('open')&&!e.target.closest('#matches'))return;
+ const i=e.target.dataset.game!=null?+e.target.dataset.game:index;
+ const next=list.querySelector('[data-game="'+(i+step)+'"]');
+ if(next){e.preventDefault();next.focus()}
+});
+addEventListener('hashchange',()=>{
+ closePicker();
+ const before=activeDay;
+ refreshIssue();
+ if(before===activeDay)readRoute();
+});
+addEventListener('pagehide',lock);
+if(typeof window.setInterval==='function'){
+  window.setInterval(refreshGameTimes,10000);
+  addEventListener('focus',refreshGameTimes);
+  document.addEventListener('visibilitychange',refreshGameTimes);
+}
+
+// Both tabs use Beijing calendar dates. A match stays in its original
+// sales day's article even when it starts after midnight.
+const fixtures=JSON.parse(el('fixture-data').textContent);
+function businessDay(now=Date.now()){
+ return new Date(now+8*3600000).toISOString().slice(0,10);
+}
+function issueClock(now=Date.now()){
+ const ms=(now+8*3600000)%86400000;
+ const retire=11*3600000,open=retire+5*60000;
+ const previous=ms<retire,changeover=!previous&&ms<open;
+ const wait=(previous?retire:changeover?open:86400000)-ms;
+ return {date:businessDay(now),yesterday:businessDay(now-86400000),previous,changeover,wait};
+}
+function dayText(key){
+ const d=new Date(key+'T00:00:00Z');
+ return (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日　星期'+'日一二三四五六'[d.getUTCDay()];
+}
+function detailFacts(g){
+ const out=[];
+ if(g.ranks.some(Boolean)){
+   out.push('<div class="pre-stat"><b>'+escapeText(g.ranks[0]||'—')+'</b><span>联赛排名</span><b>'+escapeText(g.ranks[1]||'—')+'</b></div>');
+ }
+ if(g.form){
+   const form=s=>Array.from(s,c=>'<span class="form-'+c+'">'+({W:'胜',D:'平',L:'负'})[c]+'</span>').join('');
+   out.push('<div class="pre-stat"><b>'+form(g.form[0])+'</b><span>近5场</span><b>'+form(g.form[1])+'</b></div>');
+ }
+ const record=s=>s[0]+'胜 '+s[1]+'平 '+s[2]+'负';
+ if(g.venue)out.push('<div class="pre-stat"><b>'+record(g.venue[0])+'</b><span>主 / 客场</span><b>'+record(g.venue[1])+'</b></div>');
+ if(g.h2h)out.push('<div class="pre-past">近 '+g.h2h.reduce((a,b)=>a+b,0)+' 次交锋　'+escapeText(g.home)+' '+record(g.h2h)+'</div>');
+ if(g.form)out.push('<small>近况从左至右，最右为最近一场</small>');
+ if(g.venue)out.push('<small>主客场战绩取自各队最近最多 10 场中的对应场次</small>');
+ if(g.market){
+   const title=g.handicap==null?'胜平负':'让球胜平负 · 主'+signed(g.handicap);
+   const names=g.handicap==null?['主胜','平局','客胜']:['让胜','让平','让负'];
+   out.push('<div class="pre-market">'+g.market.map((v,k)=>'<div>'+names[k]+' <b>'+odds(v)+'</b></div>').join('')+'</div><small>'+title+'　体彩报价 · '+g.priced+'</small>');
+ }
+ return out.join('');
+}
+function agendaRow(g){
+ const sides='<span class="pre-pair"><strong>'+escapeText(g.home)+'</strong><i>VS</i><strong>'+escapeText(g.away)+'</strong></span>';
+ const clock=(g.at.slice(0,10)===activeDay?'':'<small>次日</small>')+g.at.slice(11);
+ const facts=detailFacts(g);
+ const row='<time datetime="'+g.at+':00+08:00">'+clock+'</time><span class="pre-teams"><span class="pre-meta">'+escapeText(g.num)+'　'+escapeText(g.league)+(g.round?' · '+escapeText(g.round):'')+'</span>'+sides+'</span>';
+ if(!facts)return '<div class="pre-row">'+row+'</div>';
+ return '<details class="forecast" data-fixture="'+g.num.slice(-3)+'"><summary class="pre-row">'+row+'<i class="arrow"></i></summary><div class="pre-data">'+facts+'</div></details>';
+}
+function showAgenda(date,waiting,yesterday){
+ const slate=waiting||yesterday?null:fixtures.days[date], upcoming=slate?.games||[];
+ el('morningTitle').textContent=yesterday?'昨日原文':'今日赛程';
+ el('morningTotals').innerHTML=upcoming.length?'<b>'+upcoming.length+'</b> 场比赛<span></span><b>'+new Set(upcoming.map(g=>g.league)).size+'</b> 项赛事':'';
+ const status=el('morningState').querySelector('span');
+ if(yesterday)status.textContent='暂无昨日原文';
+ else if(waiting)status.textContent='11:05 起更新今日赛程';
+ else status.textContent=upcoming.length?'赛前调查完成后，本页自动更新':'等待赛程确认';
+ el('pendingText').textContent=yesterday?'可切换到「今日」查看最新赛程。':
+   waiting&&archive[issueClock().yesterday]?'可先点「昨日」阅读上一期赛前调查。':'赛程确认后，本页将自动更新。';
+ el('agenda').innerHTML=upcoming.map(agendaRow).join('');
+ el('sourceTime').textContent=upcoming.length?'赛程来源　中国体育彩票 · '+slate.stamp.slice(5).replace("-","/")+' 更新':'';
+ el('slate').hidden=!upcoming.length;
+ el('pendingHelp').hidden=!!upcoming.length;
+ el('issueFooter').textContent=date+' · 北京时间';
+ el('morning').hidden=false;
+}
+
+let calendarDate='', selectedDate='';
+const dayRoutes=new Map();
+function chooseIssue(yesterday){
+ const clock=issueClock();
+ if(calendarDate!==clock.date)refreshIssue();
+ const target=yesterday?clock.yesterday:clock.date;
+ if(target===selectedDate)return;
+ dayRoutes.set(selectedDate,{hash:location.hash,state:history.state});
+ const saved=dayRoutes.get(target);
+ const url=new URL(location.href);
+ url.hash=saved?.hash||'date='+target;
+ history.pushState(saved?.state||null,'',url);
+ refreshIssue();
+}
+el('showYesterday').addEventListener('click',()=>chooseIssue(true));
+el('showToday').addEventListener('click',()=>chooseIssue(false));
+
+function redrawDay(){
+ const clock=issueClock();
+ const rollover=calendarDate && clock.date!==calendarDate;
+ if(rollover){
+   dayRoutes.clear();
+   positionByList.clear();
+ }
+ calendarDate=clock.date;
+ const params=new URLSearchParams(location.hash.slice(1));
+ const yesterday=!rollover && params.get('date')===clock.yesterday;
+ selectedDate=yesterday?clock.yesterday:clock.date;
+ const waiting=!yesterday&&(clock.previous||clock.changeover);
+ // Never let today's unpublished issue appear during the 11:00 handover.
+ // The previous article is independent and stays readable throughout.
+ const fresh=waiting?selectedDate+'-pending':selectedDate;
+ if(fresh===activeDay)return;
+ const changed=!!activeDay;
+ closePicker();
+ activeDay=fresh;
+ games=[];index=0;savedGame='';filter='all';
+ for(const id of ['matches','choices','copy','hero','gate','source','agenda','position','pickerTitle','dayLabel','total','coldCount'])el(id).replaceChildren();
+ el('published').hidden=true;
+ el('morning').hidden=true;
+ el('issueStamp').textContent=dayText(selectedDate);
+ el('issueStamp').dateTime=selectedDate;
+ el('issueRefresh').hidden=true;
+ el('showToday').setAttribute('aria-pressed',String(!yesterday));
+ el('showYesterday').setAttribute('aria-pressed',String(yesterday));
+ if(rollover||(params.has('date')&&params.get('date')!==selectedDate)){
+   history.replaceState(null,'',location.pathname+location.search);
+ }
+ if(day()){
+   el('published').hidden=false;
+   readRoute();
+ }else{
+   showAgenda(selectedDate,waiting,yesterday);
+ }
+ if(changed)topView();
+}
+
+let probing=false,lastProbe=0,clockTimer;
+function refreshedUrl(){
+ const url=new URL(location.href);
+ url.searchParams.set('edition',Math.floor(Date.now()/60000));
+ return url;
+}
+el('issueRefresh').addEventListener('click',()=>location.replace(refreshedUrl().href));
+async function checkNewIssue(){
+ const clock=issueClock();
+ const yesterday=activeDay===clock.yesterday;
+ if(document.hidden||probing||clock.previous||clock.changeover||!/^https?:$/.test(location.protocol)||
+    el('loginPanel').open||(!yesterday&&(day()||activeDay!==clock.date)))return;
+ const stamp=Date.now();
+ if(lastProbe && stamp-lastProbe<45000)return;
+ lastProbe=stamp;probing=true;
+ const target=activeDay;
+ const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),12000);
+ try{
+   const url=refreshedUrl();
+   url.hash='';
+   const response=await fetch(url,{cache:'no-store',mode:'same-origin',signal:stop.signal});
+   if(!response.ok)return;
+   const text=await response.text();
+   const info=text.match(/<script id="fixture-data" type="application\/json">([^<]+)<\/script>/);
+   if(!info||target!==activeDay||calendarDate!==businessDay()||el('loginPanel').open||document.hidden)return;
+   const newer=JSON.parse(info[1]);
+   if(yesterday){
+     // Do not interrupt an article or a login just to refresh scores.
+     if(newer.yesterday===target && (!day() || fixtures.yesterday!==target ||
+       (newer.resultsVersion && newer.resultsVersion!==fixtures.resultsVersion)))
+       el('issueRefresh').hidden=false;
+     return;
+   }
+   if(newer.formal===target){
+     const num=el('agenda').querySelector('details[open]')?.dataset.fixture;
+     if(num)url.hash='date='+target+'&match='+num;
+     else url.hash=location.hash;
+     location.replace(url.href);
+   }else if(newer.days?.[target]?.games?.length && (!fixtures.days[target]||newer.days[target].stamp>fixtures.days[target].stamp)){
+     url.hash=location.hash;
+     location.replace(url.href);
+   }
+ }catch{/* A failed connection leaves the current page intact. */}
+ finally{probing=false;clearTimeout(limit)}
+}
+function refreshIssue(){
+ const was=activeDay,started=Date.now();
+ redrawDay();
+ if(was!==activeDay)lastProbe=0;
+ checkNewIssue();
+ clearTimeout(clockTimer);
+ const delay=Math.min(issueClock(started).wait,day()?300000:60000);
+ clockTimer=setTimeout(refreshIssue,Math.max(0,started+delay-Date.now()));
+}
+for(const signal of ['focus','pageshow','online'])addEventListener(signal,refreshIssue);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshIssue()});
+el('agenda').addEventListener('toggle',event=>{
+ const row=event.target;
+ if(!row.open)return;
+ for(const other of el('agenda').querySelectorAll('details[open]'))if(other!==row)other.open=false;
+ requestAnimationFrame(()=>{
+  if(row.getBoundingClientRect().top<document.querySelector('.journal-masthead').offsetHeight)
+   row.scrollIntoView({block:'start'});
+ });
+},true);
+refreshIssue();
+
+</script>
+</body>
+</html>
