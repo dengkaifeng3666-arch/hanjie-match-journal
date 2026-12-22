@@ -29,16 +29,16 @@ nav>*:active{filter:brightness(.92)}
 @media(max-height:660px){header{height:48px;margin:0 0 6px}nav{margin-top:14px}p{margin-top:10px}}
 </style></head><body><main>
 <header>
- <a id="back" href="./index.html?v=nav4">
+ <a id="back" href="./scan.html?v=nav4">
   <svg viewBox="0 0 20 20" width="19" height="19" fill="none" aria-hidden="true"><path d="m13 3-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span>全赛事调查</span>
+  <span>资讯 VIP</span>
  </a>
  <h1>分享网站</h1>
 </header>
 <p id="wechat" hidden>请复制下方链接，粘贴到手机浏览器中打开。</p>
-<img id="card" src="./share.png?v=ccb07190" width="1080" height="1350" alt="菡洁真诚日记 · 全赛事调查与龙虎榜二维码。请用浏览器打开。">
+<img id="card" src="./share.png?v=39b8f041" width="1080" height="1350" alt="菡洁真诚日记 · 龙虎榜与资讯 VIP 二维码。请用浏览器打开。">
 <nav aria-label="分享方式">
- <a id="save" download="菡洁真诚日记-二维码.png" href="./share.png?v=ccb07190">
+ <a id="save" download="菡洁真诚日记-二维码.png" href="./share.png?v=39b8f041">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
   保存图片
  </a>
@@ -66,7 +66,7 @@ card.addEventListener('error',unavailable);
 if(card.complete&&!card.naturalWidth)unavailable();
 if(document.referrer && history.length>1){
   const ref=new URL(document.referrer);
-  if(ref.origin===location.origin && (ref.pathname===back.pathname || (!fromBoard && ref.pathname===new URL('./',location.href).pathname))){
+  if(ref.origin===location.origin && (ref.pathname===back.pathname || (fromBoard && ['./','./index.html'].some(path=>ref.pathname===new URL(path,location.href).pathname)))){
     back.onclick=e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey){e.preventDefault();history.back()}};
   }
 }
