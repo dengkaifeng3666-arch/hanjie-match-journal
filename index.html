@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="board-version" content="2026-12-22.1797945705357.d3b3b8db5502f513">
+<meta name="board-version" content="2026-12-22.1797946512223.45e90e4a01ad849f">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -356,7 +356,7 @@ footer a {padding:12px 0}
 @media(min-width:880px) {
   #filters {display:grid;grid-template-columns:4fr 5fr;column-gap:clamp(25px,5vw,64px);align-items:center}
   #mode {margin:0}
-  #categories,#playTags,#content {grid-column:1/-1;min-width:0}
+  #categories,#playTags,#unclassified,#content {grid-column:1/-1;min-width:0}
 }
 .brand-search {scroll-margin-top:calc(var(--journal-height) + 9px)}
 #searchOpen {display:flex;align-items:center;gap:9px;background:#e6effc;border-radius:16px;padding:0 14px}
@@ -749,7 +749,7 @@ footer a {padding:12px 0}
 }
 
 /* Unranked daily cards use a separate disclosure, outside all standings. */
-#unclassified {margin-top:14px;border:1px solid #dce6f3;border-radius:18px;background:white;overflow:hidden}
+#unclassified {scroll-margin-block:calc(var(--journal-height, 108px) + 12px) 16px;margin-top:14px;border:1px solid #dce6f3;border-radius:18px;background:white;overflow:hidden}
 #unclassified summary {display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 17px;list-style:none;cursor:pointer;color:#164373;background:linear-gradient(112deg,#eef6ff,#fafcff)}
 #unclassified summary::-webkit-details-marker {display:none}
 #unclassified summary b {display:flex;align-items:center;gap:8px}
@@ -757,6 +757,32 @@ footer a {padding:12px 0}
 #unclassified summary small {margin-left:auto;font-size:13px;color:#486581}
 #unclassified summary::after {content:'';width:7px;height:7px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);margin:-3px 2px 0 3px;transition:transform .18s}
 #unclassified[open] summary::after {transform:rotate(225deg);margin-top:3px}
+#unclassified summary .fold-action {color:#075cae;font-size:14px;font-weight:550}
+#unclassified[open] .when-closed,#unclassified:not([open]) .when-open {display:none}
+#unclassified .supplement-body {
+  /* Keep the disclosure control outside the scrolling list and above the ranking. */
+  max-height:min(480px,52vh,calc(100vh - var(--journal-height,108px) - 98px));
+  max-height:min(480px,52dvh,calc(100dvh - var(--journal-height,108px) - 98px));
+  min-height:0;overflow-y:auto;scroll-padding-block:8px;
+  -webkit-overflow-scrolling:touch;
+}
+#unclassified .supplement-body:focus-visible {outline:2px solid var(--blue);outline-offset:-3px}
+#unclassified .supplement-item {min-width:0}
+#unclassified .supplement-item>span {min-width:0;white-space:normal;overflow-wrap:anywhere}
+#unclassified .supplement-item>small {max-width:38%;text-align:right;white-space:normal;overflow-wrap:anywhere}
+#unclassified .fold-bottom {display:block;padding:10px;width:100%;min-height:44px;color:var(--blue);font-size:14px;font-weight:550;border-top:1px solid var(--line)}
+#unclassified .fold-bottom:focus-visible {outline-offset:-3px}
+@media(min-width:880px) {
+  #unclassified .supplement-body {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;padding-inline:22px}
+  #unclassified .supplement-body h3,#unclassified .fold-bottom {grid-column:1/-1}
+  #unclassified .supplement-item {padding-block:10px}
+}
+@media(max-width:359px) {
+  #unclassified summary {padding-inline:12px;gap:7px}
+  #unclassified .supplement-body {padding-inline:12px}
+  #unclassified .supplement-item {flex-wrap:wrap;gap:4px 8px}
+  #unclassified .supplement-item>small {max-width:100%}
+}
 .supplement-body {padding:0 17px}
 .supplement-body h3 {font-size:15px;color:#164373;margin:0;padding:15px 0 6px}
 .supplement-body h3 small {font-size:12px;font-weight:500;color:var(--soft)}
@@ -2546,13 +2572,46 @@ function supplementHTML(cards,search=false) {
 function supplementScope() {
   return currentCards().filter(c=>(sport===allSports || c.sport===sport) && (!uploadedOnly || cardsById.has(c.id)));
 }
+// Native details keeps keyboard and screen-reader behaviour. Scroll only on
+// explicit open, never when background refreshes redraw the ranking.
+function revealSupplement(panel) {
+  requestAnimationFrame(()=>{
+    if (!panel.open || panel.hidden || !panel.getClientRects().length) return;
+    const bounds=panel.getBoundingClientRect();
+    const top=(document.querySelector('.journal-masthead')?.getBoundingClientRect().bottom||0)+12;
+    const bottom=(window.visualViewport?.height || window.innerHeight)-16;
+    const delta=bounds.top<top ? bounds.top-top : Math.min(bounds.top-top,Math.max(0,bounds.bottom-bottom));
+    if (delta) window.scrollBy(0,Math.round(delta));
+  });
+}
+const supplementPanel=byId('unclassified');
+supplementPanel?.addEventListener('toggle',()=>{
+  if (!supplementPanel.open) return;
+  const body=supplementPanel.querySelector('.supplement-body');
+  if (body) body.scrollTop=0;
+  revealSupplement(supplementPanel);
+});
+function closeSupplement() {
+  supplementPanel.open=false;
+  supplementPanel.querySelector('summary')?.focus({preventScroll:true});
+  supplementPanel.scrollIntoView({block:'nearest'});
+}
+supplementPanel?.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && supplementPanel.open) {
+    event.preventDefault();
+    closeSupplement();
+  }
+});
+supplementPanel?.addEventListener('click',event=>{
+  if (event.target.closest('.fold-bottom')) closeSupplement();
+});
 function showSupplement() {
   const panel=byId('unclassified');
   if (!panel) return;
   const cards=supplementScope().filter(c=>(category==='全部'||category===c.category) &&
     (!selectedPlay || canonicalPlay(c.market)===selectedPlay));
   panel.hidden=!cards.length;
-  if (!cards.length) {panel.innerHTML='';return}
+  if (!cards.length) {panel.open=false;panel.innerHTML='';return}
   const buckets=new Map();
   for (const c of cards) {
     const key=c.category||'';
@@ -2564,7 +2623,17 @@ function showSupplement() {
     const title=category==='全部'?'<h3>'+nameHTML(tier||'未标档')+' <small>'+rows.length+' 款</small></h3>':'';
     return title+supplementHTML(rows);
   }).join('');
-  panel.innerHTML='<summary><b>未分类 <span>'+cards.length+'</span></b><small>暂不排名</small></summary><div class="supplement-body">'+groups+'</div>';
+  const markup='<summary><b>未分类 <span>'+cards.length+'</span></b><small>暂不排名</small>'+
+    '<strong class="fold-action when-closed">展开</strong><strong class="fold-action when-open">收起</strong></summary>'+
+    '<div class="supplement-body" tabindex="0" role="region" aria-label="未分类推荐单">'+groups+
+    '<button type="button" class="fold-bottom">收起未分类</button></div>';
+  // Preserve the reading position when returning from a detail in the same group.
+  const scope=[day,sport,category,selectedPlay,uploadedOnly].join('|');
+  if (panel.dataset.scope!==scope || !panel.innerHTML) {
+    panel.dataset.scope=scope;
+    panel.innerHTML=markup;
+  }
+
 }
 
 function rankingPool(rows) {
