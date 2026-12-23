@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
 <meta name="description" content="北京时间每日 11:05 起更新赛程。逐场了解两队近况、阵容和打法，查看基础方向与每日冷门。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2042%2042%22%20fill%3D%22none%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2220%22%20cy%3D%2222%22%20r%3D%2216%22%20stroke%3D%22%230864cc%22%20stroke-width%3D%222.2%22/%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M21%2014l7%205-3%208H16l-3-8%208-5zm0%200V7m7%2012%207-2M13%2019l-8-2m11%2010-5%207m14-7%205%207%22%20stroke%3D%22%230864cc%22%20stroke-width%3D%222.1%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2233%22%20cy%3D%229%22%20r%3D%226%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%222%22%20fill%3D%22%2344bada%22/%3E%0A%20%20%20%20%20%20%3C/svg%3E">
+<meta name="application-name" content="菡">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="菡">
+<link rel="apple-touch-icon" sizes="180x180" href="./han-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./han-192.png">
+<link rel="manifest" href="./han.webmanifest">
 <title>资讯 VIP · 菡洁真诚日记</title>
 <style>
 :root{
@@ -733,6 +739,73 @@ html.reading-notices {overflow:hidden}
 .journal-tools #noticeButton{color:#191c23}
 .journal-tools #noticeBadge{font:620 11px/17px -apple-system,BlinkMacSystemFont,sans-serif;top:2px;min-width:17px;height:17px;padding:0 4px;border:none;box-shadow:0 0 0 2px white;background:#ec3541}
 
+/* Phone home-screen access. The one-time invitation stays in the list flow. */
+#homeTip[hidden],#homeOpen[hidden],#homeGuide:not([open]),#homeGuide [hidden]{display:none}
+.home-mark{
+  display:grid;place-items:center;flex:none;aspect-ratio:1;color:white;
+  font:650 30px/1 "PingFang SC","Microsoft YaHei",sans-serif;
+  width:42px;border-radius:23%;background:linear-gradient(155deg,#2084ff,#085cff 58%,#0543e6)
+}
+#homeOpen,#homeTip,#homeGuide{
+  box-sizing:border-box;font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+  letter-spacing:normal
+}
+#homeOpen,#homeTip button,#homeGuide button{
+  cursor:pointer;touch-action:manipulation;border:none;font:inherit;font-weight:550;
+  min-height:44px;min-width:44px
+}
+#homeOpen{
+  display:flex;align-items:center;gap:10px;flex:none;width:100%;border-top:1px solid #e5eaf0;
+  padding:10px var(--edge);color:#065dc2;background:#f7faff;font-size:15px
+}
+#homeOpen .home-mark{width:27px;font-size:20px}
+#homeOpen span:last-child{margin-left:auto;font-size:20px;line-height:1}
+#homeTip{
+  display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;
+  margin:9px;background:#f0f6ff;border-radius:18px;color:#172438
+}
+#homeTip strong{display:block;font-size:15px;font-weight:620;margin-bottom:6px}
+#homeTip #homeLater{margin-left:auto;flex:none;background:none;color:#495c76;font-size:13px;padding:0}
+#homeAdd,#homeNative,#homeSafari button{
+  background:#075fd1;color:white;border-radius:24px;padding:6px 16px;font-size:14px
+}
+#homeTip #homeAdd{font-size:14px}
+html.reading-home{overflow:hidden}
+#homeGuide{
+  position:fixed;inset:0;margin:auto;z-index:65;overflow:auto;overscroll-behavior:contain;
+  border:none;border-radius:26px;width:min(390px,calc(100% - 28px));max-width:none;
+  max-height:calc(100vh - 54px);max-height:calc(100dvh - 54px - env(safe-area-inset-bottom));
+  padding:25px 21px 13px;background:#fff;color:#182132;box-shadow:0 15px 58px #0f294a29;text-align:center
+}
+#homeGuide::backdrop{background:#1020396b;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#homeGuide .home-mark{width:56px;font-size:40px;margin:auto}
+#homeGuide h2{margin:14px 0 3px;font-size:22px;letter-spacing:.01em;font-weight:660;line-height:1.35}
+#homeGuide p{color:#586678;margin:0 0 10px;font-size:14px;line-height:1.6}
+#homeGuide svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+#homeGuide svg.home-dots{fill:currentColor;stroke:none}
+#homeGuide #homeClose{
+  position:absolute;top:10px;right:10px;border-radius:50%;padding:0;display:grid;place-items:center;
+  background:radial-gradient(circle,#f0f2f6 15px,transparent 15.5px);color:#40546c
+}
+#homeGuide ol{list-style:none;margin:0;padding:0;text-align:left}
+#homeGuide li{display:flex;gap:13px;align-items:center;min-height:42px;padding:14px 0;font-weight:560}
+#homeGuide li+li{border-top:1px solid #e5eaf0}
+#homeGuide li svg{width:25px;height:25px;color:#0866da;flex:none}
+#homeGuide li small{display:block;color:#5e6877;font-weight:400;font-size:13px;margin-top:3px}
+#homeSafari{background:#f1f6ff;border-radius:16px;padding:12px}
+#homeSafari span:not(:empty){display:block;font-size:13px;margin-top:6px}
+#homeSafari input{font-size:16px;margin-top:8px;max-width:100%;box-sizing:border-box}
+@media(max-width:360px){
+  #homeTip{margin:6px;padding:11px 10px;gap:8px}
+  #homeTip strong{font-size:14px}
+  #homeTip .home-mark{width:32px;font-size:23px}
+  #homeGuide{padding-inline:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #homeTip,#homeGuide[open]{animation:home-in .2s ease-out}
+  @keyframes home-in{from{opacity:.1;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+}
+
 </style>
 </head>
 <body>
@@ -782,6 +855,10 @@ html.reading-notices {overflow:hidden}
     <p id="noticeEmpty" hidden>暂无公告</p>
     <p id="noticeMemory" hidden>浏览器未保存已读记录，刷新后可能再次提醒。</p>
   </div>
+  <button type="button" id="homeOpen" hidden>
+    <span class="home-mark" aria-hidden="true">菡</span>添加到手机桌面
+    <span aria-hidden="true">›</span>
+  </button>
 </dialog>
 <script>
 (() => {
@@ -880,9 +957,223 @@ html.reading-notices {overflow:hidden}
   <strong>请用手机浏览器打开</strong>
   <span>可复制链接后粘贴访问</span>
   <button type="button">复制链接</button>
-  <input aria-label="当前页面链接" readonly hidden>
+  <input aria-label="龙虎榜首页链接" readonly hidden>
   <span role="status"></span>
 </div>
+<aside id="homeTip" hidden aria-label="添加桌面提示">
+  <span class="home-mark" aria-hidden="true">菡</span>
+  <div>
+    <strong>下次不用再找链接了</strong>
+    <button id="homeAdd" type="button">添加到手机桌面</button>
+  </div>
+  <button id="homeLater" type="button" aria-label="暂时不用，关闭添加桌面提示">暂时不用</button>
+</aside>
+<dialog id="homeGuide" aria-labelledby="homeTitle">
+  <button id="homeClose" type="button" autofocus aria-label="关闭添加指引">
+    <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg>
+  </button>
+  <span class="home-mark" aria-hidden="true">菡</span>
+  <h2 id="homeTitle">添加到手机桌面</h2>
+  <p>以后轻点「菡」，直接打开龙虎榜。</p>
+  <button id="homeNative" type="button" hidden>添加到手机桌面</button>
+  <div id="homeSafari" hidden>
+    <p>请先复制首页链接，用 Safari 打开。</p>
+    <button type="button">复制首页链接</button>
+    <input aria-label="龙虎榜首页链接" readonly hidden>
+    <span role="status"></span>
+  </div>
+  <ol id="homeApple" hidden>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>
+      <div>在 Safari 点「共享」<small>也可从地址栏的页面菜单找到。</small></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10m-5-5v10"/></svg>
+      <div>选「添加到主屏幕」<small>没找到时，滑到底部点「编辑操作」。</small></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+      <div>确认名称为「菡」，点「添加」<small>如有「作为网页 App 打开」，请开启。</small></div></li>
+  </ol>
+  <ol id="homeAndroid" hidden>
+    <li><svg class="home-dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>
+      <div id="homeMenu"></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 10-8 10 8M5 9v12h14V9M9 14h6m-3-3v6"/></svg>
+      <div><span id="homeAction"></span><small id="homeAlternative" hidden></small></div></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+      <div><span id="homeConfirm"></span><small id="homeName" hidden>名称填「菡」后确认。</small></div></li>
+  </ol>
+</dialog>
+<script>
+;(() => {
+  'use strict';
+  if(!/^https?:$/.test(location.protocol))return;
+  const get=id=>document.getElementById(id);
+  const home=new URL('./',location.href);
+  const ua=navigator.userAgent;
+  const ios=/iPad|iPhone|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const android=/Android|HarmonyOS/i.test(ua);
+  const mobile=ios||android||navigator.userAgentData?.mobile;
+  const embedded=/MicroMessenger|Weibo|QQ\/|DingTalk|AlipayClient|BytedanceWebview|Aweme|FBAN|FBAV|Instagram|; wv\)/i.test(ua);
+  const ownWindow=matchMedia('(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui)');
+  const standalone=()=>!!navigator.standalone||ownWindow.matches;
+  const key='han:desktop-hint:'+home.pathname;
+  function remembered(){
+    try{return localStorage.getItem(key)==='1'}catch{return false}
+  }
+  function remember(){
+    try{localStorage.setItem(key,'1')}catch{}
+  }
+  const hint=get('browserHint'),panel=get('homeGuide'),entry=get('homeOpen'),card=get('homeTip');
+  const copyTo=(root,message)=>{
+    const field=root.querySelector('input'),status=root.querySelector('[role=status]');
+    root.querySelector('button').onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(home.href);
+        field.hidden=true;status.textContent=message;
+      }catch{
+        field.value=home.href;field.hidden=false;field.focus();field.select();
+        field.setSelectionRange(0,home.href.length);
+        status.textContent='请长按链接复制';
+      }
+    };
+  };
+  if(standalone())return;
+  if(embedded){
+    hint.hidden=false;
+    copyTo(hint,'已复制，请粘贴到手机浏览器打开');
+    return;
+  }
+  if(!mobile)return;
+  let deferred=null, installed=false, offered=false, restore=null, observer;
+  const board=!!document.querySelector('.journal-board[aria-current]');
+  const enabled=()=>!installed&&!standalone();
+  const setVisible=show=>{
+    entry.hidden=!show;
+    if(!show){
+      card.hidden=true;
+      observer?.disconnect();
+      if(panel.open)get('homeClose').click();
+    }
+  };
+  setVisible(true);
+  window.addEventListener('beforeinstallprompt',event=>{
+    if(!enabled()||ios)return;
+    event.preventDefault();
+    deferred=event;
+    if(panel.open)get('homeNative').hidden=false;
+  });
+  window.addEventListener('appinstalled',()=>{
+    installed=true;deferred=null;remember();setVisible(false);
+  });
+  ownWindow.addEventListener?.('change',()=>setVisible(enabled()));
+  function close(){
+    document.documentElement.classList.remove('reading-home');
+    if(restore&&location.href===home.href)history.replaceState(history.state,'',restore);
+    restore=null;
+  }
+  get('homeClose').onclick=()=>{
+    if(panel.close)panel.close();
+    else{panel.removeAttribute('open');close()}
+  };
+  panel.addEventListener('close',close);
+  panel.addEventListener('click',e=>{
+    if(e.target!==panel)return;
+    const r=panel.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)get('homeClose').click();
+  });
+  function guide(){
+    if(!enabled())return;
+    // Manual shortcuts may save the current URL. Use the board root, without private views or filters.
+    if(!board||!get('profile')?.hidden){
+      location.assign(new URL('?install=1',home).href);
+      return;
+    }
+    if(location.href!==home.href){
+      restore=location.href;
+      history.replaceState(history.state,'',home.href);
+    }
+    const appleOther=ios&&/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo|GSA\//i.test(ua);
+    const safariCopy=get('homeSafari');
+    safariCopy.hidden=!appleOther;
+    if(appleOther)copyTo(safariCopy,'已复制，请粘贴到 Safari 打开');
+    get('homeApple').hidden=!ios;
+    get('homeAndroid').hidden=ios;
+    if(!ios){
+      const huawei=/HuaweiBrowser|HMSCore/i.test(ua);
+      const samsung=/SamsungBrowser/i.test(ua);
+      const brand=huawei?'华为浏览器':samsung?'三星浏览器':/EdgA/i.test(ua)?'Edge':
+        /MiuiBrowser/i.test(ua)?'小米浏览器':/UCBrowser/i.test(ua)?'UC 浏览器':
+        /Firefox/i.test(ua)?'Firefox':/Chrome/i.test(ua)?'Chrome':'浏览器';
+      get('homeMenu').textContent='打开 '+brand+' 菜单';
+      get('homeAction').textContent=huawei?'选择「添加至桌面」':samsung?'选择「添加页面至」→「主屏幕」':
+        brand==='Chrome'?'选「安装并创建快捷方式」':'找「添加到桌面」';
+      const alt=get('homeAlternative');
+      alt.hidden=huawei||samsung;
+      alt.textContent='有的版本叫「添加到主屏幕」。';
+      get('homeName').hidden=huawei;
+      get('homeConfirm').textContent=huawei?'名称填「菡」，点右上角的勾':brand==='Chrome'?'选安装或创建快捷方式':'确认添加到主屏幕';
+    }
+    get('homeNative').hidden=!deferred;
+    if(panel.showModal)panel.showModal();
+    else{panel.setAttribute('open','');get('homeClose').focus()}
+    panel.scrollTop=0;
+    document.documentElement.classList.add('reading-home');
+  }
+  function dismiss(){remember();card.hidden=true;observer?.disconnect()}
+  get('homeLater').onclick=dismiss;
+  async function add(){
+    if(!enabled())return;
+    dismiss();
+    if(get('noticePanel').open)get('noticeClose').click();
+    if(deferred){
+      const event=deferred;
+      deferred=null;
+      get('homeNative').hidden=true;
+      try{
+        await event.prompt();
+        const choice=await event.userChoice;
+        if(choice.outcome==='accepted'){installed=true;setVisible(false)}
+        return;
+      }catch{/* The browser withdrew this one-time prompt. Keep the manual path available. */}
+    }
+    if(!panel.open)guide();
+  }
+  entry.onclick=get('homeAdd').onclick=get('homeNative').onclick=add;
+  function offer(){
+    if(!enabled()||offered||remembered()||document.hidden||
+       !get('profile')?.hidden||get('board')?.hidden||!get('following')?.hidden||
+       !get('searchForm')?.hidden||document.querySelector('dialog[open]'))return;
+    const rows=Array.from(document.querySelectorAll('#content .entry'));
+    if(!rows.length)return;
+    // In the list, just below the visible rows. Never floats over a name or score.
+    const edge=rows.findIndex(row=>row.getBoundingClientRect().bottom>=innerHeight-24);
+    const next=rows[Math.min(rows.length-1,Math.max(3,edge<0?rows.length-1:edge))];
+    next.after(card);card.hidden=false;offered=true;
+    if('IntersectionObserver' in window){
+      observer=new IntersectionObserver(entries=>{
+        if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.5)){
+          remember();observer.disconnect();
+        }
+      },{threshold:.5});
+      observer.observe(card);
+    }else remember();
+  }
+  window.addEventListener('DOMContentLoaded',()=>{
+    if(!board)return;
+    if(new URL(location.href).searchParams.get('install')==='1'){
+      history.replaceState(history.state,'',home.href);remember();guide();return;
+    }
+    if(remembered())return;
+    let scrolled=false;
+    window.addEventListener('scroll',()=>{
+      if(!scrolled&&window.scrollY>130){
+        scrolled=true;requestAnimationFrame(offer);
+      }
+    },{passive:true});
+    document.addEventListener('click',event=>{
+      if(event.target.closest('#sports button,#rankScope button,#categories button,#mode button'))
+        requestAnimationFrame(offer);
+    },true);
+  },{once:true});
+})();
+
+</script>
 <dialog id="loginPanel" aria-labelledby="loginTitle" aria-describedby="loginHint">
   <div class="login-line">
     <h2 id="loginTitle">网站登录</h2>
@@ -1016,23 +1307,6 @@ function openSiteLogin(){
   }
 }
 function bindAccessForm(afterUnlock){
-  if(/MicroMessenger/i.test(navigator.userAgent)){
-    const hint=document.getElementById('browserHint');
-    const url=location.origin+location.pathname;
-    const field=hint.querySelector('input'),status=hint.querySelector('[role=status]');
-    hint.hidden=false;
-    hint.querySelector('button').onclick=async()=>{
-      try{
-        await navigator.clipboard.writeText(url);
-        field.hidden=true;
-        status.textContent='已复制，请粘贴到手机浏览器打开';
-      }catch{
-        field.value=url;field.hidden=false;field.focus();field.select();
-        field.setSelectionRange(0,url.length);
-        status.textContent='请长按链接复制，粘贴到手机浏览器打开';
-      }
-    };
-  }
   const panel=document.getElementById('loginPanel');
   const form=panel.querySelector('form'),input=form.querySelector('input');
   const message=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]');
