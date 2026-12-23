@@ -88,7 +88,7 @@ main{display:grid;grid-template-columns:clamp(295px,30%,350px) minmax(0,1fr);gap
 .call div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;color:#0b5cae}
 .call div span{font-size:14px;font-weight:550}
 .call strong,.call b{font-weight:660;font-size:24px}
-.result-tick{display:inline-block;width:16px;height:16px;vertical-align:baseline;margin-inline-start:4px;color:#248057}
+.result-tick{display:inline-block;width:20px;height:20px;vertical-align:-.15em;margin-inline-start:5px;color:#df263d;flex-shrink:0}
 .call b{margin-left:auto}
 .call small,.sub{font-size:13px;color:var(--meta)}
 table{width:100%;text-align:center;border-collapse:collapse;font-size:16px}
@@ -163,7 +163,7 @@ footer p{margin:5px 0;max-width:75ch}
  .card{border-radius:19px}
  .meta{font-size:13px;gap:9px}
  .teams:has(.final){grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr)}
- .result-tick{width:14px;height:14px;margin-inline-start:3px}
+ .result-tick{margin-inline-start:4px}
  .teams{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);padding:10px 0 13px}
  .teams small{font-size:12px}
  .teams strong{font-size:clamp(17px,5.2vw,25px)}
@@ -422,7 +422,7 @@ button.score-link{margin:-10px -2px;font-size:14px;min-height:44px;color:var(--t
 .vip-read details{margin:5px 0 0}
 .vip-summary{list-style:none;cursor:pointer;min-height:47px;font-size:15px;font-weight:530;color:var(--tone);gap:6px;justify-content:center}
 .vip-summary::-webkit-details-marker{display:none}
-.vip-read details[open] svg{transform:rotate(180deg)}
+.vip-read details[open]>summary svg{transform:rotate(180deg)}
 .vip-read details p{font-size:15px;line-height:1.7;margin:4px 0 16px}
 .vip-foot{color:#77808d;font-size:12px;justify-content:center;padding:15px 0 18px}
 .vip-foot small{font-size:12px;color:inherit}
@@ -495,6 +495,39 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 #picker .close-games{padding:0;min-height:44px}
 #picker .game-scroll{overscroll-behavior:contain}
 @media(max-width:365px){#published,.vip-tools{width:calc(100% - 20px)}}
+
+/* Reader controls stay separate from the article and its selection. */
+.vip-tools:has(.kind[hidden]){justify-content:flex-end}
+#quietDay{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 36px}
+#quietDay :is(a,button){display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#0662c5;border-radius:24px;font-size:15px;font-weight:570;min-height:44px;padding:0 17px;text-decoration:none}
+#quietDay a{background:#0869d3;color:#fff}
+#morning.no-games .day-cover{min-height:170px}
+#pickerFilters{display:flex;flex:none;gap:3px;border-radius:14px;padding:3px;margin:0 3px 9px;background:#78869d1a}
+#pickerFilters button{flex:1;min-height:40px;padding:0 3px;font-size:15px;gap:5px;border-radius:11px;color:#435263;white-space:nowrap}
+#pickerFilters button[aria-pressed=true]{background:#fff;color:#121b25;box-shadow:0 1px 4px #17294520}
+#pickerFilters span{font-size:13px;color:#58697d}
+#pickerFilters button:disabled{opacity:.56}
+.pick-meta{flex-wrap:wrap}
+.pick-meta .cold-chip{background:#ffecd4;color:#964600;border-radius:6px;font-style:normal;font-size:12px;line-height:1.6;padding:0 5px;font-weight:550}
+.vip-read .cold-note{background:#fff8ee;border-radius:16px;padding:0 15px;margin:18px 0 0}
+.vip-read .cold-note summary{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;color:#934609;font-size:16px;cursor:pointer;list-style:none;font-weight:600;scroll-margin-top:calc(var(--journal-height) + 66px)}
+.vip-read .cold-note summary::-webkit-details-marker{display:none}
+.cold-note[open] summary i.arrow{transform:rotate(-45deg);margin-top:4px}
+.cold-note[open]>div{padding:1px 0 12px;border-top:1px solid #c37c2624}
+.cold-note[open]>div:empty{display:none}
+@media(max-width:360px){#pickerFilters button{font-size:14px}.vip-read .cold-note summary{font-size:14px}#quietDay :is(a,button){padding-inline:12px;font-size:14px}}
+
+#morning.no-games .day-cover{position:relative;top:auto;display:grid;place-content:center;text-align:center}
+#morning.no-games h1{font-size:clamp(21px,5.8vw,29px);letter-spacing:-.03em}
+#morning.no-games #morningTotals{display:none}
+#morning.no-games .field-mark{opacity:.16}
+#issueFooter+a{margin-inline-start:14px}
+
+.cold-note .call.amber{padding:12px 0;border-top:1px solid #a467251f;border-bottom:1px solid #a467251f;border-radius:0}
+.cold-note .call div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
+.cold-note .call div span{grid-column:1/-1}
+.cold-note .call strong,.cold-note .call b{font-size:clamp(16px,4.4vw,20px)}
+.vip-read .call strong{overflow-wrap:anywhere}
 
 :root { --journal-height: 72px }
 .journal-masthead {
@@ -906,6 +939,10 @@ html.reading-notices {overflow:hidden}
     <div id="agenda"></div>
     <p id="sourceTime"></p>
   </section>
+  <div id="quietDay" hidden>
+    <button type="button" id="readPrevious">查看昨日赛事</button>
+    <a href="reviews.html?v=nav7-e201113f8a#sport=篮球" id="visitBasketball">查看篮球榜</a>
+  </div>
   <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav7-e201113f8a">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" class="vip" hidden>
@@ -942,6 +979,10 @@ html.reading-notices {overflow:hidden}
   <div class="game-window-head">
     <h2 id="pickerTitle">更多场次</h2>
     <button type="button" class="close-games" id="closePicker" autofocus aria-label="关闭"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4l10 10m0-10L4 14"/></svg></span></button>
+  </div>
+  <div id="pickerFilters" role="group" aria-label="筛选场次" hidden>
+    <button type="button" data-pick-filter="all" aria-controls="choices">全部赛事 <span id="pickerAllCount"></span></button>
+    <button type="button" data-pick-filter="cold" aria-controls="choices">每日冷门 <span id="pickerColdCount"></span></button>
   </div>
   <div class="game-scroll" id="choices" role="group" aria-label="场次列表"></div>
 </dialog>
@@ -1091,7 +1132,7 @@ function bindAccessForm(afterUnlock){
   restore();
 }
 </script>
-<script id="fixture-data" type="application/json">{"formal":null,"days":{},"yesterday":"2026-12-22","settled":3,"resultsVersion":"f575efd96c051391"}</script>
+<script id="fixture-data" type="application/json">{"formal":null,"days":{},"sportsDay":{"date":"2026-12-23","football":0,"basketball":19},"yesterday":"2026-12-22","settled":3,"resultsVersion":"f575efd96c051391"}</script>
 <script>
 const archive={"2026-12-22":{"label":"周二","games":[{"num":"001","home":"布拉加","away":"维塞乌","league":"葡萄牙超级联赛","at":"12/23 02:45","stamp":"11:34:15","checked":"11:35:41","statsAt":"11:35:41","market":[1.27,4.5,7.7],"handicap":null,"stats":[{"n":6,"scope":"葡超","胜":4,"平":0,"负":2,"进":10,"失":7},{"n":7,"scope":"葡超","胜":3,"平":2,"负":2,"进":10,"失":9}],"neutral":false,"phase":"","lead":"主队在主场6场打进10球，失7球。客队在客场7场打进10球，失9球。","result":"3:2"},{"num":"002","home":"国际米兰","away":"拉齐奥","league":"意大利超级杯","at":"12/23 04:00","stamp":"11:34:15","checked":"11:35:41","statsAt":"11:35:41","market":[1.58,3.9,4.0],"handicap":null,"stats":[{"n":8,"scope":"意甲","胜":7,"平":1,"负":0,"进":26,"失":10},{"n":8,"scope":"意甲","胜":7,"平":1,"负":0,"进":23,"失":7}],"neutral":false,"phase":"","lead":"主队在主场8场打进26球，失10球。客队在客场8场打进23球，失7球。","result":"1:2"},{"num":"003","home":"里斯本竞技","away":"埃斯托里尔","league":"葡萄牙超级联赛","at":"12/23 04:45","stamp":"11:34:15","checked":"11:35:41","statsAt":"11:35:41","market":[2.28,4.08,2.2],"handicap":-2,"stats":[{"n":7,"scope":"葡超","胜":5,"平":1,"负":1,"进":15,"失":9},{"n":6,"scope":"葡超","胜":0,"平":0,"负":6,"进":3,"失":15}],"neutral":false,"phase":"","lead":"主队在主场7场打进15球，失9球。客队在客场6场打进3球，失15球。","result":"3:1"}],"coldCount":1,"reader":true,"sections":false}};
 'use strict';
@@ -1109,7 +1150,8 @@ const current=()=>games[index];
 const coldGate=()=>filter==='cold'&&!unlocked?.[activeDay];
 const positionByList=new Map();
 const picker=el('picker');
-const listKey=()=>activeDay+filter;
+let pickFilter='all', pickRows=[];
+const listKey=()=>activeDay+':'+(day()?.reader?pickFilter:filter);
 function startOfGame(g){
  const month=g.at.slice(0,2);
  const year=Number(activeDay.slice(0,4))+(activeDay.slice(5,7)==='12'&&month==='01'?1:0);
@@ -1124,7 +1166,7 @@ function refreshGameTimes(){
  if(!day() || !current() || coldGate())return;
  for(const list of [el('matches'),el('choices')]){
    for(const btn of list.querySelectorAll('[data-game]')){
-     const game=games[Number(btn.dataset.game)];
+     const game=(list===el('choices')?pickRows:games)[Number(btn.dataset.game)];
      if(game)btn.classList.toggle('past',elapsed(game));
    }
  }
@@ -1170,7 +1212,7 @@ function move(next){
  if(filter==='all')savedGame=current().num;
  renderUrl();
  const locked=coldGate(),g=current();
- document.querySelector('.quick').hidden=locked;
+ document.querySelector('.quick').hidden=locked&&!day().reader;
  el('position').innerHTML=locked?'':matchMeta(g);
  el('hero').innerHTML=locked?coldCover():scoreboard(g);
  el('hero').classList.toggle('cover',locked);
@@ -1208,10 +1250,11 @@ function matchMeta(g){
  return `<b>${escapeText(g.num)}</b><i></i><span>${escapeText(leagueNames[g.league]||g.league)}</span><i></i><time>${escapeText(time)}</time>`;
 }
 const wideNames=g=>[g.home,g.away].some(n=>n.length>=5)?' wide':'';
-function fixtureRows(){
- return games.map((g,i)=>`<button type="button" data-game="${i}" aria-pressed="${i===index}" class="choice-game${elapsed(g)?' past':''}">
+function fixtureRows(rows=games,shown=false){
+ const active=coldGate()?null:current()?.num;
+ return rows.map((g,i)=>`<button type="button" data-game="${i}" aria-pressed="${active===g.num}" class="choice-game${elapsed(g)?' past':''}">
    <span class="pick-sides${wideNames(g)}"><strong>${escapeText(g.home)}</strong><span class="versus">VS</span><strong>${escapeText(g.away)}</strong></span>
-   <span class="pick-meta">${matchMeta(g)}</span></button>`).join('');
+   <span class="pick-meta">${matchMeta(g)}${shown&&day().reader&&isCold(g)?'<em class="cold-chip">冷门</em>':''}</span></button>`).join('');
 }
 function fadeOverflow(){
  const list=el('choices');
@@ -1227,16 +1270,51 @@ function revealSelected(list){
  const y=button.getBoundingClientRect().top-list.getBoundingClientRect().top;
  if(y<0||y+button.offsetHeight>list.clientHeight)list.scrollTop+=y-(list.clientHeight-button.offsetHeight)/2;
 }
-function pickGame(){
- if(coldGate()||picker.open)return;
- el('pickerTitle').textContent='更多场次';
- el('pick').setAttribute('aria-expanded','true');
- el('choices').innerHTML=fixtureRows();
- if(picker.showModal)picker.showModal();
- else picker.setAttribute('open','');
+function drawPicker(next){
+ pickFilter=next;
+ pickRows=day().reader ? (next==='cold'?day().games.filter(isCold):day().games) : games;
+ el('pickerFilters').hidden=!day().reader;
+ if(day().reader){
+   el('pickerAllCount').textContent=day().games.length;
+   el('pickerColdCount').textContent=day().coldCount;
+   for(const b of document.querySelectorAll('[data-pick-filter]')){
+     b.setAttribute('aria-pressed',String(b.dataset.pickFilter===next));
+     b.disabled=b.dataset.pickFilter==='cold'&&!day().coldCount;
+   }
+ }
+ el('choices').innerHTML=fixtureRows(pickRows,true);
  el('choices').scrollTop=positionByList.get(listKey())||0;
  revealSelected(el('choices'));
  fadeOverflow();
+}
+function pickGame(){
+ if((coldGate()&&!day().reader)||picker.open)return;
+ el('pickerTitle').textContent='更多场次';
+ el('pick').setAttribute('aria-expanded','true');
+ if(picker.showModal)picker.showModal();
+ else picker.setAttribute('open','');
+ drawPicker('all');
+}
+function switchPicker(next){
+ if(!picker.open||!day().reader||next===pickFilter||!['cold','all'].includes(next))return;
+ if(next==='cold'&&!unlocked?.[activeDay]){
+   closePicker();
+   changeFilter('cold');
+   openSiteLogin();
+   return;
+ }
+ rememberList();
+ drawPicker(next);
+}
+function selectGameAt(i){
+ const match=pickRows[i], next=pickFilter;
+ if(!match)return;
+ closePicker();
+ if(day().reader){
+   filter=next;
+   setGames(match.num);
+ }else move(i);
+ topView();
 }
 function closePicker(){
  if(!picker.hasAttribute('open'))return;
@@ -1244,14 +1322,14 @@ function closePicker(){
  el('pick').setAttribute('aria-expanded','false');
  if(picker.close)picker.close();
  else picker.removeAttribute('open');
- el('choices').textContent='';
+ el('choices').textContent='';pickRows=[];
 }
 function rememberList(){
  if(el('choices').clientHeight)positionByList.set(listKey(),el('choices').scrollTop);
 }
 el('choices').addEventListener('scroll',rememberList,{passive:true});
 picker.addEventListener('cancel',rememberList);
-picker.addEventListener('close',()=>{if(!picker.open){el('choices').textContent='';el('pick').setAttribute('aria-expanded','false')}});
+picker.addEventListener('close',()=>{if(!picker.open){pickRows=[];el('choices').textContent='';el('pick').setAttribute('aria-expanded','false')}});
 picker.addEventListener('click',e=>{
  if(e.target!==picker)return;
  const box=picker.getBoundingClientRect();
@@ -1328,7 +1406,7 @@ function coldName(p){
 function tickFor(kind){
  const g=current();
  if(!kind||!finalScore(g)||entry(g)?.ticks?.[kind]!==true)return '';
- return '<svg class="result-tick" viewBox="0 0 16 16" role="img" aria-label="与赛果一致"><path d="M2.5 8.3 6.3 12 13.5 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ return '<svg class="result-tick" viewBox="0 0 20 20" role="img" aria-label="与赛果一致"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="m5.5 10 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 function callout(tag,name,price,info,tone,kind){
  return `<div class="call ${tone}"><div><span>${escapeText(tag)}</span><strong>${escapeText(name)}${tickFor(kind)}</strong><b>${escapeText(price)}</b></div>
@@ -1395,8 +1473,8 @@ function readerContent(g,p,cold){
      content+='<div class="step-up">'+callout('进取方向',x.title,odds(x.price),x.play+' · '+x.sale,'amber','extra')+
        '<p>'+escapeText(x.why)+'</p></div>';
    }
-   if(u)content+='<button class="other-view" data-view="'+(cold?'all':'cold')+'"><span>'+
-       (cold?'回到本场':'每日冷门')+'</span><b>'+(cold?'查看比赛分析':'为什么看好'+escapeText(who[p.main])+'？')+'</b><i class="arrow"></i></button>';
+   if(u&&cold)content+='<button class="other-view" data-view="all"><span>回到本场</span><b>查看比赛分析</b><i class="arrow"></i></button>';
+   if(u&&!cold&&p.coldBrief)content+='<details class="cold-note"><summary>为什么本场可能出现冷门？<i class="arrow down"></i></summary><div></div></details>';
  }
  const detail=p.observe?'':block('两队近况',p.readerDetail||p.support)+
    (!p.readerDetail?block('关键对位',p.supportMore):'');
@@ -1413,6 +1491,16 @@ function showReading(){
  el('copy').className=p?'opened':'preview';
  if(p&&day().reader){
    el('copy').innerHTML=readerContent(g,p,cold);
+   const note=el('copy').querySelector('.cold-note');
+   if(note)note.ontoggle=()=>{
+     if(!note.open||g!==current()||p!==entry(g))return;
+     const summary=note.querySelector('summary');
+     const direction=(p.upset.relative?'相对热门 · ':'热门 · ')+p.upset.favorite+'不胜';
+     note.querySelector('div').innerHTML=block('冷门分析',p.coldBrief.why)+
+        callout('冷门方向',direction,p.price,p.quoteName,'amber','upset')+
+        block('要留意',p.coldBrief.risk,'warning');
+     if(summary.getBoundingClientRect().top>innerHeight-190)summary.scrollIntoView({block:'start'});
+   };
    gate.textContent='';
  }else if(p){
    const brief=cold?p.coldBrief:p.brief;
@@ -1473,10 +1561,12 @@ document.addEventListener('click',event=>{
  if(!b||b.disabled)return;
  const d=b.dataset;
  if(!day())return;
+ if(d.pickFilter){switchPicker(d.pickFilter);return}
  if(d.filter){changeFilter(d.filter);return}
  if(d.view){changeFilter(d.view,current().num);return}
  if(d.game!=null){
-   closePicker();move(Number(d.game));topView();
+   if(picker.hasAttribute('open'))selectGameAt(Number(d.game));
+   else {move(Number(d.game));topView()}
  }else if(b.id==='more')toggleDetails();
  else if(b.id==='result')showResult();
  else if(b.id==='pick')pickGame();
@@ -1489,9 +1579,10 @@ document.addEventListener('keydown',e=>{
  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
  const step=e.key==='ArrowUp'?-1:1;
  const list=picker.hasAttribute('open')?el('choices'):el('matches');
- if(!list.clientHeight||coldGate())return;
+ if(!list.clientHeight||(coldGate()&&list!==el('choices')))return;
  if(!picker.hasAttribute('open')&&!e.target.closest('#matches'))return;
- const i=e.target.dataset.game!=null?+e.target.dataset.game:index;
+ const i=e.target.dataset.game!=null?+e.target.dataset.game:
+    list===el('choices')?pickRows.findIndex(r=>r.num===current()?.num):index;
  const next=list.querySelector('[data-game="'+(i+step)+'"]');
  if(next){e.preventDefault();next.focus()}
 });
@@ -1558,6 +1649,14 @@ function showAgenda(date,waiting,yesterday){
  const slate=waiting||yesterday?null:fixtures.days[date], upcoming=slate?.games||[];
  el('morningTitle').textContent=yesterday?'昨日原文':'今日赛程';
  el('morningTotals').innerHTML=upcoming.length?'<b>'+upcoming.length+'</b> 场比赛<span></span><b>'+new Set(upcoming.map(g=>g.league)).size+'</b> 项赛事':'';
+ const info=fixtures.sportsDay;
+ const empty=!waiting&&!yesterday&&!upcoming.length&&info?.date===date&&info.football===0;
+ el('quietDay').hidden=!empty;
+ el('readPrevious').hidden=!archive[issueClock().yesterday];
+ el('visitBasketball').hidden=!(info?.basketball>0);
+ el('morningState').hidden=empty;
+ el('morning').classList.toggle('no-games',empty);
+ if(empty)el('morningTitle').textContent=info.basketball===0?'今日暂无竞彩赛事':'今日无竞彩足球赛事';
  const status=el('morningState').querySelector('span');
  if(yesterday)status.textContent='暂无昨日原文';
  else if(waiting)status.textContent='11:05 起更新今日赛程';
@@ -1567,7 +1666,7 @@ function showAgenda(date,waiting,yesterday){
  el('agenda').innerHTML=upcoming.map(agendaRow).join('');
  el('sourceTime').textContent=upcoming.length?'赛程来源　中国体育彩票 · '+slate.stamp.slice(5).replace("-","/")+' 更新':'';
  el('slate').hidden=!upcoming.length;
- el('pendingHelp').hidden=!!upcoming.length;
+ el('pendingHelp').hidden=!!upcoming.length||empty;
  el('issueFooter').textContent=date+' · 北京时间';
  el('morning').hidden=false;
 }
@@ -1586,6 +1685,7 @@ function chooseIssue(yesterday){
  history.pushState(saved?.state||null,'',url);
  refreshIssue();
 }
+el('readPrevious').addEventListener('click',()=>chooseIssue(true));
 el('showYesterday').addEventListener('click',()=>chooseIssue(true));
 el('showToday').addEventListener('click',()=>chooseIssue(false));
 
@@ -1624,6 +1724,7 @@ function redrawDay(){
    b.disabled=!day();
    b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));
  });
+ document.querySelector('.vip-tools .kind').hidden=!day();
  if(day()){
    el('published').hidden=false;
    readRoute();
@@ -1643,7 +1744,8 @@ el('issueRefresh').addEventListener('click',()=>location.replace(refreshedUrl().
 async function checkNewIssue(){
  const clock=issueClock();
  const yesterday=activeDay===clock.yesterday;
- if(document.hidden||probing||clock.previous||clock.changeover||!/^https?:$/.test(location.protocol)||
+ const earlyReview=yesterday&&((Date.now()+8*3600000)%86400000)>=36000000;
+ if(document.hidden||probing||(!earlyReview&&(clock.previous||clock.changeover))||!/^https?:$/.test(location.protocol)||
     el('loginPanel').open||el('noticePanel')?.open||(!yesterday&&(day()||activeDay!==clock.date)))return;
  const stamp=Date.now();
  if(lastProbe && stamp-lastProbe<45000)return;
@@ -1671,6 +1773,11 @@ async function checkNewIssue(){
      if(num)url.hash='date='+target+'&match='+num;
      else url.hash=location.hash;
      location.replace(url.href);
+   }else if(newer.sportsDay?.date===target && newer.sportsDay.football===0 &&
+     (fixtures.sportsDay?.date!==target || fixtures.sportsDay?.football!==0 ||
+       !!fixtures.sportsDay.basketball!==!!newer.sportsDay.basketball)){
+     url.hash=location.hash;
+     location.replace(url.href);
    }else if(newer.days?.[target]?.games?.length && (!fixtures.days[target]||newer.days[target].stamp>fixtures.days[target].stamp)){
      url.hash=location.hash;
      location.replace(url.href);
@@ -1684,7 +1791,7 @@ function refreshIssue(){
  if(was!==activeDay)lastProbe=0;
  checkNewIssue();
  clearTimeout(clockTimer);
- const delay=Math.min(issueClock(started).wait,day()?300000:60000);
+ const delay=Math.min(issueClock(started).wait,day()&&activeDay!==issueClock().yesterday?300000:60000);
  clockTimer=setTimeout(refreshIssue,Math.max(0,started+delay-Date.now()));
 }
 for(const signal of ['focus','pageshow','online'])addEventListener(signal,refreshIssue);
