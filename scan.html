@@ -641,6 +641,9 @@ html.drawer-open{overflow:hidden}
 #loginPanel .access-form [type=submit] {grid-column:1/-1;background:#0066cc;color:#fff}
 #loginPanel [role=status] {grid-column:1/-1;font-size:14px;color:#884604}
 #loginPanel [role=status]:empty {display:none}
+#loginPanel #loginContact {margin:12px 0 0;text-align:center;font-size:clamp(13px,3.6vw,14px);line-height:1.6;color:#596579;text-wrap:balance}
+#loginContact svg {vertical-align:-3px;margin-right:4px;color:#079957}
+#loginContact strong {font-weight:600;color:#087842;white-space:nowrap}
 .quick,.columns,.profile-head {top:var(--journal-height)}
 .fixtures {top:calc(var(--journal-height) + 12px)}
 #filters {scroll-margin-top:calc(var(--journal-height) + 12px)}
@@ -1306,11 +1309,12 @@ html.reading-home{overflow:hidden}
   </div>
   <p id="loginHint">登录后可查看龙虎榜原表和资讯 VIP 文章。</p>
   <form class="access-form">
-    <input type="password" required autocomplete="current-password" aria-label="访问密码" enterkeyhint="go" placeholder="输入访问密码">
+    <input type="password" required autocomplete="current-password" aria-label="访问密码" aria-describedby="loginContact" enterkeyhint="go" placeholder="输入访问密码">
     <button type="button" data-paste-password>粘贴密码</button>
     <button type="submit">登录并解锁</button>
     <p role="status" aria-live="polite"></p>
   </form>
+  <p id="loginContact"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9a7.6 7.6 0 0 0-8 7.4L7 16l-4 2 1-4a6.7 6.7 0 0 1-3-5.3C1 5 4.8 2 9.4 2S18 5 18 9Z"/><path d="M17 10c3.5 0 6.5 2.4 6.5 5.5a5 5 0 0 1-2.2 4L22 22l-3-1.3-2 .3c-3.7 0-6.6-2.4-6.6-5.5S13.3 10 17 10Z"/><g fill="white"><circle cx="6.5" cy="7.5" r="1.1"/><circle cx="12.5" cy="7.5" r="1.1"/><circle cx="14.7" cy="14.3" r=".9"/><circle cx="19.3" cy="14.3" r=".9"/></g></svg>还没有密码？<strong>微信联系菡洁</strong>即可获取</p>
 </dialog>
 <script>
 // The existing QR page returns through its nav4 links. Preserve only the
