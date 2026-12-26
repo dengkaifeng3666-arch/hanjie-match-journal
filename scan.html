@@ -67,8 +67,6 @@ main{display:grid;grid-template-columns:clamp(295px,30%,350px) minmax(0,1fr);gap
 .scoreboard::after{right:-1px;transform:scaleX(-1)}
 .meta{display:flex;gap:13px;align-items:center;justify-content:center;position:relative;font-size:14px;color:#50647b}
 .meta b{color:#165ca6;font-weight:650}
-.meta:has(#result){padding-right:0;flex-wrap:wrap;row-gap:2px}
-#result{font-size:13px;min-width:44px;padding:0;white-space:nowrap;margin-block:-10px}
 .teams{display:grid;align-items:end;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);padding:12px 0 20px}
 .teams small{display:block;color:#5c6f82;font-size:13px;margin-bottom:3px}
 .teams strong{display:block;font-weight:690;font-size:clamp(23px,2.45vw,32px);line-height:1.3;letter-spacing:-.022em}
@@ -380,11 +378,6 @@ summary.pre-row:active{background:#edf6ff}
 .kind button span{display:block;transform:scale(.83);transform-origin:left 72%;transition:color .2s, transform .23s cubic-bezier(.2,.68,.17,1)}
 .kind button[aria-pressed=true] span{transform:scale(1);font-weight:690;color:#15171b}
 .kind button:first-child:not([aria-pressed=true]) span{transform-origin:right 72%}
-.days{gap:5px}
-.days:before{content:"";order:1;width:1px;height:13px;background:#d5d8df}
-.days button{min-width:46px;font-size:15px;color:#636974}
-.days button:last-child{order:2}
-.days button[aria-pressed=true]{color:var(--blue);font-weight:650}
 .vip-panel{background:white;border-radius:23px;box-shadow:0 1px 2px rgba(27,39,61,.018),0 4px 19px rgba(27,39,61,.032);overflow:hidden}
 .vip-score{position:relative;isolation:isolate;padding:7px var(--inset) 14px;background:linear-gradient(155deg,#e2f0ff 0%,#eff7ff 47%,#e7f4fc 100%)}
 .fixture-top{justify-content:space-between;min-height:44px;gap:4px}
@@ -394,8 +387,8 @@ summary.pre-row:active{background:#edf6ff}
 button.pick-more{color:#0060c3;min-height:44px;gap:5px;font-size:15px;font-weight:600;padding-inline:6px 0;white-space:nowrap}
 .pick-more svg{flex:none}
 button.pick-more:active{color:#003784}
-.pitch{position:absolute;z-index:-1;height:105px;top:39px;left:0;width:100%;color:#8eb7d7;opacity:.24;pointer-events:none;mask-image:linear-gradient(to bottom,transparent 0%,black 28%,black 68%,transparent 100%)}
-.team-pair{display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);align-items:center;text-align:center;margin:9px calc(8px - var(--inset)) 26px;min-height:60px}
+.pitch{position:absolute;z-index:-1;height:105px;top:61px;left:0;width:100%;color:#8eb7d7;opacity:.24;pointer-events:none;mask-image:linear-gradient(to bottom,transparent 0%,black 28%,black 68%,transparent 100%)}
+.team-pair{display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);align-items:center;text-align:center;margin:5px calc(8px - var(--inset)) 26px;min-height:60px}
 .team-pair small{font-size:12px;font-weight:480;color:#5c7186;line-height:1.5;display:block;margin-bottom:4px}
 .team-pair strong,.pick-sides strong{overflow-wrap:anywhere;display:block;text-wrap:balance;letter-spacing:-.025em}
 .team-pair strong{color:#121c2a;font-weight:680;line-height:1.28;font-size:clamp(21px,6vw,29px)}
@@ -488,8 +481,6 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 .vip-tools #issueRefresh{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:14px;z-index:3;padding:0 16px;background:var(--blue);color:white;border-radius:24px}
 #hero{display:flow-root}
 #hero.cover{padding:16px;background:none}
-#published .vip-score:has(#result){overflow:visible}
-#result{position:absolute;right:var(--inset);bottom:-42px;min-height:44px;margin:0;z-index:2;color:#0063c8;font-size:14px}
 #gameState{font-size:12px;padding:0;background:none;color:var(--quiet);font-weight:480}
 #published .vip-read .block:first-child{margin-top:0}
 .vip-read .block h3{font-size:17.5px;letter-spacing:-.02em;line-height:1.4;color:#172334}
@@ -540,21 +531,19 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 .vip-tools{min-height:56px;padding-inline:4px 0}
 .vip-tools .kind{gap:clamp(8px,3.6vw,22px)}
 .vip-tools .kind button{font-size:clamp(16px,4.7vw,19px)}
-.vip-tools .days{gap:0}
-.vip-tools .days::before{content:none}
-.vip-tools .days button{font-size:14px;min-width:44px}
-.vip-tools .days #showHistory{gap:4px;font-size:13px;padding-inline:6px;min-width:52px;margin-right:4px}
-.vip-tools .days #showHistory:after{content:"";width:1px;height:12px;background:#d7dee9;position:absolute;right:-3px}
-.vip-tools .days button:disabled{color:#8b95a3;opacity:1}
-#pastCaption,#pastStatus{width:min(750px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;margin:-3px auto 12px;color:#5c687b;line-height:18px;font-size:13px;gap:5px;flex-wrap:wrap}
-#pastCaption time{font-weight:550;color:#44536a}
+.vip-tools .days{margin-left:auto}
+.vip-tools #showHistory{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:570;color:#145da8;padding-right:5px;min-height:44px}
+.date-caret,.fixture-top button i{width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0}
+.date-caret{transform:rotate(45deg);margin:-4px 3px 0}
+#pastNote{font-size:13px;line-height:1.5;margin:10px 20px 0;color:#52657a}
+#pastStatus{display:flex;align-items:center;color:#5c687b;line-height:18px;font-size:13px;gap:5px}
 #pastStatus{margin:26px auto;justify-content:center}
 #historyPicker{width:min(370px,calc(100vw - 36px));padding:0;max-height:78vh;max-height:78dvh;background:rgba(255,255,255,.97);border:none;color:var(--ink);border-radius:21px;box-shadow:0 14px 55px #111e3630}
 #historyPicker::backdrop{background:#18233752;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .date-head{display:flex;align-items:center;justify-content:space-between;padding:9px 9px 9px 20px;border-bottom:1px solid #e9edf3}
 .date-head h2{font-size:18px;letter-spacing:0}
 #historyClose{width:44px;height:44px;color:#53647b;border-radius:50%}
-#historyDates{max-height:min(52vh,432px);overflow-y:auto;overscroll-behavior:contain;padding:6px 9px max(9px,env(safe-area-inset-bottom))}
+#historyDates{max-height:min(56vh,490px);max-height:min(56dvh,490px);overflow-y:auto;overscroll-behavior:contain;padding:6px 9px max(9px,env(safe-area-inset-bottom))}
 #historyDates button{display:flex;justify-content:space-between;width:100%;color:#233045;line-height:1.5;min-height:49px;padding-inline:12px;font-size:15px;border-radius:12px}
 #historyDates button span{font-size:13px;color:#5f6f85}
 #historyDates button[aria-pressed=true]{background:#eaf4ff;color:#075ebd;font-weight:640}
@@ -562,8 +551,9 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 #historyDates button[aria-pressed=true] span:after{content:"✓";margin-left:6px}
 #historyDates p{color:#64748a;text-align:center;padding:20px}
 @media(hover:hover){#historyDates button:hover,#historyClose:hover{background:#edf3fb}}
-@media(max-width:366px){.vip-tools .kind{gap:9px}.vip-tools .days #showHistory{min-width:44px;margin:0;padding:0}.vip-tools #showHistory svg{display:none}.vip-tools .days #showHistory:after{right:0}.vip-tools .days button{font-size:13px}.vip-tools .kind button{font-size:16px}#pastCaption{font-size:12px}}
-@media(max-width:330px){.vip-tools .kind{gap:6px}.vip-tools{padding-left:2px}.vip-tools .kind button{font-size:15px}}
+@media(max-width:366px){.vip-tools .kind{gap:9px}.vip-tools .kind button{font-size:16px}.vip-tools #showHistory{font-size:13px}}
+@media(max-width:330px){.vip-tools .kind{gap:6px}.vip-tools{padding-left:2px}.vip-tools .kind button{font-size:15px}.vip-tools #showHistory svg{display:none}}
+html:has(#historyPicker[open]){overflow:hidden;overscroll-behavior:none}
 
 /* A small, non-sticky introduction only on the match page. */
 .journal-masthead .journal-brand .hj-ai{width:3.95em;height:1.46em}
@@ -574,6 +564,41 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 .hj-intro+.vip-tools{min-height:52px}
 @media(max-width:520px){.hj-intro{font-size:13px;line-height:1.55;margin-top:11px;width:calc(100% - 32px)}}
 @media(max-width:350px){.hj-intro{width:calc(100% - 26px)}}
+
+/* Adjacent matches stay one tap away. The centre opens the full schedule. */
+#published .fixture-top{display:grid;grid-template-columns:1fr auto 1fr;margin:0 -3px 9px;padding-bottom:3px;border-bottom:1px solid #38649420}
+.fixture-top button{display:flex;align-items:center;gap:7px;min-height:44px;font-size:14px;font-weight:540;color:#145da8;padding:0 4px}
+.fixture-top button:disabled{color:#6c8199;opacity:.58;cursor:default}
+#prevGame{justify-self:start}#prevGame i{transform:rotate(135deg)}
+#nextGame{justify-self:end}#nextGame i{transform:rotate(-45deg)}
+#published #pick{grid-column:2;justify-content:center;padding:0 12px;color:#065bb2;font-size:15px;font-weight:630;gap:5px;position:relative;isolation:isolate}
+#pick:before{content:"";position:absolute;inset:5px 0;z-index:-1;background:#fff9;border:1px solid #5583b326;border-radius:12px}
+#pick:active:before{background:#d2e6ff}
+#gameIndex{font-size:13px;font-weight:520;letter-spacing:0}
+#gameIndex:empty,#position:empty{display:none}
+.vip-score:has(.fixture-top[hidden]){padding-top:16px}
+.vip-score:has(.fixture-top[hidden]) .pitch{top:24px}
+#position{flex-wrap:wrap;white-space:normal;text-align:center}
+.team-pair .versus{min-width:38px;padding-inline:3px;white-space:nowrap}
+.team-pair .versus.final{font-size:clamp(20px,5.8vw,26px);font-weight:695;letter-spacing:.015em;color:#192e49}
+.team-pair .team-rank{color:#3e5e7e}
+#gameSearch{color:#66788b;background:#e6ebf2aa;display:flex;align-items:center;gap:8px;margin:2px 4px 8px;padding:0 12px;flex:none;border-radius:12px}
+#gameSearch:focus-within{box-shadow:0 0 0 2px #2f82e8}
+#findGame{background:none;border:none;padding:0;outline:none;color:#172739;font-size:16px;height:42px;width:100%;min-width:0;appearance:none}
+#findGame::placeholder{font-size:14px;color:#67788b}
+#choices .choice-game{min-height:70px;gap:5px;padding:10px 2px;border-radius:13px}
+#choices .pick-sides{grid-template-columns:1fr max-content 1fr}
+#choices .versus{min-width:30px;white-space:nowrap;padding-inline:3px}
+#choices .versus.final{color:#334f70;font-weight:660;font-size:15px}
+#choices .pick-meta{white-space:normal;flex-wrap:wrap;row-gap:2px}
+#choices .pick-meta b{font-weight:660;color:#394f68}
+#choices .no-matches{text-align:center;color:#5a6c83;padding:28px 6px;font-size:15px}
+#choices{--start:0px;--end:0px;mask:none;-webkit-mask:none;scrollbar-width:thin}
+#picker{max-height:min(82dvh,680px)}
+#picker .game-window-head{min-height:50px}
+.pre-pair strong small{display:block;font-size:12px;color:#516881;font-weight:460;margin-top:3px}
+@media(max-width:360px){#published #pick{padding-inline:8px}.fixture-top button{font-size:13px;gap:4px}.team-pair small{font-size:11.5px}}
+@media(max-height:450px){#picker{max-height:93dvh}#picker .game-window-head{min-height:44px}#choices .choice-game{min-height:57px;padding:5px 0}}
 
 :root { --journal-height: 56px }
 .journal-masthead {
@@ -921,7 +946,7 @@ html.reading-home{overflow:hidden}
   </svg>
   <div class="journal-inner">
     <button type="button" id="drawerOpen" aria-label="打开网站菜单" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
-    <a class="journal-brand" href="index.html?v=nav8-9d2a1a6a48" aria-label="HJ ai，返回龙虎榜首页" >
+    <a class="journal-brand" href="index.html?v=nav8-1defe46433" aria-label="HJ ai，返回龙虎榜首页" >
       <span class="hj-signature"><svg class="hj-ai" focusable="false" aria-hidden="true"><use href="#hj-ai"/></svg></span>
       <span id="journalHonor" class="journal-honor">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -934,8 +959,8 @@ html.reading-home{overflow:hidden}
       </span>
     </a>
     <div class="journal-tools">
-      <a class="journal-tool" href="reviews.html?v=nav8-9d2a1a6a48#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
-      <a class="journal-tool" href="reviews.html?v=nav8-9d2a1a6a48#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-1defe46433#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-1defe46433#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
       <button id="noticeButton" type="button" aria-haspopup="dialog" aria-controls="noticePanel" aria-label="网站公告" title="网站公告">
         <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.1" y="4.8" width="19.8" height="14.5" rx="2.9"/><path d="M3.2 6.1 11 12a1.6 1.6 0 0 0 2 0l7.8-5.9"/></svg>
         <span id="noticeBadge" aria-hidden="true" hidden></span>
@@ -948,13 +973,13 @@ html.reading-home{overflow:hidden}
     <button type="button" autofocus id="drawerClose" aria-label="关闭菜单"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
     <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-board" href="reviews.html?v=nav8-9d2a1a6a48" >
+      <a class="journal-board" href="reviews.html?v=nav8-1defe46433" >
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
       </a>
-      <a class="journal-column" href="reviews.html?v=nav8-9d2a1a6a48#column" data-column-link>
+      <a class="journal-column" href="reviews.html?v=nav8-1defe46433#column" data-column-link>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>菡洁专栏<i class="column-dot" hidden aria-hidden="true"></i>
       </a>
-      <a class="journal-scan" href="scan.html?v=nav8-9d2a1a6a48" aria-label="HJ ai" aria-current="page">
+      <a class="journal-scan" href="scan.html?v=nav8-1defe46433" aria-label="HJ ai" aria-current="page">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span class="hj-signature"><svg class="hj-ai" focusable="false" aria-hidden="true"><use href="#hj-ai"/></svg></span>
       </a>
       <button id="drawerRules" type="button" aria-expanded="false" aria-controls="drawerHelp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2m2 5h7m-7 4h5"/></svg>排名规则</button>
@@ -1041,7 +1066,7 @@ html.reading-home{overflow:hidden}
   </div>
   <div id="noticeList">
     <details class="journal-notice" data-id="20261222-welcome" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">建站说明 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">菡洁真诚日记正在建设中</span></summary><div class="notice-body"><p>我们建站的初衷是让您找推荐单、查赛事资料更省心。近期我们会陆续完善页面和功能，感谢您的耐心与支持。</p></div></details>
-<details class="journal-notice" data-id="20261222-guide" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">功能指南 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">如何查看龙虎榜和 HJ ai？</span></summary><div class="notice-body"><p><strong>龙虎榜</strong>我们从全网收录推荐单，按历史成绩排名。点选足球或篮球，就能比较各家表现，无需逐一查找。</p><p><strong>HJ ai</strong>逐场比较两队近况、攻防和阵容变化。点「历史」按日期回看原文。当天没有足球赛事时，默认展示最近一期。</p></div></details>
+<details class="journal-notice" data-id="20261222-guide" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">功能指南 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">如何查看龙虎榜和 HJ ai？</span></summary><div class="notice-body"><p><strong>龙虎榜</strong>我们从全网收录推荐单，按历史成绩排名。点选足球或篮球，就能比较各家表现，无需逐一查找。</p><p><strong>HJ ai</strong>逐场比较两队近况、攻防和阵容变化。点右上角的日期，回看往期原文。当天没有足球赛事时，默认展示最近一期。</p></div></details>
     <p id="noticeEmpty" hidden>暂无公告</p>
     <p id="noticeMemory" hidden>浏览器未保存已读记录，刷新后可能再次提醒。</p>
   </div>
@@ -1491,20 +1516,17 @@ html.reading-home{overflow:hidden}
 <div class="vip-tools">
   <div class="kind" role="group" aria-label="内容">
     <button type="button" data-filter="all" aria-pressed="true"><span>全部赛事</span><small class="sr" id="total"></small></button>
-    <button type="button" data-filter="cold" aria-pressed="false"><span>补充分析</span><small class="sr" id="coldCount"></small><i class="sr" id="coldLock" aria-label="需要解锁"></i></button>
+    <button type="button" data-filter="cold" aria-pressed="false"><span>冷门感知</span><small class="sr" id="coldCount"></small><i class="sr" id="coldLock" aria-label="需要解锁"></i></button>
   </div>
-  <time id="issueStamp" class="sr" aria-live="polite"></time>
   <button type="button" id="issueRefresh" aria-label="有新资料，刷新此页" hidden>刷新</button>
   <div class="days" role="group" aria-label="切换赛事日期">
-    <button id="showHistory" type="button" aria-haspopup="dialog" aria-controls="historyPicker" aria-label="历史，按日期查看" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3.5" width="16" height="14.5" rx="3"/><path d="M6 2v3m8-3v3M2 8h16m-12 4h2m3 0h3m-8 3h2"/></svg>历史</button>
-    <button type="button" id="showYesterday" aria-pressed="false">昨日</button>
-    <button type="button" id="showToday" aria-pressed="true">今日</button>
+    <button id="showHistory" type="button" aria-haspopup="dialog" aria-controls="historyPicker" aria-label="选择日期"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3.5" width="16" height="14.5" rx="3"/><path d="M6 2v3m8-3v3M2 8h16m-12 4h2m3 0h3m-8 3h2"/></svg><time id="issueStamp" aria-live="polite"></time><i class="date-caret" aria-hidden="true"></i></button>
   </div>
 </div>
-<div id="pastCaption" hidden><time id="pastDate"></time><span id="pastNote"></span></div>
 <div id="pastStatus" role="status" hidden><span id="pastError"></span><button type="button" id="pastRetry" hidden>重试</button></div>
 <dialog id="historyPicker" aria-labelledby="historyTitle">
-  <div class="date-head"><h2 id="historyTitle">历史场次</h2><button type="button" aria-label="关闭历史" id="historyClose" autofocus><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10M4 14 14 4"/></svg></button></div>
+  <div class="date-head"><h2 id="historyTitle">选择日期</h2><button type="button" aria-label="关闭日期选择" id="historyClose" autofocus><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10M4 14 14 4"/></svg></button></div>
+  <p id="pastNote" hidden></p>
   <div id="historyDates"></div>
 </dialog>
 <main id="morning" hidden aria-labelledby="morningTitle">
@@ -1526,18 +1548,22 @@ html.reading-home{overflow:hidden}
   </section>
   <div id="quietDay" hidden>
     <button type="button" id="readPrevious">查看昨日赛事</button>
-    <a href="reviews.html?v=nav8-9d2a1a6a48#sport=篮球" id="visitBasketball">查看篮球榜</a>
+    <a href="reviews.html?v=nav8-1defe46433#sport=篮球" id="visitBasketball">查看篮球榜</a>
   </div>
-  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav8-9d2a1a6a48">查看龙虎榜 <i class="arrow"></i></a></div>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav8-1defe46433">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" class="vip" hidden>
   <div hidden><span id="dayLabel"></span><div id="matches"></div></div>
   <article class="study vip-panel" aria-label="单场调查">
     <div class="vip-score">
-      <div class="quick fixture-top">
-        <div id="position" class="mini-info"></div>
-        <button type="button" id="pick" class="pick-more" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false">更多场次<svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true"><path d="m3.2 5.8 4.8 4.8 4.8-4.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"/></svg></button>
-      </div>
+      <nav class="quick fixture-top" aria-label="切换场次">
+        <button type="button" id="prevGame"><i aria-hidden="true"></i>上一场</button>
+        <button type="button" id="pick" class="pick-more" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false">
+          <svg viewBox="0 0 18 18" width="16" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M2 4h1m4 0h9M2 9h1m4 0h9M2 14h1m4 0h9"/></svg>选场<span id="gameIndex"></span>
+        </button>
+        <button type="button" id="nextGame">下一场<i aria-hidden="true"></i></button>
+      </nav>
+      <div id="position" class="mini-info"></div>
       <section aria-live="polite" id="hero"></section>
     </div>
     <div class="vip-read">
@@ -1553,21 +1579,25 @@ html.reading-home{overflow:hidden}
   <div><span id="issueFooter"></span><a href="./share.html?from=scan&amp;v=7fec2729">分享网站 <span aria-hidden="true">↗</span></a></div>
   <details>
     <summary>数据来源与阅读说明</summary>
-    <p>每日 11:05 起更新今日赛程，赛前调查完成后陆续发布。点「历史」可按日期回看原文，今日无足球赛事时默认显示最近一期，次日凌晨开球的比赛仍归原销售日。时间均为北京时间，预告场次以体彩最新安排为准。</p>
+    <p>每日 11:05 起更新今日赛程，赛前调查完成后陆续发布。点右上角的日期可回看原文，今日无足球赛事时默认显示最近一期，次日凌晨开球的比赛仍归原销售日。时间均为北京时间，预告场次以体彩最新安排为准。</p>
     <p>赔率取自中国体彩赛前快照。三项色条按对应赔率的倒数占比绘制，反映当时的定价，不能当作真实概率。普通胜平负未开售时，显示带主队让球数的让球胜平负。双选综合价按两项赔率倒数之和取倒数。</p>
-    <p>主客数据来自该期核过的赛事记录，列出比赛范围与样本场次。杯赛可能借用联赛作背景，两队比赛范围不同时不可直接对比。赛果按主队在前列示。</p>
-    <p>基础方向按常规时间含补时判断。有充分依据时，才补充条件更严格的看法。「补充分析」收录部分场次的更多判断依据和不确定因素。赛前分析仅供参考。</p>
+    <p>主客数据来自该期核过的赛事记录，列出比赛范围与样本场次。杯赛可能借用联赛作背景，两队比赛范围不同时不可直接对比。排名取自赛前资料，缺失时留空。次日起，已确认的常规时间比分显示在两队之间，主队在前。</p>
+    <p>基础方向按常规时间含补时判断。有充分依据时，才补充条件更严格的看法。「冷门感知」收录部分场次的更多判断依据和不确定因素。赛前分析仅供参考。</p>
   </details>
 </footer>
 <dialog class="game-window" id="picker" aria-labelledby="pickerTitle">
   <div class="game-window-head">
-    <h2 id="pickerTitle">更多场次</h2>
+    <h2 id="pickerTitle">选择场次</h2>
     <button type="button" class="close-games" id="closePicker" autofocus aria-label="关闭"><span><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4l10 10m0-10L4 14"/></svg></span></button>
   </div>
   <div id="pickerFilters" role="group" aria-label="筛选场次" hidden>
     <button type="button" data-pick-filter="all" aria-controls="choices">全部赛事 <span id="pickerAllCount"></span></button>
-    <button type="button" data-pick-filter="cold" aria-controls="choices">补充分析 <span id="pickerColdCount"></span></button>
+    <button type="button" data-pick-filter="cold" aria-controls="choices">冷门感知 <span id="pickerColdCount"></span></button>
   </div>
+  <label id="gameSearch" hidden>
+    <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+    <input type="search" enterkeyhint="search" id="findGame" maxlength="40" aria-label="搜索场次" placeholder="编号、队名或联赛" autocomplete="off" autocapitalize="off" spellcheck="false">
+  </label>
   <div class="game-scroll" id="choices" role="group" aria-label="场次列表"></div>
 </dialog>
 
@@ -1793,7 +1823,7 @@ function bindAccessForm(afterUnlock){
   restore();
 }
 </script>
-<script id="fixture-data" type="application/json">{"formal":"2026-12-26","days":{"2026-12-27":{"stamp":"2026-12-26 15:00","games":[{"num":"周日001","at":"2026-12-27T15:00","league":"澳超","home":"墨尔本城","away":"奥克兰FC","ranks":["澳超7","澳超6"],"market":[1.76,3.3,3.73],"handicap":null,"priced":"12/26 15:00","form":["WWLWD","DDWLW"],"venue":[[2,1,1],[2,1,2]],"h2h":[1,2,3],"round":"第10轮"},{"num":"周日002","at":"2026-12-27T17:00","league":"澳超","home":"阿德莱德联","away":"中央海岸水手","ranks":["澳超12","澳超10"],"market":[1.66,3.92,3.55],"handicap":null,"priced":"12/26 15:00","form":["LLLLD","LDLLW"],"venue":[[0,2,3],[1,1,4]],"h2h":[2,2,6],"round":"第10轮"},{"num":"周日003","at":"2026-12-27T22:00","league":"英超","home":"考文垂","away":"切尔西","ranks":["英超15","英超10"],"market":[4.55,4.1,1.48],"handicap":null,"priced":"12/26 15:00","form":["LWLLD","LWWDL"],"venue":[[3,0,2],[0,2,2]],"round":"第17轮"},{"num":"周日004","at":"2026-12-27T23:30","league":"葡超","home":"圣克拉拉","away":"阿马多拉","ranks":["葡超4","葡超14"],"market":[1.73,3.25,3.95],"handicap":null,"priced":"12/26 15:00","form":["DWDLD","WDWLD"],"venue":[[0,2,2],[1,1,3]],"h2h":[1,2,1],"round":"第16轮"},{"num":"周日005","at":"2026-12-28T00:30","league":"英超","home":"曼彻斯特联","away":"诺丁汉森林","ranks":["英超20","英超13"],"market":[1.91,3.35,3.15],"handicap":null,"priced":"12/26 15:00","form":["LWDLL","WDDDW"],"venue":[[2,2,1],[0,3,2]],"h2h":[6,1,3],"round":"第17轮"},{"num":"周日006","at":"2026-12-28T03:00","league":"英超","home":"水晶宫","away":"阿森纳","ranks":["英超18","英超1"],"market":[7.0,4.65,1.28],"handicap":null,"priced":"12/26 15:00","form":["DDWWD","DDLWW"],"venue":[[3,0,2],[1,3,0]],"h2h":[0,2,8],"round":"第17轮"}]}},"sportsDay":{"date":"2026-12-26","football":13,"basketball":12},"history":{"2026-12-16":[7,"d6fb1a22e2fb430f9e15ae77bf87eeec603ce99a0375f9c2afa74010bfe9c778"],"2026-12-17":[8,"01fe7e568fe1269bfb376319d4fcc9fe033f29b4aa3eaa76aa1825ba4c5941f4"],"2026-12-18":[8,"80d6c84867b76b288ae8ea679bbd5fe47e057b9e7bcbaa319ebaec6078f8c414"],"2026-12-19":[19,"1c7ece6acc51c346f9261b0ff6c309ff608f2dabf04bbf90ef744ce3da05c580"],"2026-12-20":[15,"fdf043910a568cba06d73c81554522d2246b273692591f7331e52a224225223c"],"2026-12-21":[5,"2b658559cbaf7d4f991f21fbb6b8f02a83cfee5dc19cf5c7f8884c4461781d9d"],"2026-12-22":[3,"c88ea12eb9de5912d6ea4f6b711821f53f5e3317e82964d666f930fce2b8e4b8"]}}</script>
+<script id="fixture-data" type="application/json">{"formal":"2026-12-26","days":{"2026-12-27":{"stamp":"2026-12-26 15:00","games":[{"num":"周日001","at":"2026-12-27T15:00","league":"澳超","home":"墨尔本城","away":"奥克兰FC","ranks":["澳超7","澳超6"],"market":[1.76,3.3,3.73],"handicap":null,"priced":"12/26 15:00","form":["WWLWD","DDWLW"],"venue":[[2,1,1],[2,1,2]],"h2h":[1,2,3],"round":"第10轮"},{"num":"周日002","at":"2026-12-27T17:00","league":"澳超","home":"阿德莱德联","away":"中央海岸水手","ranks":["澳超12","澳超10"],"market":[1.66,3.92,3.55],"handicap":null,"priced":"12/26 15:00","form":["LLLLD","LDLLW"],"venue":[[0,2,3],[1,1,4]],"h2h":[2,2,6],"round":"第10轮"},{"num":"周日003","at":"2026-12-27T22:00","league":"英超","home":"考文垂","away":"切尔西","ranks":["英超15","英超10"],"market":[4.55,4.1,1.48],"handicap":null,"priced":"12/26 15:00","form":["LWLLD","LWWDL"],"venue":[[3,0,2],[0,2,2]],"round":"第17轮"},{"num":"周日004","at":"2026-12-27T23:30","league":"葡超","home":"圣克拉拉","away":"阿马多拉","ranks":["葡超4","葡超14"],"market":[1.73,3.25,3.95],"handicap":null,"priced":"12/26 15:00","form":["DWDLD","WDWLD"],"venue":[[0,2,2],[1,1,3]],"h2h":[1,2,1],"round":"第16轮"},{"num":"周日005","at":"2026-12-28T00:30","league":"英超","home":"曼彻斯特联","away":"诺丁汉森林","ranks":["英超20","英超13"],"market":[1.91,3.35,3.15],"handicap":null,"priced":"12/26 15:00","form":["LWDLL","WDDDW"],"venue":[[2,2,1],[0,3,2]],"h2h":[6,1,3],"round":"第17轮"},{"num":"周日006","at":"2026-12-28T03:00","league":"英超","home":"水晶宫","away":"阿森纳","ranks":["英超18","英超1"],"market":[7.0,4.65,1.28],"handicap":null,"priced":"12/26 15:00","form":["DDWWD","DDLWW"],"venue":[[3,0,2],[1,3,0]],"h2h":[0,2,8],"round":"第17轮"}]}},"sportsDay":{"date":"2026-12-26","football":13,"basketball":12},"history":{"2026-12-16":[7,"d6fb1a22e2fb430f9e15ae77bf87eeec603ce99a0375f9c2afa74010bfe9c778"],"2026-12-17":[8,"01fe7e568fe1269bfb376319d4fcc9fe033f29b4aa3eaa76aa1825ba4c5941f4"],"2026-12-18":[8,"80d6c84867b76b288ae8ea679bbd5fe47e057b9e7bcbaa319ebaec6078f8c414"],"2026-12-19":[19,"1c7ece6acc51c346f9261b0ff6c309ff608f2dabf04bbf90ef744ce3da05c580"],"2026-12-20":[15,"fdf043910a568cba06d73c81554522d2246b273692591f7331e52a224225223c"],"2026-12-21":[5,"2b658559cbaf7d4f991f21fbb6b8f02a83cfee5dc19cf5c7f8884c4461781d9d"],"2026-12-22":[3,"c88ea12eb9de5912d6ea4f6b711821f53f5e3317e82964d666f930fce2b8e4b8"]},"standings":{"2026-12-16":{"001":["日职16","日职2"],"002":["日职9","日职3"]},"2026-12-17":{"001":["欧协联16","欧协联3"],"002":["欧协联12","欧协联24"],"003":["欧协联21","欧协联22"],"004":["欧协联6","欧协联20"],"005":["欧协联13","欧协联36"],"006":["欧协联1","欧协联34"],"007":["欧协联18","欧协联9"],"008":["欧协联10","欧协联25"]},"2026-12-18":{"001":["澳超4","澳超9"],"003":["德乙5","德乙16"],"004":["意甲6","意甲1"],"005":["荷乙10","荷乙1"],"006":["德甲4","德甲7"],"007":["英冠4","英冠8"],"008":["美职1","美职3"]},"2026-12-19":{"001":["日职16","日职1"],"002":["日职19","日职10"],"003":["日职5","日职6"],"004":["日职7","日职2"],"005":["澳超6","澳超8"],"006":["英超5","英超10"],"007":["英冠5","英冠10"],"008":["西甲5","西甲10"],"009":["德甲12","德甲11"],"010":["德甲8","德甲14"],"011":["英超11","英超15"],"012":["英超7","英超16"],"013":["英超2","英超6"],"014":["荷甲8","荷甲5"],"015":["意甲3","意甲5"],"016":["英超4","英超12"],"017":["德甲5","德甲1"],"018":["西甲12","西甲8"],"019":["意甲4","意甲7"]},"2026-12-20":{"001":["澳超12","澳超11"],"002":["荷甲9","荷甲17"],"003":["意甲17","意甲8"],"004":["西甲14","西甲20"],"006":["英超17","英超20"],"007":["英超15","英超13"],"008":["意甲18","意甲14"],"009":["意甲13","意甲12"],"010":["德甲4","德甲11"],"011":["西甲16","西甲3"],"012":["英超1","英超19"],"013":["德甲17","德甲14"],"014":["德甲16","德甲18"],"015":["意甲9","意甲10"]},"2026-12-21":{"001":["澳超3","澳超11"],"002":["葡超15","葡超2"],"003":["英超9","英超11"],"004":["西甲8","西甲4"],"005":["葡超10","葡超1"]},"2026-12-22":{"001":["葡超7","葡超8"],"003":["葡超3","葡超18"]},"2026-12-26":{"001":["澳超3","澳超11"],"002":["英超7","英超5"],"003":["英冠10","英冠1"],"004":["英冠13","英冠23"],"005":["英超14","英超16"],"006":["英超12","英超11"],"007":["英超19","英超6"],"008":["英冠24","英冠21"],"009":["英冠4","英冠12"],"010":["英冠8","英冠9"],"011":["英冠2","英冠7"],"012":["英冠16","英冠18"],"013":["英冠15","英冠5"],"014":["英冠19","英冠3"],"015":["英冠17","英冠6"],"016":["英超9","英超4"],"017":["英超8","英超2"]}}}</script>
 <script>
 const archive={"2026-12-26":{"label":"周六","games":[{"num":"001","home":"西悉尼漫步者","away":"纽卡斯尔喷气机","league":"澳大利亚超级联赛","at":"12/26 16:40","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[1.52,4.35,3.97],"handicap":null,"stats":[{"n":4,"scope":"澳超","胜":3,"平":0,"负":1,"进":11,"失":10},{"n":4,"scope":"澳超","胜":0,"平":2,"负":2,"进":5,"失":7}],"neutral":false,"phase":"","lead":"主队在主场4场打进11球，失10球。客队在客场4场打进5球，失7球。"},{"num":"002","home":"阿斯顿维拉","away":"利兹联","league":"英格兰超级联赛","at":"12/26 20:30","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[1.95,3.2,3.18],"handicap":null,"stats":[{"n":8,"scope":"英超","胜":2,"平":4,"负":2,"进":11,"失":11},{"n":8,"scope":"英超","胜":2,"平":3,"负":3,"进":7,"失":8}],"neutral":false,"phase":"","lead":"主队在主场8场打进11球，失11球。客队在客场8场打进7球，失8球。"},{"num":"003","home":"谢菲联","away":"米德尔斯堡","league":"英格兰冠军联赛","at":"12/26 20:30","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[3.08,3.28,1.96],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":5,"平":4,"负":2,"进":18,"失":9},{"n":11,"scope":"英冠","胜":5,"平":3,"负":3,"进":18,"失":13}],"neutral":false,"phase":"","lead":"主队在主场11场打进18球，失9球。客队在客场11场打进18球，失13球。"},{"num":"004","home":"博尔顿","away":"伯恩利","league":"英格兰冠军联赛","at":"12/26 20:30","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[2.3,3.35,2.46],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":4,"平":1,"负":6,"进":15,"失":20},{"n":11,"scope":"英冠","胜":2,"平":3,"负":6,"进":16,"失":25}],"neutral":false,"phase":"","lead":"主队在主场11场打进15球，失20球。客队在客场11场打进16球，失25球。"},{"num":"005","home":"埃弗顿","away":"桑德兰","league":"英格兰超级联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[1.64,3.25,4.5],"handicap":null,"stats":[{"n":7,"scope":"英超","胜":3,"平":3,"负":1,"进":11,"失":8},{"n":8,"scope":"英超","胜":1,"平":2,"负":5,"进":8,"失":15}],"neutral":false,"phase":"","lead":"主队在主场7场打进11球，失8球。客队在客场8场打进8球，失15球。"},{"num":"006","home":"托特纳姆热刺","away":"伯恩茅斯","league":"英格兰超级联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[2.08,3.15,2.93],"handicap":null,"stats":[{"n":8,"scope":"英超","胜":3,"平":3,"负":2,"进":11,"失":8},{"n":7,"scope":"英超","胜":3,"平":1,"负":3,"进":12,"失":15}],"neutral":false,"phase":"","lead":"主队在主场8场打进11球，失8球。客队在客场7场打进12球，失15球。"},{"num":"007","home":"伊普斯维奇","away":"布伦特福德","league":"英格兰超级联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[4.5,3.85,1.52],"handicap":null,"stats":[{"n":7,"scope":"英超","胜":2,"平":2,"负":3,"进":8,"失":12},{"n":7,"scope":"英超","胜":2,"平":4,"负":1,"进":12,"失":8}],"neutral":false,"phase":"","lead":"主队在主场7场打进8球，失12球。客队在客场7场打进12球，失8球。"},{"num":"008","home":"普雷斯顿","away":"德比郡","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[2.34,3.05,2.6],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":2,"平":2,"负":7,"进":10,"失":18},{"n":11,"scope":"英冠","胜":2,"平":3,"负":6,"进":9,"失":21}],"neutral":false,"phase":"","lead":"主队在主场11场打进10球，失18球。客队在客场11场打进9球，失21球。"},{"num":"009","home":"斯托克城","away":"雷克斯汉姆","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[1.98,2.87,3.5],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":8,"平":1,"负":2,"进":17,"失":7},{"n":11,"scope":"英冠","胜":2,"平":5,"负":4,"进":8,"失":14}],"neutral":false,"phase":"","lead":"主队在主场11场打进17球，失7球。客队在客场11场打进8球，失14球。"},{"num":"010","home":"西汉姆联","away":"诺维奇","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[1.62,3.55,4.15],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":5,"平":2,"负":4,"进":22,"失":14},{"n":11,"scope":"英冠","胜":4,"平":3,"负":4,"进":24,"失":17}],"neutral":false,"phase":"","lead":"主队在主场11场打进22球，失14球。客队在客场11场打进24球，失17球。"},{"num":"011","home":"伍尔弗汉普顿","away":"斯旺西","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[1.4,4.05,5.6],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":7,"平":3,"负":1,"进":23,"失":10},{"n":11,"scope":"英冠","胜":5,"平":1,"负":5,"进":17,"失":20}],"neutral":false,"phase":"","lead":"主队在主场11场打进23球，失10球。客队在客场11场打进17球，失20球。"},{"num":"012","home":"加的夫城","away":"米尔沃尔","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[1.9,3.65,2.95],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":6,"平":4,"负":1,"进":28,"失":20},{"n":11,"scope":"英冠","胜":3,"平":2,"负":6,"进":12,"失":22}],"neutral":false,"phase":"","lead":"主队在主场11场打进28球，失20球。客队在客场11场打进12球，失22球。"},{"num":"013","home":"布莱克本","away":"伯明翰","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[3.2,3.27,1.92],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":6,"平":1,"负":4,"进":17,"失":13},{"n":11,"scope":"英冠","胜":6,"平":1,"负":4,"进":13,"失":9}],"neutral":false,"phase":"","lead":"主队在主场11场打进17球，失13球。客队在客场11场打进13球，失9球。"},{"num":"014","home":"林肯城","away":"西布朗","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[3.55,2.95,1.93],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":2,"平":4,"负":5,"进":12,"失":19},{"n":11,"scope":"英冠","胜":6,"平":2,"负":3,"进":17,"失":12}],"neutral":false,"phase":"","lead":"主队在主场11场打进12球，失19球。客队在客场11场打进17球，失12球。"},{"num":"015","home":"查尔顿","away":"南安普敦","league":"英格兰冠军联赛","at":"12/26 23:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[3.7,3.56,1.7],"handicap":null,"stats":[{"n":11,"scope":"英冠","胜":5,"平":4,"负":2,"进":14,"失":9},{"n":11,"scope":"英冠","胜":2,"平":4,"负":5,"进":12,"失":19}],"neutral":false,"phase":"","lead":"主队在主场11场打进14球，失9球。客队在客场11场打进12球，失19球。"},{"num":"016","home":"赫尔城","away":"利物浦","league":"英格兰超级联赛","at":"12/27 01:30","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[5.65,4.4,1.36],"handicap":null,"stats":[{"n":8,"scope":"英超","胜":3,"平":5,"负":0,"进":12,"失":6},{"n":7,"scope":"英超","胜":4,"平":2,"负":1,"进":11,"失":8}],"neutral":false,"phase":"","lead":"主队在主场8场打进12球，失6球。客队在客场7场打进11球，失8球。"},{"num":"017","home":"纽卡斯尔联","away":"曼彻斯特城","league":"英格兰超级联赛","at":"12/27 04:00","stamp":"11:30:02","checked":"11:30:09","statsAt":"11:30:09","market":[3.8,3.8,1.63],"handicap":null,"stats":[{"n":8,"scope":"英超","胜":2,"平":3,"负":3,"进":10,"失":11},{"n":7,"scope":"英超","胜":3,"平":2,"负":2,"进":13,"失":9}],"neutral":false,"phase":"","lead":"主队在主场8场打进10球，失11球。客队在客场7场打进13球，失9球。"}],"coldCount":1,"reader":true,"sections":false}};
 'use strict';
@@ -1856,7 +1886,7 @@ function setGames(num){
  const all=day().games;
  if(!day().coldCount)filter='all';
  games=filter==='cold'&&!coldGate() ? all.filter(isCold).sort((a,b)=>Number(!!entry(b).upset)-Number(!!entry(a).upset)) : all;
- el('dayLabel').textContent=day().label+' · '+(filter==='cold'?'补充分析':'赛程');
+ el('dayLabel').textContent=day().label+' · '+(filter==='cold'?'冷门感知':'赛程');
  const coldButton=document.querySelector('[data-filter="cold"]');
  coldButton.hidden=false;
  el('total').textContent=all.length;
@@ -1874,7 +1904,15 @@ function move(next){
  if(filter==='all')savedGame=current().num;
  renderUrl();
  const locked=coldGate(),g=current();
- document.querySelector('.quick').hidden=locked&&!fullPicker();
+ const nav=document.querySelector('.quick');
+ nav.hidden=locked&&!fullPicker() || !locked && games.length<2 && (!fullPicker()||day().games.length<2);
+ const browse=!locked&&games.length>1;
+ for(const [id,atEnd] of [['prevGame',index===0],['nextGame',index===games.length-1]]){
+   el(id).hidden=!browse;
+   el(id).disabled=atEnd||!browse;
+ }
+ el('gameIndex').textContent=browse?(index+1)+'/'+games.length:'';
+ el('pick').setAttribute('aria-label',browse?'选场，第 '+(index+1)+' 场，共 '+games.length+' 场':'查看全部场次');
  el('position').innerHTML=locked?'':matchMeta(g);
  el('hero').innerHTML=locked?coldCover():scoreboard(g);
  el('hero').classList.toggle('cover',locked);
@@ -1883,7 +1921,7 @@ function move(next){
  showReading();
 }
 function coldCover(){
- return '<h2>补充分析</h2><div class="cover-count">共 <strong>'+day().coldCount+'</strong> 场</div>';
+ return '<h2>冷门感知</h2><div class="cover-count">共 <strong>'+day().coldCount+'</strong> 场</div>';
 }
 function coldIndex(){
  return '<div class="index-guide"><b>比赛细节</b><p>结合两队主客场表现和人员变化，看看哪些因素可能影响比赛。</p></div>';
@@ -1907,8 +1945,8 @@ const wideNames=g=>[g.home,g.away].some(n=>n.length>=5)?' wide':'';
 function fixtureRows(rows=games,shown=false){
  const active=coldGate()?null:current()?.num;
  return rows.map((g,i)=>`<button type="button" data-game="${i}" aria-pressed="${active===g.num}" class="choice-game${elapsed(g)?' past':''}">
-   <span class="pick-sides${wideNames(g)}"><strong>${escapeText(g.home)}</strong><span class="versus">VS</span><strong>${escapeText(g.away)}</strong></span>
-   <span class="pick-meta">${matchMeta(g)}${shown&&fullPicker()&&isCold(g)?'<em class="cold-chip">补充分析</em>':''}</span></button>`).join('');
+   <span class="pick-sides${wideNames(g)}"><strong>${escapeText(g.home)}</strong>${centerScore(g)}<strong>${escapeText(g.away)}</strong></span>
+   <span class="pick-meta">${matchMeta(g)}${shown&&fullPicker()&&isCold(g)?'<em class="cold-chip">冷门感知</em>':''}</span></button>`).join('');
 }
 function fadeOverflow(){
  const list=el('choices');
@@ -1926,7 +1964,10 @@ function revealSelected(list){
 }
 function drawPicker(next){
  pickFilter=next;
- pickRows=fullPicker() ? (next==='cold'?day().games.filter(isCold):day().games) : games;
+ const original=fullPicker() ? (next==='cold'?day().games.filter(isCold):day().games) : games;
+ el('gameSearch').hidden=original.length<5;
+ const query=el('gameSearch').hidden?'':normalizeGame(el('findGame').value);
+ pickRows=query?original.filter(g=>[g.num,g.home,g.away,g.league,leagueNames[g.league]].some(a=>a&&normalizeGame(a).includes(query))):original;
  el('pickerFilters').hidden=!fullPicker();
  if(fullPicker()){
    el('pickerAllCount').textContent=day().games.length;
@@ -1936,14 +1977,22 @@ function drawPicker(next){
      b.disabled=b.dataset.pickFilter==='cold'&&!day().coldCount;
    }
  }
- el('choices').innerHTML=fixtureRows(pickRows,true);
- el('choices').scrollTop=positionByList.get(listKey())||0;
+ el('choices').innerHTML=fixtureRows(pickRows,true)||'<p class="no-matches" role="status">没有匹配的场次</p>';
+ el('choices').scrollTop=query?0:(positionByList.get(listKey())||0);
  revealSelected(el('choices'));
  fadeOverflow();
 }
+function normalizeGame(s){
+ return String(s||'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
+}
+el('findGame').addEventListener('input',()=>{if(picker.open)drawPicker(pickFilter)});
+el('findGame').addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&!e.isComposing&&pickRows.length===1){e.preventDefault();selectGameAt(0)}
+});
 function pickGame(){
  if((coldGate()&&!fullPicker())||picker.open)return;
- el('pickerTitle').textContent='更多场次';
+ el('pickerTitle').textContent='选择场次';
+ el('findGame').value='';
  el('pick').setAttribute('aria-expanded','true');
  if(picker.showModal)picker.showModal();
  else picker.setAttribute('open','');
@@ -1958,6 +2007,7 @@ function switchPicker(next){
    return;
  }
  rememberList();
+ el('findGame').value='';
  drawPicker(next);
 }
 function selectGameAt(i){
@@ -1967,7 +2017,7 @@ function selectGameAt(i){
  if(fullPicker()){
    filter=next;
    setGames(match.num);
- }else move(i);
+ }else move(games.indexOf(match));
  topView();
 }
 function closePicker(){
@@ -1979,7 +2029,7 @@ function closePicker(){
  el('choices').textContent='';pickRows=[];
 }
 function rememberList(){
- if(el('choices').clientHeight)positionByList.set(listKey(),el('choices').scrollTop);
+ if(!el('findGame').value&&el('choices').clientHeight)positionByList.set(listKey(),el('choices').scrollTop);
 }
 el('choices').addEventListener('scroll',rememberList,{passive:true});
 picker.addEventListener('cancel',rememberList);
@@ -1989,9 +2039,19 @@ picker.addEventListener('click',e=>{
  const box=picker.getBoundingClientRect();
  if(e.clientY<box.top||e.clientY>box.bottom||e.clientX<box.left||e.clientX>box.right)closePicker();
 });
+const changedScores=new WeakSet();
 function finalScore(g){
  return activeDay<issueClock().date && typeof g?.result==='string' &&
    /^(?:0|[1-9]\d?):(?:0|[1-9]\d?)$/.test(g.result) ? g.result : '';
+}
+function centerScore(g,primary=false){
+ const score=finalScore(g);
+ return '<span class="versus'+(score?' final':'')+'"'+(primary?' id="versus"':'')+'>'+(score||'VS')+'</span>';
+}
+function rankText(value){
+ if(typeof value!=='string')return '';
+ const found=/^([\u3400-\u9fffA-Za-z. -]{1,12})([1-9][0-9]{0,2})$/.exec(value);
+ return found?found[1]+'第'+found[2]+'名':'';
 }
 function scoreboard(g){
  const total=g.market.reduce((a,v)=>a+1/v,0);
@@ -1999,26 +2059,20 @@ function scoreboard(g){
  const name=g.handicap!=null?'主'+signed(g.handicap)+' 让球胜平负':'胜平负';
  const market=g.market.map((v,i)=>`<div><span>${titles[i]}</span><b>${odds(v)}</b></div>`).join('');
  const scale=g.market.map(v=>`<i style="flex:${(1/v/total).toFixed(6)}"></i>`).join('');
- const team=(name,role)=>`<div><small>${role}</small><strong class="${name.length>6?'long':''}">${escapeText(name)}</strong></div>`;
+ const ranks=fixtures.standings?.[activeDay]?.[g.num]||[];
+ const team=(name,role,i)=>{
+   const rank=rankText(ranks[i]);
+   return `<div><small>${role}${rank?' · <span class="team-rank" aria-label="赛前排名 '+escapeText(rank)+'">'+escapeText(rank)+'</span>':''}</small><strong class="${name.length>6?'long':''}">${escapeText(name)}</strong></div>`;
+ };
  return `<svg viewBox="0 0 360 105" preserveAspectRatio="none" class="pitch" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
         <path d="M0 4H360M0 101H360M0 15h36v75H0M0 36h14v33H0M36 34a21 21 0 0 1 0 37M360 15h-36v75h36M360 36h-14v33h14M324 34a21 21 0 0 0 0 37M180 4v24m0 49v24"/>
         <circle cx="180" cy="52.5" r="24.5"/>
       </svg>
-  <div class="team-pair${wideNames(g)}">${team(g.home,'主队')}<span class="versus" id="versus">VS</span>${team(g.away,'客队')}</div>
+  <div class="team-pair${wideNames(g)}">${team(g.home,'主队',0)}${centerScore(g,true)}${team(g.away,'客队',1)}</div>
   ${market?`<div class="quote-row">${market}</div><div class="quote-bar" aria-hidden="true">${scale}</div>`:''}
   <div class="quote-note"><span>${market?name:'未开售'}${g.neutral?' · 中立场':''}</span><span>体彩报价 · ${escapeText(g.stamp?.slice(0,5))}</span></div>
   ${activeDay<issueClock().date?'':'<p id="gameState" '+(elapsed(g)?'':'hidden')+'>已到计划开球时间 · 赛前存档</p>'}
-  ${finalScore(g)?'<button type="button" id="result" aria-controls="versus" aria-expanded="false">查赛果</button>':''}`;
-}
-function showResult(){
- const button=el('result'), mark=el('versus');
- const score=finalScore(current());
- if(!score||!button||!mark)return;
- const reveal=mark.textContent==='VS';
- mark.textContent=reveal?score:'VS';
- mark.classList.toggle('final',reveal);
- button.setAttribute('aria-expanded',String(reveal));
- button.textContent=reveal?'收起赛果':'查赛果';
+  `;
 }
 
 function block(title,copy,tone=''){
@@ -2059,7 +2113,7 @@ function coldName(p){
 // each separate judgement, never an inferred result for the whole match.
 function tickFor(kind){
  const g=current();
- if(!kind||!finalScore(g)||entry(g)?.ticks?.[kind]!==true)return '';
+ if(!kind||!finalScore(g)||changedScores.has(g)||entry(g)?.ticks?.[kind]!==true)return '';
  return '<svg class="result-tick" viewBox="0 0 20 20" role="img" aria-label="与赛果一致"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="m5.5 10 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 function callout(tag,name,price,info,tone,kind){
@@ -2079,7 +2133,7 @@ function decision(g,p,cold){
 }
 function related(g,p,cold){
  if(!isCold(g))return '';
- if(!cold)return '<button class="other-view" data-view="cold"><span>补充分析</span><b>查看依据与风险</b><i class="arrow"></i></button>';
+ if(!cold)return '<button class="other-view" data-view="cold"><span>冷门感知</span><b>查看依据与风险</b><i class="arrow"></i></button>';
  let text='查看主判断';
  if(p.upset){
    const common=[...p.main].filter(code=>p.upset.code.includes(code));
@@ -2127,7 +2181,7 @@ function readerContent(g,p,cold){
        '<p>'+escapeText(x.why)+'</p></div>';
    }
    if(u&&cold)content+='<button class="other-view" data-view="all"><span>回到本场</span><b>查看比赛分析</b><i class="arrow"></i></button>';
-   if(u&&!cold&&p.coldBrief)content+='<details class="cold-note"><summary>补充分析<i class="arrow down"></i></summary><div></div></details>';
+   if(u&&!cold&&p.coldBrief)content+='<details class="cold-note"><summary>冷门感知<i class="arrow down"></i></summary><div></div></details>';
  }
  const detail=p.observe?'':block('两队近况',p.readerDetail||p.support)+
    (!p.readerDetail?block('关键对位',p.supportMore):'');
@@ -2167,7 +2221,7 @@ function showReading(){
    el('copy').innerHTML=locked
      ?block('本期看什么','结合主客场表现和人员变化，梳理影响比赛的关键因素与不确定之处。')
      :block('赛前看点',g.lead)+summaryStats(g);
-   gate.innerHTML='<button type="button" id="openReading" aria-haspopup="dialog"><i class="key" aria-hidden="true"></i>登录查看'+(locked?'补充分析':'深度调查')+'</button>';
+   gate.innerHTML='<button type="button" id="openReading" aria-haspopup="dialog"><i class="key" aria-hidden="true"></i>登录查看'+(locked?'冷门感知':'深度调查')+'</button>';
  }
  const sourceLink=!locked&&g.link?`<a href="${escapeText(g.link[1])}" target="_blank" rel="noopener noreferrer">${escapeText(g.link[0])} ↗</a>`:'';
  el('source').innerHTML=p?'':locked?'':`<span>赛前资料 · ${g.checked}</span>${sourceLink}`;
@@ -2226,7 +2280,7 @@ document.addEventListener('click',event=>{
    if(picker.hasAttribute('open'))selectGameAt(Number(d.game));
    else {move(Number(d.game));topView()}
  }else if(b.id==='more')toggleDetails();
- else if(b.id==='result')showResult();
+ else if(b.id==='prevGame'||b.id==='nextGame'){if(!coldGate()){move(index+(b.id==='nextGame'?1:-1));topView()}}
  else if(b.id==='pick')pickGame();
  else if(b.id==='closePicker')closePicker();
  else if(b.id==='openReading')openSiteLogin();
@@ -2257,7 +2311,7 @@ if(typeof window.setInterval==='function'){
   document.addEventListener('visibilitychange',refreshGameTimes);
 }
 
-// Both tabs use Beijing calendar dates. A match stays in its original
+// Date selection uses Beijing calendar dates. A match stays in its original
 // sales day's article even when it starts after midnight.
 const fixtures=JSON.parse(el('fixture-data').textContent);
 function businessDay(now=Date.now()){
@@ -2276,9 +2330,6 @@ function dayText(key){
 }
 function detailFacts(g){
  const out=[];
- if(g.ranks.some(Boolean)){
-   out.push('<div class="pre-stat"><b>'+escapeText(g.ranks[0]||'—')+'</b><span>联赛排名</span><b>'+escapeText(g.ranks[1]||'—')+'</b></div>');
- }
  if(g.form){
    const form=s=>Array.from(s,c=>'<span class="form-'+c+'">'+({W:'胜',D:'平',L:'负'})[c]+'</span>').join('');
    out.push('<div class="pre-stat"><b>'+form(g.form[0])+'</b><span>近5场</span><b>'+form(g.form[1])+'</b></div>');
@@ -2296,7 +2347,11 @@ function detailFacts(g){
  return out.join('');
 }
 function agendaRow(g){
- const sides='<span class="pre-pair"><strong>'+escapeText(g.home)+'</strong><i>VS</i><strong>'+escapeText(g.away)+'</strong></span>';
+ const side=(name,i)=>{
+   const rank=typeof rankText==='function'?rankText(g.ranks?.[i]):'';
+   return '<strong>'+escapeText(name)+(rank?'<small>'+escapeText(rank)+'</small>':'')+'</strong>';
+ };
+ const sides='<span class="pre-pair">'+side(g.home,0)+'<i>VS</i>'+side(g.away,1)+'</span>';
  const clock=(g.at.slice(0,10)===activeDay?'':'<small>次日</small>')+g.at.slice(11);
  const facts=detailFacts(g);
  const row='<time datetime="'+g.at+':00+08:00">'+clock+'</time><span class="pre-teams"><span class="pre-meta">'+escapeText(g.num)+'　'+escapeText(g.league)+(g.round?' · '+escapeText(g.round):'')+'</span>'+sides+'</span>';
@@ -2319,8 +2374,8 @@ function showAgenda(date,waiting,yesterday){
  if(yesterday)status.textContent='暂无昨日原文';
  else if(waiting)status.textContent='11:05 起更新今日赛程';
  else status.textContent=upcoming.length?'赛前调查完成后，本页自动更新':'等待赛程确认';
- el('pendingText').textContent=yesterday?'可切换到「今日」查看最新赛程。':
-   waiting&&archive[issueClock().yesterday]?'可先点「昨日」阅读上一期赛前调查。':'赛程确认后，本页将自动更新。';
+ el('pendingText').textContent=yesterday?'点右上角的日期，查看最新赛程。':
+   waiting&&previousDates(issueClock()).length?'点右上角的日期，可回看往期赛前调查。':'赛程确认后，本页将自动更新。';
  el('agenda').innerHTML=upcoming.map(agendaRow).join('');
  el('sourceTime').textContent=upcoming.length?'赛程来源　中国体育彩票 · '+slate.stamp.slice(5).replace("-","/")+' 更新':'';
  el('slate').hidden=!upcoming.length;
@@ -2358,13 +2413,25 @@ function selectDate(target){
  autoDate='';
  refreshIssue();
 }
+function availableDates(clock){
+ const dates=previousDates(clock);
+ return quietToday(clock)&&dates.length?dates:[clock.date,...dates];
+}
 function showHistory(){
- const dates=previousDates(issueClock());
+ const clock=issueClock();
+ const dates=availableDates(clock);
+ el('pastNote').hidden=!quietToday(clock);
+ el('pastNote').textContent=quietToday(clock)?'今日无足球赛事':'';
  el('historyDates').innerHTML=dates.map(key=>{
-   const count=past[key]?.[0]||archive[key].games.length;
+   const today=key===clock.date;
+   const waiting=today&&(clock.previous||clock.changeover);
+   const count=waiting?0:past[key]?.[0]||archive[key]?.games?.length||fixtures.days[key]?.games?.length;
+   const note=count?count+' 场':quietToday(clock)?'暂无比赛':'待更新';
+   const date=dayText(key).split('　')[0];
+   const caption=today?'今日':key===clock.yesterday?'昨日':dayText(key).split('　')[1];
    return '<button type="button" data-issue="'+key+'" aria-pressed="'+(selectedDate===key)+'">'+
-     '<time datetime="'+key+'">'+key.slice(0,4)+'年'+dayText(key)+'</time><span>'+count+' 场</span></button>';
- }).join('')||'<p>暂无往期赛事</p>';
+     '<time datetime="'+key+'">'+key.slice(0,4)+'年'+date+'　'+caption+'</time><span>'+note+'</span></button>';
+ }).join('');
  if(historyPicker.showModal)historyPicker.showModal();
  else historyPicker.setAttribute('open','');
  const current=el('historyDates').querySelector('[aria-pressed=true]');
@@ -2374,7 +2441,7 @@ el('showHistory').addEventListener('click',showHistory);
 el('historyClose').addEventListener('click',()=>historyPicker.close());
 el('historyDates').addEventListener('click',e=>{
  const key=e.target.closest('[data-issue]')?.dataset.issue;
- if(key && previousDates(issueClock()).includes(key))selectDate(key);
+ if(key && availableDates(issueClock()).includes(key))selectDate(key);
 });
 historyPicker.addEventListener('click',e=>{
  if(e.target!==historyPicker)return;
@@ -2382,19 +2449,10 @@ historyPicker.addEventListener('click',e=>{
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)historyPicker.close();
 });
 function markDate(clock,date){
- const earlier=date<clock.date;
- const off=quietToday(clock);
- const days=previousDates(clock);
- el('showHistory').setAttribute('aria-pressed',String(earlier&&date!==clock.yesterday));
- el('showYesterday').hidden=!days.includes(clock.yesterday);
- el('showToday').setAttribute('aria-pressed',String(!earlier));
- el('showYesterday').setAttribute('aria-pressed',String(date===clock.yesterday));
- el('showToday').disabled=off&&(!days.length||date===days[0]);
- el('showToday').setAttribute('aria-label',off?'今日无足球赛事，查看最近一期':'今日');
- el('pastCaption').hidden=!earlier;
- el('pastDate').textContent=earlier?(date.slice(0,4)===clock.date.slice(0,4)?'':date.slice(0,4)+'年')+dayText(date)+' · 往期':'';
- el('pastDate').dateTime=date;
- el('pastNote').textContent=off?'今日无足球赛事':autoDate===date?'今日赛程待更新':'';
+ const year=date.slice(0,4)===clock.date.slice(0,4)?'':date.slice(0,4)+'年';
+ el('issueStamp').textContent=year+dayText(date).split('　')[0];
+ el('issueStamp').dateTime=date;
+ el('showHistory').setAttribute('aria-label',year+dayText(date)+'，选择日期');
  el('pastStatus').hidden=true;
 }
 async function readPast(date,data){
@@ -2450,8 +2508,6 @@ function chooseIssue(yesterday){
  selectDate(yesterday?clock.yesterday:clock.date);
 }
 el('readPrevious').addEventListener('click',()=>chooseIssue(true));
-el('showYesterday').addEventListener('click',()=>chooseIssue(true));
-el('showToday').addEventListener('click',()=>chooseIssue(false));
 
 function redrawDay(){
  const clock=issueClock();
@@ -2465,7 +2521,7 @@ function redrawDay(){
  const requested=rollover?'':params.get('date');
  const days=previousDates(clock), off=quietToday(clock);
  const known=days.includes(requested);
- const pending=!fixtures.days[clock.date]?.games?.length && !archive[clock.date]?.games?.length;
+ const pending=clock.previous||clock.changeover||(!fixtures.days[clock.date]?.games?.length && !archive[clock.date]?.games?.length);
  if(rollover)autoDate='';
  const preferLast=off || (pending && (!requested||requested===autoDate) && !!fixtures.history);
  selectedDate=known?requested:preferLast&&days.length?days[0]:
@@ -2476,7 +2532,8 @@ function redrawDay(){
  // Never let today's unpublished issue appear during the 11:00 handover.
  // The previous article is independent and stays readable throughout.
  const fresh=waiting?selectedDate+'-pending':selectedDate;
- if(fresh===activeDay)return;
+ if(fresh===activeDay&&!rollover)return;
+ if(historyPicker.open)historyPicker.close();
  ++issueRequest;
  const changed=!!activeDay;
  closePicker();
@@ -2485,12 +2542,10 @@ function redrawDay(){
  for(const id of ['matches','choices','copy','hero','gate','source','agenda','position','pickerTitle','dayLabel','total','coldCount'])el(id).replaceChildren();
  el('published').hidden=true;
  el('morning').hidden=true;
- el('issueStamp').textContent=dayText(selectedDate);
- el('issueStamp').dateTime=selectedDate;
  el('issueRefresh').hidden=true;
  offerLatest='';
  markDate(clock,selectedDate);
- if(rollover||(params.has('date')&&params.get('date')!==selectedDate)){
+ if(params.has('date')?params.get('date')!==selectedDate:rollover){
    history.replaceState(null,'',location.pathname+location.search);
  }
  document.querySelectorAll('[data-filter]').forEach(b=>{
@@ -2516,6 +2571,48 @@ function refreshedUrl(){
  return url;
 }
 el('issueRefresh').addEventListener('click',()=>{const url=refreshedUrl();if(offerLatest)url.hash='';location.replace(url.href)});
+// Read only the public score from the existing same-site update check.
+// Never replace a reader's article, scroll position, login or active selection.
+function refreshScores(text,target,newer){
+ if(!day()||newer.yesterday!==target||target!==issueClock().yesterday||target!==activeDay||
+    !newer.resultsVersion||newer.resultsVersion===fixtures.resultsVersion)return;
+ const record=text.match(/\bconst archive=([^\r\n]+);\r?\n/);
+ if(!record)return;
+ const updated=JSON.parse(record[1])[target]?.games;
+ const originals=day().games;
+ if(!Array.isArray(updated)||updated.length!==originals.length)return;
+ const byId=new Map(updated.map(g=>[g.num,g]));
+ if(byId.size!==originals.length||!originals.every(g=>{
+   const match=byId.get(g.num);
+   return match&&['home','away','at','stamp','league'].every(k=>g[k]===match[k])&&
+     (match.result==null||!!finalScore(match));
+ }))return;
+ if(newer.settled!==updated.filter(g=>finalScore(g)).length)return;
+ const changed=originals.filter(g=>finalScore(g)!==finalScore(byId.get(g.num)));
+ for(const g of changed){
+   // Score changes cannot validate any old protected selection.
+   changedScores.add(g);
+   const latest=finalScore(byId.get(g.num));
+   if(latest)g.result=latest;
+   else delete g.result;
+ }
+ if(!changed.length)return;
+ if(!coldGate()&&changed.includes(current())){
+   const score=el('versus');
+   if(score){
+     score.textContent=finalScore(current())||'VS';
+     score.classList.toggle('final',!!finalScore(current()));
+   }
+   for(const tick of el('copy').querySelectorAll('.result-tick'))tick.remove();
+ }
+ if(picker.open)for(const row of el('choices').querySelectorAll('[data-game]')){
+   const game=pickRows[Number(row.dataset.game)], score=row.querySelector('.versus');
+   if(score&&changed.includes(game)){
+     score.textContent=finalScore(game)||'VS';
+     score.classList.toggle('final',!!finalScore(game));
+   }
+ }
+}
 async function checkNewIssue(){
  const clock=issueClock();
  const yesterday=activeDay===clock.yesterday;
@@ -2537,7 +2634,8 @@ async function checkNewIssue(){
    const info=text.match(/<script id="fixture-data" type="application\/json">([^<]+)<\/script>/);
    if(!info||target!==activeDay||calendarDate!==businessDay()||el('loginPanel').open||el('noticePanel')?.open||document.hidden)return;
    const newer=JSON.parse(info[1]);
-   if(awaiting&&(newer.formal===clock.date||newer.days?.[clock.date]?.games?.length||newer.sportsDay?.date===clock.date&&newer.sportsDay.football===0)){
+   if(yesterday)refreshScores(text,target,newer);
+   if(awaiting&&!clock.previous&&!clock.changeover&&(newer.formal===clock.date||newer.days?.[clock.date]?.games?.length||newer.sportsDay?.date===clock.date&&newer.sportsDay.football===0)){
      el('issueRefresh').hidden=false;
      offerLatest='true';return;
    }
