@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
-<meta name="description" content="北京时间每日 11:05 起更新赛程。逐场了解两队近况、阵容和打法，查看基础方向与每日冷门。">
+<meta name="description" content="逐场对比两队近况、攻防和阵容变化，为你筛出有价值的数据，赛果仅作参考。">
 <meta name="application-name" content="菡">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./han-192.png">
 <link rel="manifest" href="./han.webmanifest">
 <meta name="guest-window" content="1798285560000.1798429560000.DFMMZtDReZWjlp+1gdx+7A==,1798430400000.1798689600000.+c5yaGiP7lj9mKn46Bo8Pw==">
-<title>HJ ai 冷门挑战 · 菡洁真诚日记</title>
+<title>HJ ai · 菡洁真诚日记</title>
 <style>
 :root{
  color-scheme:light;
@@ -515,12 +515,12 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 #pickerFilters span{font-size:13px;color:#58697d}
 #pickerFilters button:disabled{opacity:.56}
 .pick-meta{flex-wrap:wrap}
-.pick-meta .cold-chip{background:#ffecd4;color:#964600;border-radius:6px;font-style:normal;font-size:12px;line-height:1.6;padding:0 5px;font-weight:550}
-.vip-read .cold-note{background:#fff8ee;border-radius:16px;padding:0 15px;margin:18px 0 0}
-.vip-read .cold-note summary{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;color:#934609;font-size:16px;cursor:pointer;list-style:none;font-weight:600;scroll-margin-top:calc(var(--journal-height) + 66px)}
+.pick-meta .cold-chip{background:#eef2f7;color:#52657d;border-radius:6px;font-style:normal;font-size:12px;line-height:1.6;padding:0 5px;font-weight:550}
+.vip-read .cold-note{background:#f4f7fa;border-radius:16px;padding:0 15px;margin:18px 0 0}
+.vip-read .cold-note summary{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;color:#385573;font-size:16px;cursor:pointer;list-style:none;font-weight:600;scroll-margin-top:calc(var(--journal-height) + 66px)}
 .vip-read .cold-note summary::-webkit-details-marker{display:none}
 .cold-note[open] summary i.arrow{transform:rotate(-45deg);margin-top:4px}
-.cold-note[open]>div{padding:1px 0 12px;border-top:1px solid #c37c2624}
+.cold-note[open]>div{padding:1px 0 12px;border-top:1px solid #dfe6ed}
 .cold-note[open]>div:empty{display:none}
 @media(max-width:360px){#pickerFilters button{font-size:14px}.vip-read .cold-note summary{font-size:14px}#quietDay :is(a,button){padding-inline:12px;font-size:14px}}
 
@@ -530,7 +530,7 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 #morning.no-games .field-mark{opacity:.16}
 #issueFooter+a{margin-inline-start:14px}
 
-.cold-note .call.amber{padding:12px 0;border-top:1px solid #a467251f;border-bottom:1px solid #a467251f;border-radius:0}
+.cold-note .call{padding:12px 0;border-top:1px solid #dce5ef;border-bottom:1px solid #dce5ef;border-radius:0}
 .cold-note .call div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px}
 .cold-note .call div span{grid-column:1/-1}
 .cold-note .call strong,.cold-note .call b{font-size:clamp(16px,4.4vw,20px)}
@@ -564,6 +564,16 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 @media(hover:hover){#historyDates button:hover,#historyClose:hover{background:#edf3fb}}
 @media(max-width:366px){.vip-tools .kind{gap:9px}.vip-tools .days #showHistory{min-width:44px;margin:0;padding:0}.vip-tools #showHistory svg{display:none}.vip-tools .days #showHistory:after{right:0}.vip-tools .days button{font-size:13px}.vip-tools .kind button{font-size:16px}#pastCaption{font-size:12px}}
 @media(max-width:330px){.vip-tools .kind{gap:6px}.vip-tools{padding-left:2px}.vip-tools .kind button{font-size:15px}}
+
+/* A small, non-sticky introduction only on the match page. */
+.journal-masthead .journal-brand .hj-ai{width:3.95em;height:1.46em}
+.journal-masthead .journal-brand #journalHonor{display:none}
+.hj-intro{width:min(748px,calc(100% - 36px));margin:13px auto 1px;color:#52657a;font-size:14px;line-height:1.58;letter-spacing:.008em;text-wrap:pretty}
+.hj-intro span{display:inline-block}
+.hj-intro strong{color:#294d70;font-weight:620}
+.hj-intro+.vip-tools{min-height:52px}
+@media(max-width:520px){.hj-intro{font-size:13px;line-height:1.55;margin-top:11px;width:calc(100% - 32px)}}
+@media(max-width:350px){.hj-intro{width:calc(100% - 26px)}}
 
 :root { --journal-height: 56px }
 .journal-masthead {
@@ -911,8 +921,8 @@ html.reading-home{overflow:hidden}
   </svg>
   <div class="journal-inner">
     <button type="button" id="drawerOpen" aria-label="打开网站菜单" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
-    <a class="journal-brand" href="index.html?v=nav8-9d616c7430" aria-label="HJ ai 冷门挑战，返回龙虎榜首页" aria-describedby="journalHonor">
-      <span class="hj-signature"><svg class="hj-ai" focusable="false" aria-hidden="true"><use href="#hj-ai"/></svg>冷门挑战</span>
+    <a class="journal-brand" href="index.html?v=nav8-eda8ed10f0" aria-label="HJ ai，返回龙虎榜首页" >
+      <span class="hj-signature"><svg class="hj-ai" focusable="false" aria-hidden="true"><use href="#hj-ai"/></svg></span>
       <span id="journalHonor" class="journal-honor">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
           <path d="M6.5 5H2.6C2.6 9 4 11 7.9 11.8M17.5 5h3.9c0 4-1.4 6-5.3 6.8M12 14v4.5M8 20.5h8" stroke="#A26B12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -924,8 +934,8 @@ html.reading-home{overflow:hidden}
       </span>
     </a>
     <div class="journal-tools">
-      <a class="journal-tool" href="reviews.html?v=nav8-9d616c7430#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
-      <a class="journal-tool" href="reviews.html?v=nav8-9d616c7430#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-eda8ed10f0#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-eda8ed10f0#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
       <button id="noticeButton" type="button" aria-haspopup="dialog" aria-controls="noticePanel" aria-label="网站公告" title="网站公告">
         <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.1" y="4.8" width="19.8" height="14.5" rx="2.9"/><path d="M3.2 6.1 11 12a1.6 1.6 0 0 0 2 0l7.8-5.9"/></svg>
         <span id="noticeBadge" aria-hidden="true" hidden></span>
@@ -938,14 +948,14 @@ html.reading-home{overflow:hidden}
     <button type="button" autofocus id="drawerClose" aria-label="关闭菜单"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
     <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-board" href="reviews.html?v=nav8-9d616c7430" >
+      <a class="journal-board" href="reviews.html?v=nav8-eda8ed10f0" >
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
       </a>
-      <a class="journal-column" href="reviews.html?v=nav8-9d616c7430#column" data-column-link>
+      <a class="journal-column" href="reviews.html?v=nav8-eda8ed10f0#column" data-column-link>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>菡洁专栏<i class="column-dot" hidden aria-hidden="true"></i>
       </a>
-      <a class="journal-scan" href="scan.html?v=nav8-9d616c7430" aria-label="HJ ai 冷门挑战" aria-current="page">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span class="hj-signature"><svg class="hj-ai" focusable="false" aria-hidden="true"><use href="#hj-ai"/></svg>冷门挑战</span>
+      <a class="journal-scan" href="scan.html?v=nav8-eda8ed10f0" aria-label="HJ ai" aria-current="page">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span class="hj-signature"><svg class="hj-ai" focusable="false" aria-hidden="true"><use href="#hj-ai"/></svg></span>
       </a>
       <button id="drawerRules" type="button" aria-expanded="false" aria-controls="drawerHelp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2m2 5h7m-7 4h5"/></svg>排名规则</button>
       <button id="drawerInstall" type="button" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10H4v11h16V10h-2M12 15V3m-4 4 4-4 4 4"/></svg>添加到手机桌面</button>
@@ -1031,7 +1041,7 @@ html.reading-home{overflow:hidden}
   </div>
   <div id="noticeList">
     <details class="journal-notice" data-id="20261222-welcome" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">建站说明 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">菡洁真诚日记正在建设中</span></summary><div class="notice-body"><p>我们建站的初衷是让您找推荐单、查赛事资料更省心。近期我们会陆续完善页面和功能，感谢您的耐心与支持。</p></div></details>
-<details class="journal-notice" data-id="20261222-guide" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">功能指南 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">如何查看龙虎榜和 HJ ai 冷门挑战？</span></summary><div class="notice-body"><p><strong>龙虎榜</strong>我们从全网收录推荐单，按历史成绩排名。点选足球或篮球，就能比较各家表现，无需逐一查找。</p><p><strong>HJ ai 冷门挑战</strong>逐场提炼两队近况和比赛看点。点「历史」按日期回看原文。当天没有足球赛事时，默认展示最近一期。</p></div></details>
+<details class="journal-notice" data-id="20261222-guide" data-date="2026-12-22" data-until=""><summary><span class="notice-meta">功能指南 · <time datetime="2026-12-22">2026.12.22</time></span><span class="notice-title">如何查看龙虎榜和 HJ ai？</span></summary><div class="notice-body"><p><strong>龙虎榜</strong>我们从全网收录推荐单，按历史成绩排名。点选足球或篮球，就能比较各家表现，无需逐一查找。</p><p><strong>HJ ai</strong>逐场比较两队近况、攻防和阵容变化。点「历史」按日期回看原文。当天没有足球赛事时，默认展示最近一期。</p></div></details>
     <p id="noticeEmpty" hidden>暂无公告</p>
     <p id="noticeMemory" hidden>浏览器未保存已读记录，刷新后可能再次提醒。</p>
   </div>
@@ -1476,10 +1486,12 @@ html.reading-home{overflow:hidden}
 })();
 </script>
 
+<h1 class="sr">HJ ai</h1>
+<p class="hj-intro"><span>逐场对比两队近况、攻防和阵容变化，</span><span>为你筛出<strong>有价值的数据</strong>，赛果仅作参考。</span></p>
 <div class="vip-tools">
   <div class="kind" role="group" aria-label="内容">
     <button type="button" data-filter="all" aria-pressed="true"><span>全部赛事</span><small class="sr" id="total"></small></button>
-    <button type="button" data-filter="cold" aria-pressed="false"><span>每日冷门</span><small class="sr" id="coldCount"></small><i class="sr" id="coldLock" aria-label="需要解锁"></i></button>
+    <button type="button" data-filter="cold" aria-pressed="false"><span>补充分析</span><small class="sr" id="coldCount"></small><i class="sr" id="coldLock" aria-label="需要解锁"></i></button>
   </div>
   <time id="issueStamp" class="sr" aria-live="polite"></time>
   <button type="button" id="issueRefresh" aria-label="有新资料，刷新此页" hidden>刷新</button>
@@ -1514,12 +1526,11 @@ html.reading-home{overflow:hidden}
   </section>
   <div id="quietDay" hidden>
     <button type="button" id="readPrevious">查看昨日赛事</button>
-    <a href="reviews.html?v=nav8-9d616c7430#sport=篮球" id="visitBasketball">查看篮球榜</a>
+    <a href="reviews.html?v=nav8-eda8ed10f0#sport=篮球" id="visitBasketball">查看篮球榜</a>
   </div>
-  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav8-9d616c7430">查看龙虎榜 <i class="arrow"></i></a></div>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav8-eda8ed10f0">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" class="vip" hidden>
-  <h1 class="sr">HJ ai 冷门挑战</h1>
   <div hidden><span id="dayLabel"></span><div id="matches"></div></div>
   <article class="study vip-panel" aria-label="单场调查">
     <div class="vip-score">
@@ -1539,13 +1550,13 @@ html.reading-home{overflow:hidden}
   </article>
 </main>
 <footer>
-  <div><span id="issueFooter"></span><a href="./share.html?from=scan&amp;v=26984836">分享网站 <span aria-hidden="true">↗</span></a></div>
+  <div><span id="issueFooter"></span><a href="./share.html?from=scan&amp;v=7fec2729">分享网站 <span aria-hidden="true">↗</span></a></div>
   <details>
     <summary>数据来源与阅读说明</summary>
     <p>每日 11:05 起更新今日赛程，赛前调查完成后陆续发布。点「历史」可按日期回看原文，今日无足球赛事时默认显示最近一期，次日凌晨开球的比赛仍归原销售日。时间均为北京时间，预告场次以体彩最新安排为准。</p>
     <p>赔率取自中国体彩赛前快照。三项色条按对应赔率的倒数占比绘制，反映当时的定价，不能当作真实概率。普通胜平负未开售时，显示带主队让球数的让球胜平负。双选综合价按两项赔率倒数之和取倒数。</p>
     <p>主客数据来自该期核过的赛事记录，列出比赛范围与样本场次。杯赛可能借用联赛作背景，两队比赛范围不同时不可直接对比。赛果按主队在前列示。</p>
-    <p>基础方向按常规时间含补时判断。有充分依据时，才补充条件更严格的看法。每日冷门只选与基础方向一致的一场，可能留空。相对热门表示该队胜出的报价在三项中最低，但去除定价差额后的占比未超过一半。赛前分析仅供参考。</p>
+    <p>基础方向按常规时间含补时判断。有充分依据时，才补充条件更严格的看法。「补充分析」收录部分场次的更多判断依据和不确定因素。赛前分析仅供参考。</p>
   </details>
 </footer>
 <dialog class="game-window" id="picker" aria-labelledby="pickerTitle">
@@ -1555,7 +1566,7 @@ html.reading-home{overflow:hidden}
   </div>
   <div id="pickerFilters" role="group" aria-label="筛选场次" hidden>
     <button type="button" data-pick-filter="all" aria-controls="choices">全部赛事 <span id="pickerAllCount"></span></button>
-    <button type="button" data-pick-filter="cold" aria-controls="choices">每日冷门 <span id="pickerColdCount"></span></button>
+    <button type="button" data-pick-filter="cold" aria-controls="choices">补充分析 <span id="pickerColdCount"></span></button>
   </div>
   <div class="game-scroll" id="choices" role="group" aria-label="场次列表"></div>
 </dialog>
@@ -1845,7 +1856,7 @@ function setGames(num){
  const all=day().games;
  if(!day().coldCount)filter='all';
  games=filter==='cold'&&!coldGate() ? all.filter(isCold).sort((a,b)=>Number(!!entry(b).upset)-Number(!!entry(a).upset)) : all;
- el('dayLabel').textContent=day().label+' · '+(filter==='cold'?(fullPicker()?'每日冷门':'冷门高赔'):'赛程');
+ el('dayLabel').textContent=day().label+' · '+(filter==='cold'?'补充分析':'赛程');
  const coldButton=document.querySelector('[data-filter="cold"]');
  coldButton.hidden=false;
  el('total').textContent=all.length;
@@ -1872,18 +1883,10 @@ function move(next){
  showReading();
 }
 function coldCover(){
- return `   <h2>${fullPicker()?'每日冷门':'冷门高赔'}</h2><div class="cover-count"><strong>${day().coldCount}</strong> 场入选</div>`;
+ return '<h2>补充分析</h2><div class="cover-count">共 <strong>'+day().coldCount+'</strong> 场</div>';
 }
 function coldIndex(){
- if(fullPicker())return '<div class="index-guide"><b>热门球队能赢吗？</b><p>看看对手能从哪里找到机会，以及热门一方能怎样应对。</p></div>';
- return `<div class="index-guide">
-  <b>热门不胜</b><p>看热门一方的优势能否变成胜局。</p>
-  <b>普通平局</b><p>两队在常规时间内打平。</p>
-  <b>让球平局</b><p>把主队让球数计入后，两队得分相同。</p>
- </div>`;
-}
-function coldTag(p){
- return p.upset?(p.upset.relative?'相对热门不胜':'热门不胜'):p.draw.line?'让球平局':'普通平局';
+ return '<div class="index-guide"><b>比赛细节</b><p>结合两队主客场表现和人员变化，看看哪些因素可能影响比赛。</p></div>';
 }
 const leagueNames={
  '葡萄牙超级联赛':'葡超','意大利超级杯':'意超杯','澳大利亚超级联赛':'澳超','英格兰超级联赛':'英超',
@@ -1905,7 +1908,7 @@ function fixtureRows(rows=games,shown=false){
  const active=coldGate()?null:current()?.num;
  return rows.map((g,i)=>`<button type="button" data-game="${i}" aria-pressed="${active===g.num}" class="choice-game${elapsed(g)?' past':''}">
    <span class="pick-sides${wideNames(g)}"><strong>${escapeText(g.home)}</strong><span class="versus">VS</span><strong>${escapeText(g.away)}</strong></span>
-   <span class="pick-meta">${matchMeta(g)}${shown&&fullPicker()&&isCold(g)?'<em class="cold-chip">冷门</em>':''}</span></button>`).join('');
+   <span class="pick-meta">${matchMeta(g)}${shown&&fullPicker()&&isCold(g)?'<em class="cold-chip">补充分析</em>':''}</span></button>`).join('');
 }
 function fadeOverflow(){
  const list=el('choices');
@@ -2072,12 +2075,11 @@ function decision(g,p,cold){
    return callout('赛前判断',labels[p.main],p.price,info+(+p.price>0&&+p.price<1?' · 仅作判断':''),'','main');
  }
  const u=p.upset,d=p.draw;
- return callout(u?'冷门方向':'高赔方向',coldName(p),odds(u?.price??d.odds),u?u.quoteName:drawCondition(d,g)+' · '+d.sale,'amber',u?'upset':'draw');
+ return callout('赛前判断',coldName(p),odds(u?.price??d.odds),u?u.quoteName:drawCondition(d,g)+' · '+d.sale,'',u?'upset':'draw');
 }
 function related(g,p,cold){
  if(!isCold(g))return '';
- if(!cold)return `<button class="other-view" data-view="cold"><span>冷门高赔</span>
-  <b>${escapeText(coldName(p))}　${odds(p.upset?.price??p.draw.odds)}</b><i class="arrow"></i></button>`;
+ if(!cold)return '<button class="other-view" data-view="cold"><span>补充分析</span><b>查看依据与风险</b><i class="arrow"></i></button>';
  let text='查看主判断';
  if(p.upset){
    const common=[...p.main].filter(code=>p.upset.code.includes(code));
@@ -2092,7 +2094,7 @@ function fullDetails(g,p,cold){
  if(cold){
    const coldEvidence=p.upset||p.draw;
    parts.push(block('成立条件',coldEvidence.why||p.supportMore),block('不利因素',coldEvidence.risk||p.riskMore,'warning'));
-   if(p.upset&&p.draw)parts.push('<section class="block"><h3>同场高赔方向</h3><p>'+
+   if(p.upset&&p.draw)parts.push('<section class="block"><h3>同场补充说明</h3><p>'+
      escapeText(drawInfo(p.draw))+tickFor('draw')+
      escapeText(' '+odds(p.draw.odds)+'，'+drawCondition(p.draw,g)+'，'+p.draw.sale+'。'+p.supportMore)+'</p></section>');
    if(p.upset&&p.main!==p.upset.code&&p.main!=='D')parts.push(block('主判断为何不同',p.supportMore));
@@ -2114,10 +2116,10 @@ function readerContent(g,p,cold){
    content=block('本场看点',p.readerDetail||g.lead);
  }else{
    const u=p.upset;
-   const desc=cold?(u.relative?'相对热门 · ':'热门 · ')+u.favorite+'不胜':'基础方向';
+   const desc=cold?'赛前判断':'基础方向';
    const play=p.price?p.quoteName:(p.quoteName.includes('普通胜平负未开售')?'普通胜平负未开售，仅作赛前判断':p.quoteName);
-   const direction=callout(desc,who[p.main],p.price,play,cold?'amber':p.price?'':'research',cold?'upset':'main');
-   content=block(cold?'为什么可能出冷':'比赛看点',text.why)+direction+
+   const direction=callout(desc,who[p.main],p.price,play,p.price?'':'research',cold?'upset':'main');
+   content=block(cold?'关键因素':'比赛看点',text.why)+direction+
      block('要留意',text.risk,'warning');
    if(!cold&&p.extra){
      const x=p.extra;
@@ -2125,7 +2127,7 @@ function readerContent(g,p,cold){
        '<p>'+escapeText(x.why)+'</p></div>';
    }
    if(u&&cold)content+='<button class="other-view" data-view="all"><span>回到本场</span><b>查看比赛分析</b><i class="arrow"></i></button>';
-   if(u&&!cold&&p.coldBrief)content+='<details class="cold-note"><summary>为什么本场可能出现冷门？<i class="arrow down"></i></summary><div></div></details>';
+   if(u&&!cold&&p.coldBrief)content+='<details class="cold-note"><summary>补充分析<i class="arrow down"></i></summary><div></div></details>';
  }
  const detail=p.observe?'':block('两队近况',p.readerDetail||p.support)+
    (!p.readerDetail?block('关键对位',p.supportMore):'');
@@ -2146,9 +2148,9 @@ function showReading(){
    if(note)note.ontoggle=()=>{
      if(!note.open||g!==current()||p!==entry(g))return;
      const summary=note.querySelector('summary');
-     const direction=(p.upset.relative?'相对热门 · ':'热门 · ')+p.upset.favorite+'不胜';
-     note.querySelector('div').innerHTML=block('冷门分析',p.coldBrief.why)+
-        callout('冷门方向',direction,p.price,p.quoteName,'amber','upset')+
+     const direction=coldName(p);
+     note.querySelector('div').innerHTML=block('关键因素',p.coldBrief.why)+
+        callout('赛前判断',direction,p.price,p.quoteName,'','upset')+
         block('要留意',p.coldBrief.risk,'warning');
      if(summary.getBoundingClientRect().top>innerHeight-190)summary.scrollIntoView({block:'start'});
    };
@@ -2163,12 +2165,12 @@ function showReading(){
    gate.textContent='';
  }else{
    el('copy').innerHTML=locked
-     ?day().reader?block('本期看什么','从主客场表现、人员变化和比赛过程，分析热门球队为什么可能赢不了。登录查看本场资料。'):block('本期看什么','哪些热门球队可能赢不了？哪些比赛值得看平局或恰好赢一球？解锁后查看入选对阵、赛前报价、判断依据和反证。')
+     ?block('本期看什么','结合主客场表现和人员变化，梳理影响比赛的关键因素与不确定之处。')
      :block('赛前看点',g.lead)+summaryStats(g);
-   gate.innerHTML='<button type="button" id="openReading" aria-haspopup="dialog"><i class="key" aria-hidden="true"></i>登录查看'+(locked?(day().reader?'每日冷门':'冷门高赔'):'深度调查')+'</button>';
+   gate.innerHTML='<button type="button" id="openReading" aria-haspopup="dialog"><i class="key" aria-hidden="true"></i>登录查看'+(locked?'补充分析':'深度调查')+'</button>';
  }
  const sourceLink=!locked&&g.link?`<a href="${escapeText(g.link[1])}" target="_blank" rel="noopener noreferrer">${escapeText(g.link[0])} ↗</a>`:'';
- el('source').innerHTML=p?'':locked?(day().reader?'基础方向与冷门方向一致':'入选场次按比赛去重'):`<span>赛前资料 · ${g.checked}</span>${sourceLink}`;
+ el('source').innerHTML=p?'':locked?'':`<span>赛前资料 · ${g.checked}</span>${sourceLink}`;
  if(p){
    if(sourceLink)el('deeper').insertAdjacentHTML('beforeend',sourceLink);
    el('source').innerHTML='<button id="more" aria-controls="deeper" aria-expanded="false">展开调查细节<i class="arrow down"></i></button>';
