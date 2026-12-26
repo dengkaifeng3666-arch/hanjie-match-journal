@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="board-version" content="2026-12-26.1798306615919.45b537bee84fd1be">
+<meta name="board-version" content="2026-12-26.1798309073053.9159cb5e6e6a5d09">
 <meta name="board-counts" content="430,34">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -674,58 +674,16 @@ footer a {padding:12px 0}
 
 /* Rank and current-streak marks share the existing numeric labels. */
 .rank-medal {
-  --metal-light: #ffedaa;
-  --metal-face: #e8ae35;
-  --metal-rim: #9a6215;
-  --metal-ink: #825111;
-  --ribbon: #c34d36;
   display: inline-block;
-  position: relative;
-  box-sizing: border-box;
   width: 1.05em;
   height: 1.26em;
   margin-inline-end: .23em;
   vertical-align: -.2em;
   flex: none;
-  line-height: 1;
   pointer-events: none;
 }
-.rank-medal[data-medal="silver"] {
-  --metal-light: #f3f7ff;
-  --metal-face: #adbdd0;
-  --metal-rim: #61748d;
-  --metal-ink: #4b627c;
-  --ribbon: #3a6eab;
-}
-.rank-medal[data-medal="bronze"] {
-  --metal-light: #ffddbb;
-  --metal-face: #ce926c;
-  --metal-rim: #87583b;
-  --metal-ink: #71462d;
-  --ribbon: #47786d;
-}
-.rank-medal::before {
-  content: "";
-  position: absolute;
-  inset: 0 12% 47%;
-  background: linear-gradient(67deg, var(--ribbon) 42%, #fff4 43% 54%, var(--ribbon) 55%);
-  clip-path: polygon(0 0, 36% 0, 51% 35%, 66% 0, 100% 0, 68% 100%, 32% 100%);
-}
-.rank-medal::after {
-  content: "★";
-  position: absolute;
-  inset: 30% 3% 0;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--metal-rim);
-  box-sizing: border-box;
-  background: linear-gradient(135deg, var(--metal-light) 16%, var(--metal-face) 73%, var(--metal-light));
-  box-shadow: inset 0 0 0 1px #fff7;
-  color: var(--metal-ink);
-  font: 700 .58em/1 -apple-system, sans-serif;
-  letter-spacing: 0;
-}
+.rank-medal[data-medal="silver"] {filter: grayscale(1) sepia(.16) hue-rotate(168deg) saturate(2.6) brightness(.95)}
+.rank-medal[data-medal="bronze"] {filter: hue-rotate(-21deg) saturate(.85) brightness(.90)}
 .streak-flame {
   display:inline-block;width:.94em;height:1.18em;vertical-align:-.17em;
   margin-right:.18em;color:#ef4528;transform-origin:50% 94%;pointer-events:none
@@ -1062,7 +1020,7 @@ html:has(#profile:not([hidden])) #refreshNote{bottom:calc(85px + env(safe-area-i
 .journal-inner{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;width:min(1120px,94%);height:calc(var(--journal-height) - 1px);margin:auto}
 .journal-masthead :is(a,button){display:flex;align-items:center;min-height:44px;touch-action:manipulation;text-decoration:none;white-space:nowrap;cursor:pointer;justify-content:center}
 .journal-masthead a:focus-visible{outline:3px solid #2088f5}
-.journal-masthead .journal-brand{flex-direction:column;align-items:flex-start;gap:2px;justify-self:start;line-height:1.2;font-weight:670;color:#1d344e}
+.journal-masthead .journal-brand{flex-direction:column;align-items:flex-start;gap:2px;justify-self:start;line-height:1.2;font-weight:670;color:#203950}
 .journal-brand{font-size:18px}
 .hj-signature{display:inline-flex;align-items:center;gap:.34em;white-space:nowrap;letter-spacing:.045em}
 .hj-signature .hj-medal{display:block;flex:none;width:1.4em;height:1.75em}
@@ -1070,10 +1028,10 @@ html:has(#profile:not([hidden])) #refreshNote{bottom:calc(85px + env(safe-area-i
 .journal-brand .hj-medal{position:absolute;left:0;top:50%;transform:translateY(-50%);width:28px;height:35px}
 .journal-brand .hj-signature{line-height:1.22;letter-spacing:.095em}
 .hj-signature .hj-ai{display:block;flex:none;width:3.4em;height:1.26em}
-.drawer-head .hj-signature{font-weight:670;color:#1d344e}
+.drawer-head .hj-signature{font-weight:670;color:#203950}
 .journal-scan .hj-signature{letter-spacing:.025em;gap:.44em}
-.journal-scan .hj-signature .hj-ai{width:3.12em;height:1.15em}
-.journal-honor{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;letter-spacing:0;font-weight:550;color:#805815}
+.journal-scan .hj-signature .hj-ai{width:3.42em;height:1.24em}
+.journal-honor{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;letter-spacing:0;font-weight:520;color:#8c611f}
 
 .journal-tools {display:flex;align-items:center;justify-self:end}
 .journal-tools .journal-tool{position:relative;width:44px;height:44px;border:none;border-radius:50%;color:#191c23;background:transparent;padding:0}
@@ -1380,50 +1338,48 @@ html.reading-home{overflow:hidden}
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
     <symbol id="hj-medal" viewBox="0 0 32 40">
       <defs>
-        <linearGradient id="hj-rim" x1=".18" y1="0" x2=".82" y2="1">
-          <stop stop-color="#ffdd7b"/><stop offset=".49" stop-color="#e5961b"/><stop offset="1" stop-color="#b9650a"/>
-        </linearGradient>
-        <linearGradient id="hj-gold" x1=".28" y1="0" x2=".72" y2="1">
-          <stop stop-color="#fff1b1"/><stop offset=".5" stop-color="#ffce50"/><stop offset="1" stop-color="#f3a725"/>
-        </linearGradient>
+        <linearGradient id="hj-rim" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="#a96b21"/><stop offset="0.18" stop-color="#ffe39a"/><stop offset="0.33" stop-color="#fff4c6"/><stop offset="0.47" stop-color="#d99938"/><stop offset="0.67" stop-color="#ffedae"/><stop offset="0.84" stop-color="#c78b32"/><stop offset="1" stop-color="#9c6121"/></linearGradient>
+        <radialGradient id="hj-gold" cx=".32" cy=".25" r=".81"><stop offset="0" stop-color="#fff9d1"/><stop offset="0.37" stop-color="#ffe79c"/><stop offset="0.76" stop-color="#ffc552"/><stop offset="1" stop-color="#eb9d36"/></radialGradient>
+        <linearGradient id="hj-star" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="#c47614"/><stop offset="0.42" stop-color="#a96316"/><stop offset="0.64" stop-color="#d9942b"/><stop offset="1" stop-color="#9f5816"/></linearGradient>
+        <linearGradient id="hj-band" x1="0" y1=".2" x2=".89" y2="1"><stop offset="0" stop-color="#224ea5"/><stop offset="0.2" stop-color="#3774ce"/><stop offset="0.45" stop-color="#69bffc"/><stop offset="0.65" stop-color="#4d95ec"/><stop offset="1" stop-color="#2151a4"/></linearGradient>
       </defs>
-      <path d="M2 1h10l8 14-9 5Z" fill="#215492"/>
-      <path d="M4.9 1h2.7l8.6 15-2 1.2Z" fill="#689fcf"/>
-      <path d="M30 1H20l-9 16 9 3Z" fill="#357ab9"/>
-      <path d="M27.1 1h-2.7l-8.5 15 2.6.9Z" fill="#95c8ec"/>
-      <circle cx="16" cy="25" r="14" fill="url(#hj-rim)"/>
-      <circle cx="16" cy="24.6" r="11.9" fill="url(#hj-gold)" stroke="#ffec9e" stroke-width="1"/>
-      <path fill="#a96108" d="m10.7 20.9 5.3-3.5h2.7v12.2h2.6v2.7H11v-2.7h3.4v-8l-2.3 1.5Z"/>
+      <path d="M2 .95h8.9l9.3 12.7-7.9 1.6Z" fill="url(#hj-band)"/>
+      <path d="M5.4 1h1.9l9.25 13.2-1.6.38Z" fill="#dff7ff"/>
+      <path d="M11.9 11.13 20.96 1h8.96L18.56 15.18Z" fill="url(#hj-band)"/>
+      <path d="M24.4 1h1.96L15.8 14.5l-1.6-.8Z" fill="#e2f8ff"/>
+      <path d="M11.5 11h9" stroke="#dc9c38" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M12 10.65h8" stroke="#ffefc6" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="16" cy="25.3" r="14.3" fill="url(#hj-rim)" stroke="#be7c27" stroke-width=".45"/>
+      <circle cx="16" cy="25" r="12.7" fill="url(#hj-gold)" stroke="#fff4ba" stroke-width=".9"/>
+      <circle cx="16" cy="25" r="10.95" fill="none" stroke="#aa600b" stroke-opacity=".48" stroke-width=".7"/>
+      <path d="M16.00 17.45 L18.62 22.10 L23.85 23.15 L20.23 27.08 L20.85 32.37 L16.00 30.15 L11.15 32.37 L11.77 27.08 L8.15 23.15 L13.38 22.10Z" stroke="#ffefa6" stroke-width="1.15" stroke-linejoin="round" transform="translate(0 .7)" fill="#fff2af"/>
+      <path d="M16.00 17.45 L18.62 22.10 L23.85 23.15 L20.23 27.08 L20.85 32.37 L16.00 30.15 L11.15 32.37 L11.77 27.08 L8.15 23.15 L13.38 22.10Z" fill="url(#hj-star)" stroke="url(#hj-star)" stroke-width=".55" stroke-linejoin="round"/>
+      <path d="M16 17.45V26l-2.63-3.91ZM23.85 23.15 16 26l4.27 1.1ZM11.15 32.38 16 26l-4.22 1.1Z" fill="#f8b648"/>
+      <path d="M3.3 24.1Q4.3 15.3 13.05 12.7" fill="none" stroke="#fff9e6" stroke-width="1.35" stroke-linecap="round"/>
     </symbol>
     <symbol id="hj-ai" viewBox="0 0 75 26">
       <defs>
-        <linearGradient id="hj-ink" x1="0" y1="0" x2=".82" y2="1">
-          <stop stop-color="#162356"/><stop offset=".78" stop-color="#293ca4"/><stop offset="1" stop-color="#4841c9"/>
+        <linearGradient id="hj-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="33" y2="22">
+          <stop stop-color="#09bfd9"/><stop offset=".5" stop-color="#179df4"/><stop offset="1" stop-color="#4d80ff"/>
         </linearGradient>
-        <linearGradient id="hj-orbit" gradientUnits="userSpaceOnUse" x1="41" y1="9" x2="66" y2="22">
-          <stop stop-color="#0876ed"/><stop offset=".55" stop-color="#5753f1"/><stop offset="1" stop-color="#973bda"/>
+        <linearGradient id="hj-orbit" gradientUnits="userSpaceOnUse" x1="41" y1="6" x2="69" y2="25">
+          <stop stop-color="#419aff"/><stop offset=".58" stop-color="#7779fc"/><stop offset="1" stop-color="#a46bf7"/>
         </linearGradient>
-        <linearGradient id="hj-flare" x1=".13" y1=".72" x2="1" y2=".22">
-          <stop stop-color="#7443fa"/><stop offset=".52" stop-color="#258ff8"/><stop offset="1" stop-color="#04d4e6"/>
+        <linearGradient id="hj-flare" x1=".8" y1="0" x2=".2" y2="1">
+          <stop stop-color="#22dfd2"/><stop offset=".6" stop-color="#349bfb"/><stop offset="1" stop-color="#8978ff"/>
         </linearGradient>
       </defs>
-      <g fill="url(#hj-ink)" transform="translate(3.1 0) skewX(-7)">
-        <path d="M1 5.6C1 4 2 3.2 3.6 3.2h3v7.6H14V5.6c0-1.6 1-2.4 2.6-2.4h3v18.4q0 2.4-2.5 2.4H14v-8.2H6.6v5.8Q6.6 24 4 24H1Z"/>
-        <path transform="translate(1 0)" d="M22 5.5q0-2.3 2.4-2.3H36v12.5c0 5.2-3.1 8.7-9 8.7-4.2 0-6.6-2.1-7.4-5.4l4.8-1.6q.7 2.2 3 2.2c2.1 0 3.1-1.2 3.1-3.8V8.1H22Z"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="url(#hj-ink)" stroke-width="3.25" d="M2.8 3.9V22.4M18.2 3.9V22.4M2.9 13H18M27.7 3.9H37V15.2C37 20.1 34.4 22.8 30.1 22.8C27 22.8 24.8 21.6 23.7 18.9"/>
+        <path stroke="url(#hj-orbit)" stroke-width="3" d="M59.8 16.1a6.95 6.95 0 1 1-13.9 0a6.95 6.95 0 1 1 13.9 0M59.8 9.7v12.9M67.5 12.3v10.3"/>
       </g>
-      <g transform="translate(4 0)">
-      <g fill="url(#hj-orbit)">
-        <path fill-rule="evenodd" d="M53.4 10a7 7 0 0 0-5-2C44 8 40.3 11.5 40.3 16.3s3.4 8.1 8 8.1a7 7 0 0 0 5.2-2.2 2.28 2.28 0 0 0 4.5-.5V10.6a2.32 2.32 0 0 0-4.6-.6ZM49.3 12.1a4.04 4.04 0 1 1-.1 8.08 4.04 4.04 0 1 1 .1-8.08Z"/>
-        <rect x="61.3" y="10.5" width="5.1" height="13.7" rx="2.55"/>
-      </g>
-      <path fill="url(#hj-flare)" d="M63.3 1.1q.6-1.6 1.2 0c.65 2.2 1.4 2.9 3.6 3.6q1.5.55 0 1.1-2.6.6-3.6 3.4-.6 1.6-1.2 0Q62.5 6.5 60 5.8q-1.7-.6 0-1.1 2.6-.7 3.3-3.6Z"/>
-      <circle fill="#a977ff" cx="69.7" cy="1.8" r="1.25"/>
-      </g>
+      <path fill="url(#hj-flare)" d="M66.9.78Q67.5-.6 68.1.78C68.9 3.51 69.45 4.2 72.42 5.11Q73.74 5.64 72.42 6.18C69.45 7.09 68.9 7.78 68.1 10.4Q67.5 11.86 66.9 10.4C66.08 7.78 65.52 7.09 62.58 6.18Q61.27 5.64 62.58 5.11C65.52 4.2 66.08 3.51 66.9.78Z"/>
+      <circle cx="73" cy="1.5" r="1.02" fill="#8c89ff"/>
     </symbol>
   </svg>
   <div class="journal-inner">
     <button type="button" id="drawerOpen" aria-label="打开网站菜单" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
-    <a class="journal-brand" href="index.html?v=nav8-e11504cef3" aria-label="菡洁真诚日记，返回龙虎榜首页" aria-describedby="journalHonor">
+    <a class="journal-brand" href="index.html?v=nav8-ff611e249d" aria-label="菡洁真诚日记，返回龙虎榜首页" aria-describedby="journalHonor">
       <span class="hj-signature"><svg class="hj-medal" focusable="false" aria-hidden="true"><use href="#hj-medal"/></svg>菡洁真诚日记</span>
       <span id="journalHonor" class="journal-honor">2026 蝉联本省销量冠军</span>
     </a>
@@ -1442,13 +1398,13 @@ html.reading-home{overflow:hidden}
     <button type="button" autofocus id="drawerClose" aria-label="关闭菜单"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
     <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-board" href="reviews.html?v=nav8-e11504cef3" aria-current="page">
+      <a class="journal-board" href="reviews.html?v=nav8-ff611e249d" aria-current="page">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
       </a>
-      <a class="journal-column" href="reviews.html?v=nav8-e11504cef3#column" data-column-link>
+      <a class="journal-column" href="reviews.html?v=nav8-ff611e249d#column" data-column-link>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>菡洁专栏<i class="column-dot" hidden aria-hidden="true"></i>
       </a>
-      <a class="journal-scan" href="scan.html?v=nav8-e11504cef3" aria-label="HJ ai 冷门感知" >
+      <a class="journal-scan" href="scan.html?v=nav8-ff611e249d" aria-label="HJ ai 冷门感知" >
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span class="hj-signature"><svg class="hj-ai" focusable="false" aria-hidden="true"><use href="#hj-ai"/></svg>冷门感知</span>
       </a>
       <button id="drawerRules" type="button" aria-expanded="false" aria-controls="drawerHelp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2m2 5h7m-7 4h5"/></svg>排名规则</button>
@@ -2057,7 +2013,7 @@ html.reading-home{overflow:hidden}
     <div id="ticketImage"></div>
   </div>
 </dialog>
-<footer><span>菡洁真诚日记 · 推荐单龙虎榜</span><a href="./share.html?from=board&amp;v=e26b33f5">分享网站</a>
+<footer><span>菡洁真诚日记 · 推荐单龙虎榜</span><a href="./share.html?from=board&amp;v=fd508423">分享网站</a>
   <p style="flex-basis:100%">风险说明　榜单只记录过往表现，历史命中率不代表下一期的命中概率。</p>
 </footer>
 <script type="application/json" id="overview">{"active":"2026-12-26","reports":{"2026-12-26":{"as_of":"2026-12-26","mode":"historical","coverage":{"images":763,"available":655,"complete":188,"records":230},"total":629,"groups":[{"sport":"足球","category":"全部","total":566},{"sport":"足球","category":"稳胆","total":6},{"sport":"足球","category":"1.0","total":1},{"sport":"足球","category":"2.0","total":216},{"sport":"足球","category":"3.0","total":187},{"sport":"足球","category":"4.0","total":14},{"sport":"足球","category":"5.0","total":71},{"sport":"足球","category":"7.0","total":1},{"sport":"足球","category":"10.0","total":24},{"sport":"足球","category":"高赔","total":35},{"sport":"足球","category":"总进球","total":92},{"sport":"足球","category":"半全场","total":53},{"sport":"足球","category":"比分","total":7},{"sport":"足球","category":"抄底","total":9},{"sport":"足球","category":"策略单","total":4},{"sport":"足球","category":"其他","total":8},{"sport":"篮球","category":"全部","total":63},{"sport":"篮球","category":"2.0","total":23},{"sport":"篮球","category":"3.0","total":37},{"sport":"篮球","category":"5.0","total":1},{"sport":"篮球","category":"抄底","total":1},{"sport":"篮球","category":"其他","total":2}],"samples":40010,"has_sequence":true,"sheets":569,"partial":3}},"sportsDay":{"date":"2026-12-26","football":13,"basketball":12},"calendar":{"周六001":{"home":"西悉尼","away":"纽喷气机","at":"2026-12-26T16:40:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null}}},"周六002":{"home":"维拉","away":"利兹联","at":"2026-12-26T20:30:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null}}},"周六003":{"home":"谢菲联","away":"米堡","at":"2026-12-26T20:30:00+08:00","line":1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六004":{"home":"博尔顿","away":"伯恩利","at":"2026-12-26T20:30:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六005":{"home":"埃弗顿","away":"桑德兰","at":"2026-12-26T23:00:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null}}},"周六006":{"home":"热刺","away":"伯恩茅斯","at":"2026-12-26T23:00:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null},"HAD":{"single":true,"multi":true,"end":null}}},"周六007":{"home":"伊普斯","away":"布伦特","at":"2026-12-26T23:00:00+08:00","line":1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null}}},"周六008":{"home":"普雷斯顿","away":"德比郡","at":"2026-12-26T23:00:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六009":{"home":"斯托克城","away":"雷克斯","at":"2026-12-26T23:00:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六010":{"home":"西汉姆联","away":"诺维奇","at":"2026-12-26T23:00:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六011":{"home":"伍尔弗","away":"斯旺西","at":"2026-12-26T23:00:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六012":{"home":"加的夫城","away":"米尔沃尔","at":"2026-12-26T23:00:00+08:00","line":-1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六013":{"home":"布莱克本","away":"伯明翰","at":"2026-12-26T23:00:00+08:00","line":1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六014":{"home":"林肯城","away":"西布罗姆","at":"2026-12-26T23:00:00+08:00","line":1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六015":{"home":"查尔顿","away":"南安普敦","at":"2026-12-26T23:00:00+08:00","line":1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null}}},"周六016":{"home":"赫尔城","away":"利物浦","at":"2026-12-27T01:30:00+08:00","line":1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null}}},"周六017":{"home":"纽卡斯尔","away":"曼城","at":"2026-12-27T04:00:00+08:00","line":1,"open":true,"pools":{"HHAD":{"single":false,"multi":true,"end":null},"TTG":{"single":true,"multi":true,"end":null},"HAFU":{"single":true,"multi":true,"end":null},"CRS":{"single":true,"multi":true,"end":null},"HAD":{"single":false,"multi":true,"end":null}}}},"waiting_note":"还没出单或今日休息。新单核实后会第一时间推送，也可搜索品牌或产品名查看更新，敬请关注。","unclassified":[{"n":33,"hits":18,"recent_n":20,"recent_hits":11,"estimated":0,"category":"2.0","sport":"足球","brand":"东升竞彩","product":"半全场2.0","market":"半全场","id":"R020"},{"n":68,"hits":39,"recent_n":20,"recent_hits":11,"estimated":0,"category":"2.0","sport":"足球","brand":"超级前锋","product":"总进球","market":"总进球","id":"R029"},{"n":16,"hits":6,"recent_n":16,"recent_hits":6,"estimated":0,"category":"2.0","sport":"足球","brand":"路哥说球","product":"2.0推荐","market":"二串一","id":"R044"},{"n":75,"hits":19,"recent_n":20,"recent_hits":5,"estimated":0,"category":"4.0","sport":"足球","brand":"辉哥","product":"看球","market":"二串一","id":"R062"},{"n":2,"hits":1,"recent_n":2,"recent_hits":1,"estimated":0,"category":"2.0","sport":"篮球","brand":"MVP竞技","product":"篮彩二串一","market":"二串一","id":"R1000"},{"n":26,"hits":8,"recent_n":20,"recent_hits":5,"estimated":0,"category":"2.0","sport":"足球","brand":"启航","product":"2.0","market":"二串一","id":"R1019"},{"n":44,"hits":12,"recent_n":20,"recent_hits":2,"estimated":0,"category":"3.0","sport":"足球","brand":"启航","product":"3.0","market":"二串一","id":"R1020"},{"n":149,"hits":10,"recent_n":20,"recent_hits":1,"estimated":0,"category":"10.0","sport":"足球","brand":"小新","product":"10.0","market":"二串一","id":"R1042"},{"n":93,"hits":9,"recent_n":20,"recent_hits":1,"estimated":0,"category":"5.0","sport":"足球","brand":"小新","product":"5.0","market":"二串一","id":"R1044"},{"n":7,"hits":1,"recent_n":7,"recent_hits":1,"estimated":0,"category":"3.0","sport":"足球","brand":"新起点","product":"3.0","market":"二串一","id":"R1060"},{"n":192,"hits":21,"recent_n":20,"recent_hits":2,"estimated":0,"category":"高赔","sport":"足球","brand":"牛牛","product":"高赔","market":"二串一","id":"R1087"},{"n":141,"hits":18,"recent_n":20,"recent_hits":4,"estimated":0,"category":"5.0","sport":"足球","brand":"辉哥","product":"中赔","market":"二串一","id":"R1125"},{"n":207,"hits":27,"recent_n":20,"recent_hits":3,"estimated":0,"category":"高赔","sport":"足球","brand":"辉哥","product":"高赔","market":"二串一","id":"R1126"},{"n":55,"hits":7,"recent_n":20,"recent_hits":1,"estimated":0,"category":"3.0","sport":"篮球","brand":"热浪","product":"篮球大小分","market":"篮球大小分","id":"R21046"},{"n":71,"hits":41,"recent_n":20,"recent_hits":13,"estimated":0,"category":"2.0","sport":"足球","brand":"红冠","product":"半全场","market":"半全场","id":"R30017"},{"n":4,"hits":1,"recent_n":4,"recent_hits":1,"estimated":0,"category":"","sport":"足球","brand":"最强单关指南","product":"单关","market":"单关","id":"R30071"},{"n":1,"hits":0,"recent_n":1,"recent_hits":0,"estimated":0,"category":"","sport":"足球","brand":"胡子哥","product":"足球","market":"足球","id":"R30100"},{"n":73,"hits":15,"recent_n":20,"recent_hits":3,"estimated":0,"category":"5.0","sport":"足球","brand":"名仕","product":"5.0","market":"二串一","id":"R30111"},{"n":55,"hits":4,"recent_n":20,"recent_hits":4,"estimated":0,"category":"高赔","sport":"足球","brand":"奇梅西","product":"半全场","market":"半全场","id":"R30139"},{"n":23,"hits":13,"recent_n":20,"recent_hits":11,"estimated":0,"category":"高赔","sport":"足球","brand":"连润","product":"总进球","market":"总进球","id":"R30140"},{"n":3,"hits":2,"recent_n":3,"recent_hits":2,"estimated":0,"category":"3.0","sport":"足球","brand":"木易","product":"3.0","market":"足球","id":"R30202"},{"n":168,"hits":29,"recent_n":20,"recent_hits":2,"estimated":0,"category":"5.0","sport":"足球","brand":"鸿运当头","product":"5.0","market":"二串一","id":"R30275"},{"n":4,"hits":2,"recent_n":4,"recent_hits":2,"estimated":0,"category":"","sport":"足球","brand":"辰彩","product":"足球","market":"总进球","id":"R30562"},{"n":37,"hits":23,"recent_n":20,"recent_hits":11,"estimated":0,"category":"2.0","sport":"足球","brand":"东升竞彩","product":"2.0","market":"","id":"R30590"},{"n":14,"hits":4,"recent_n":14,"recent_hits":4,"estimated":0,"category":"策略单","sport":"足球","brand":"","product":"总进球策略单","market":"总进球"},{"n":98,"hits":25,"recent_n":20,"recent_hits":5,"estimated":0,"category":"3.0","sport":"足球","brand":"烟草世家","product":"足球3.0","market":"足球"},{"n":323,"hits":119,"recent_n":20,"recent_hits":5,"estimated":0,"category":"2.0","sport":"足球","brand":"欢鱼","product":"二串一2.0","market":"二串一"},{"n":194,"hits":8,"recent_n":20,"recent_hits":1,"estimated":0,"category":"10.0","sport":"足球","brand":"胖哥竞彩","product":"二串一10.0","market":"二串一"},{"n":52,"hits":13,"recent_n":20,"recent_hits":6,"estimated":0,"category":"3.0","sport":"足球","brand":"任姓小姐姐","product":"二串一3.0","market":"二串一"},{"n":97,"hits":16,"recent_n":20,"recent_hits":0,"estimated":0,"category":"5.0","sport":"足球","brand":"匿名大神29","product":"二串一5.0","market":"二串一"},{"n":3,"hits":2,"recent_n":3,"recent_hits":2,"estimated":0,"category":"2.0","sport":"足球","brand":"匿名大神21","product":"二串一2.0","market":"二串一"},{"n":291,"hits":26,"recent_n":20,"recent_hits":4,"estimated":0,"category":"10.0","sport":"足球","brand":"","product":"二串一10.0","market":"二串一"},{"n":4,"hits":0,"recent_n":4,"recent_hits":0,"estimated":0,"category":"3.0","sport":"足球","brand":"江湖","product":"二串一3.0","market":"二串一"},{"n":1,"hits":1,"recent_n":1,"recent_hits":1,"estimated":0,"category":"3.0","sport":"篮球","brand":"星象","product":"篮球3.0","market":"篮球"},{"n":75,"hits":9,"recent_n":20,"recent_hits":2,"estimated":0,"category":"5.0","sport":"足球","brand":"胖哥竞彩","product":"二串一5.0","market":"二串一"},{"n":113,"hits":24,"recent_n":20,"recent_hits":6,"estimated":0,"category":"3.0","sport":"足球","brand":"匿名大神09","product":"二串一3.0","market":"二串一"},{"n":21,"hits":9,"recent_n":20,"recent_hits":9,"estimated":0,"category":"2.0","sport":"足球","brand":"江湖","product":"总进球2.0","market":"总进球"},{"n":153,"hits":19,"recent_n":20,"recent_hits":0,"estimated":0,"category":"高赔","sport":"足球","brand":"十三朝","product":"足球高赔","market":"足球"},{"n":22,"hits":7,"recent_n":20,"recent_hits":6,"estimated":0,"category":"3.0","sport":"足球","brand":"少林","product":"足球3.0","market":"足球"},{"n":22,"hits":10,"recent_n":20,"recent_hits":8,"estimated":0,"category":"4.0","sport":"足球","brand":"","product":"足球4.0","market":"足球"},{"n":31,"hits":20,"recent_n":20,"recent_hits":12,"estimated":0,"category":"2.0","sport":"足球","brand":"","product":"总进球2.0（1）","market":"总进球"},{"n":13,"hits":5,"recent_n":13,"recent_hits":5,"estimated":0,"category":"2.0","sport":"篮球","brand":"炫彩篮球","product":"篮球2.0","market":"篮球"},{"n":89,"hits":30,"recent_n":20,"recent_hits":5,"estimated":0,"category":"3.0","sport":"足球","brand":"倾沐","product":"半全场3.0","market":"半全场"},{"n":206,"hits":16,"recent_n":20,"recent_hits":2,"estimated":0,"category":"10.0","sport":"足球","brand":"任姓小姐姐","product":"二串一10.0","market":"二串一"},{"n":276,"hits":16,"recent_n":20,"recent_hits":1,"estimated":0,"category":"高赔","sport":"足球","brand":"MISS张","product":"二串一高赔","market":"二串一"},{"n":57,"hits":20,"recent_n":20,"recent_hits":7,"estimated":0,"category":"2.0","sport":"足球","brand":"胡总单关","product":"单关2.0","market":"单关"},{"n":55,"hits":21,"recent_n":20,"recent_hits":7,"estimated":0,"category":"2.0","sport":"足球","brand":"连润","product":"总进球2.0","market":"总进球"},{"n":98,"hits":1,"recent_n":20,"recent_hits":0,"estimated":0,"category":"","sport":"足球","brand":"匿名大神25","product":"足球","market":"足球"},{"n":32,"hits":12,"recent_n":20,"recent_hits":7,"estimated":0,"category":"2.0","sport":"足球","brand":"雷雷","product":"二串一2.0","market":"二串一"},{"n":23,"hits":12,"recent_n":20,"recent_hits":10,"estimated":0,"category":"2.0","sport":"足球","brand":"","product":"总进球2.0（2）","market":"总进球"},{"n":46,"hits":14,"recent_n":20,"recent_hits":6,"estimated":0,"category":"3.0","sport":"足球","brand":"名仕","product":"二串一3.0","market":"二串一"},{"n":46,"hits":17,"recent_n":20,"recent_hits":6,"estimated":0,"category":"2.0","sport":"足球","brand":"","product":"半全场2.0","market":"半全场"},{"n":12,"hits":9,"recent_n":12,"recent_hits":9,"estimated":0,"category":"2.0","sport":"足球","brand":"超级前锋","product":"半全场2.0","market":"半全场"},{"n":132,"hits":35,"recent_n":20,"recent_hits":3,"estimated":0,"category":"3.0","sport":"足球","brand":"匿名大神08","product":"二串一3.0","market":"二串一"},{"n":10,"hits":5,"recent_n":10,"recent_hits":5,"estimated":0,"category":"2.0","sport":"足球","brand":"水花儿","product":"总进球2.0","market":"总进球"},{"n":27,"hits":9,"recent_n":20,"recent_hits":4,"estimated":0,"category":"3.0","sport":"足球","brand":"星象","product":"二串一3.0","market":"二串一"},{"n":122,"hits":37,"recent_n":20,"recent_hits":6,"estimated":0,"category":"3.0","sport":"足球","brand":"","product":"二串一3.0（1）","market":"二串一"},{"n":102,"hits":15,"recent_n":20,"recent_hits":3,"estimated":0,"category":"高赔","sport":"足球","brand":"五月花","product":"二串一高赔","market":"二串一"},{"n":33,"hits":10,"recent_n":20,"recent_hits":5,"estimated":0,"category":"2.0","sport":"足球","brand":"匿名大神10","product":"二串一2.0","market":"二串一"},{"n":21,"hits":10,"recent_n":0,"recent_hits":0,"estimated":0,"category":"2.0","sport":"篮球","brand":"定海神针","product":"篮球2.0","market":"篮球"},{"n":102,"hits":27,"recent_n":20,"recent_hits":4,"estimated":0,"category":"3.0","sport":"足球","brand":"","product":"二串一3.0（2）","market":"二串一"},{"n":46,"hits":19,"recent_n":20,"recent_hits":6,"estimated":0,"category":"2.0","sport":"足球","brand":"小姐姐","product":"总进球2.0","market":"总进球"},{"n":18,"hits":5,"recent_n":18,"recent_hits":5,"estimated":0,"category":"3.0","sport":"足球","brand":"和信","product":"二串一3.0","market":"二串一"},{"n":41,"hits":5,"recent_n":20,"recent_hits":0,"estimated":0,"category":"2.0","sport":"足球","brand":"大风车","product":"足球2.0","market":"足球"},{"n":94,"hits":19,"recent_n":20,"recent_hits":4,"estimated":0,"category":"3.0","sport":"篮球","brand":"柒月","product":"篮球大小分3.0","market":"篮球大小分"},{"n":43,"hits":13,"recent_n":20,"recent_hits":4,"estimated":0,"category":"2.0","sport":"篮球","brand":"","product":"篮球2.0","market":"篮球"},{"n":100,"hits":21,"recent_n":20,"recent_hits":1,"estimated":0,"category":"3.0","sport":"足球","brand":"东方明珠","product":"二串一3.0","market":"二串一"},{"n":105,"hits":10,"recent_n":20,"recent_hits":0,"estimated":0,"category":"高赔","sport":"足球","brand":"和信","product":"二串一高赔","market":"二串一"},{"n":36,"hits":12,"recent_n":20,"recent_hits":7,"estimated":0,"category":"2.0","sport":"足球","brand":"小姐姐","product":"二串一2.0（1）","market":"二串一"},{"n":92,"hits":30,"recent_n":20,"recent_hits":6,"estimated":0,"category":"3.0","sport":"足球","brand":"幸运草","product":"二串一3.0","market":"二串一"},{"n":28,"hits":16,"recent_n":20,"recent_hits":9,"estimated":0,"category":"2.0","sport":"足球","brand":"匿名大神12","product":"比分2.0","market":"比分"},{"n":110,"hits":54,"recent_n":20,"recent_hits":7,"estimated":0,"category":"2.0","sport":"足球","brand":"水花儿","product":"二串一2.0","market":"二串一"},{"n":83,"hits":28,"recent_n":20,"recent_hits":2,"estimated":0,"category":"2.0","sport":"足球","brand":"大风车","product":"二串一2.0","market":"二串一"},{"n":3,"hits":3,"recent_n":3,"recent_hits":3,"estimated":0,"category":"3.0","sport":"篮球","brand":"热浪","product":"篮球让分胜负3.0","market":""},{"n":45,"hits":25,"recent_n":20,"recent_hits":11,"estimated":0,"category":"2.0","sport":"足球","brand":"小姐姐","product":"二串一2.0（2）","market":"二串一"},{"n":34,"hits":13,"recent_n":20,"recent_hits":5,"estimated":0,"category":"2.0","sport":"足球","brand":"雷神","product":"总进球2.0","market":"总进球"},{"n":22,"hits":5,"recent_n":20,"recent_hits":3,"estimated":0,"category":"3.0","sport":"足球","brand":"","product":"足球3.0","market":"足球"},{"n":17,"hits":7,"recent_n":17,"recent_hits":7,"estimated":0,"category":"3.0","sport":"足球","brand":"旺旺","product":"二串一3.0","market":"二串一"},{"n":2,"hits":1,"recent_n":2,"recent_hits":1,"estimated":0,"category":"3.0","sport":"足球","brand":"倾沐","product":"双平3.0","market":"双平"},{"n":113,"hits":33,"recent_n":20,"recent_hits":4,"estimated":0,"category":"3.0","sport":"足球","brand":"利柏","product":"二串一3.0","market":"二串一"},{"n":331,"hits":136,"recent_n":20,"recent_hits":7,"estimated":0,"category":"2.0","sport":"足球","brand":"欢鱼","product":"总进球2.0","market":"总进球"},{"n":78,"hits":23,"recent_n":20,"recent_hits":7,"estimated":0,"category":"3.0","sport":"足球","brand":"匿名大神11","product":"二串一3.0","market":"二串一"}],"ticketSports":{"day":"2026-12-26","sports":["足球","篮球"]},"directory":[{"brand":"水花儿","product":"足球2.0"},{"brand":"水花儿","product":"总进球"},{"brand":"高速公路","product":"足球"},{"brand":"特殊指数","product":"足球"},{"brand":"东升竞彩","product":"进球"},{"brand":"东升竞彩","product":"足球3.0"},{"brand":"东方明珠","product":"足球"},{"brand":"名仕","product":"内部3.0"},{"brand":"倾沐","product":"3.0半全场"},{"brand":"倾沐","product":"双平"},{"brand":"连润","product":"进球"},{"brand":"亮剑","product":"进球"},{"brand":"亮剑","product":"篮球"},{"brand":"亮剑","product":"足球"},{"brand":"策划团队","product":"3倍"},{"brand":"策划团队","product":"10倍王炸"},{"brand":"策划团队","product":"5倍王炸"},{"brand":"和信抄底","product":"高赔"},{"brand":"和信抄底","product":"3.0"},{"brand":"小刘推篮球","product":""},{"brand":"狼图腾","product":"总进0（总进球）"},{"brand":"牛头","product":"胜平负3.0"},{"brand":"老崔","product":"稳胆记录"},{"brand":"水花儿","product":"篮球3.0"},{"brand":"武神进球","product":"武神土豪单"},{"brand":"阿里云","product":"足球二串一3.0"},{"brand":"相遇","product":"单吊"},{"brand":"先知","product":"半全场2.0推荐"},{"brand":"先知","product":"二串3.0推荐"},{"brand":"先知","product":"总进球2.0推荐"},{"brand":"柠檬","product":"进球"},{"brand":"好运来","product":""},{"brand":"鸿运当头","product":"推荐3.0"},{"brand":"鸿运当头","product":"推荐进球"},{"brand":"鸿运当头","product":"推荐8倍至10倍"},{"brand":"鸿运当头","product":"推荐4倍至6倍"},{"brand":"蓝天","product":"中赔"},{"brand":"八方","product":"足球"}]}</script>
@@ -3569,7 +3525,7 @@ function longestLoss(row) {
 function rankMedalHTML(rank) {
   if (!Number.isInteger(rank) || rank < 1 || rank > 3) return '';
   const metal = ['gold', 'silver', 'bronze'][rank - 1];
-  return '<i class="rank-medal" data-medal="' + metal + '" aria-hidden="true"></i>';
+  return '<svg class="rank-medal" data-medal="' + metal + '" viewBox="0 0 32 40" aria-hidden="true" focusable="false"><use href="#hj-medal"/></svg>';
 }
 
 function verifiedStreak(row) {
