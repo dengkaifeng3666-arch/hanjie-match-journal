@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="board-version" content="2026-12-26.1798305427553.2a40d8eb38ad3102">
+<meta name="board-version" content="2026-12-26.1798306404373.3f1e301fe9971c7e">
 <meta name="board-counts" content="430,34">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -286,19 +286,18 @@ html.column-active,html.column-active body{overflow:hidden}
   #profile .col-product .col-subject {grid-column:1/-1;grid-row:2;text-wrap:balance}
 }
 #columnPage .cu-story .cu-choice+p{margin-top:18px}
-#columnPage .cu-story h2{font-size:clamp(18px,4.9vw,22px);font-weight:710;letter-spacing:-.02em;line-height:1.48;margin:25px 0 11px;text-wrap:pretty}
-.cu-story h2:before{content:"";display:inline-block;width:5px;height:.92em;background:var(--accent);margin:0 9px -1px 0}
+#columnPage .cu-story h2{font-size:clamp(18px,4.9vw,22px);font-weight:710;letter-spacing:-.02em;line-height:1.48;margin:28px 0 11px;text-wrap:pretty}
+.cu-story h2:before{content:"";display:inline-block;width:3px;height:.9em;background:#a9b4c1;margin:0 9px -1px 0;border-radius:2px}
 #columnPage .cu-story table{font-variant-numeric:tabular-nums;letter-spacing:0}
 .cu-story td,.cu-story th{padding-inline:4px}
 .cu-story tbody th{font-weight:500}
 .cu-story .cu-stat tr>:first-child,.cu-story .cu-stat tr>:last-child{padding-block:9px}
 .cu-story .cu-stat tr>:first-child{text-align:left;padding-left:5%}
 .cu-story .cu-stat tr>:last-child{text-align:right;padding-right:5%}
-.cu-story strong{font-weight:750;color:var(--accent)}
+.cu-story strong{font-weight:700;color:#182938}
 #columnPage .cu-story .cu-intro{font-size:17px;line-height:1.75;margin:0 0 10px;text-wrap:pretty}
 .cu-intro span,.cu-intro strong,.cu-lead span{white-space:nowrap}
 #columnPage .cu-story .cu-intro strong{font-style:normal}
-#columnPage .cu-story .cu-lead strong:nth-of-type(n+3){color:#191c23}
 .cu-story .cu-em,.cu-story tfoot{background:var(--tint)}
 .cu-story .cu-note{color:#59697a;line-height:1.65;font-size:13px;margin-top:9px}
 #columnPage .cu-story .cu-comment{margin:0 0 14px;line-height:1.76;text-wrap:pretty}
@@ -321,24 +320,31 @@ html.column-active,html.column-active body{overflow:hidden}
  #columnPage .cu-story .cu-m tbody th{font-size:13px}
 }
 
-/* 文章采用纸白底与深灰正文，莓果红表头与浅粉结论。 */
-#columnPage .cu-story{--accent:#cf214b;--tint:#fff0f3;color:#26333e;line-height:1.78}
-#columnPage .cu-story .lg-season{margin-top:0;font-size:13px;color:#647280}
-#columnPage .cu-story h2{margin-top:28px;color:#152737}
-#columnPage .cu-story table{border-top-color:#ff8da5}
-#columnPage .cu-story table :is(td,th){border-bottom-color:#f3dfe5}
-#columnPage .cu-story thead th{color:#ac1941;background:var(--tint)}
-#columnPage .cu-story .cu-em{background:#ffe6ec}
-#columnPage .cu-story .cu-em strong{color:#bd103d}
-#columnPage .cu-story .cu-closing{padding:14px 0 0;border-top:1px solid #f7d2dc}
-#columnPage .cu-story .cu-closing strong{color:#cf214b}
-#columnPage article:has(.cu-story) h1{color:#142332;letter-spacing:-.025em}
 
-#columnPage .cu-story h2:before{border-radius:4px;background:#f64a6e}
-#columnPage .cu-story .cu-lead strong:nth-of-type(n+3){color:#b71d42}
-#columnPage .cu-story .cu-closing{border:0;padding:13px 12px;border-radius:13px;background:#fff1f4;text-align:center}
-#columnPage .cu-story tfoot td{background:#fff2f5}
-#columnPage article:has(.cu-story) .col-meta b{color:#c4224b}
+/* 表头和边线只区分结构。颜色聚焦本篇的命中率、超出幅度、连红次数和结论。 */
+#columnPage .cu-story{--accent:#cc224b;--tint:#f6f8fa;color:#26333e;line-height:1.78}
+#columnPage .cu-story .lg-season{margin-top:0;font-size:13px;color:#647280}
+#columnPage .cu-story h2{color:#152737}
+#columnPage .cu-story table{border-top:1px solid #dce1e7}
+#columnPage .cu-story table :is(td,th){border-bottom-color:#e6e9ed}
+#columnPage .cu-story thead th{color:#465361;background:#f5f6f8;font-weight:550}
+#columnPage .cu-story .cu-lead strong:is(:nth-of-type(2),:nth-of-type(3)),
+#columnPage .cu-story .cu-em td strong,
+#columnPage .cu-story .cu-m td strong,
+#columnPage .cu-story tfoot em{color:var(--accent);font-style:normal}
+#columnPage .cu-story .cu-closing{padding-top:14px;border-top:1px solid #e6e9ed}
+#columnPage article:has(.cu-story) h1{color:#142332;letter-spacing:-.025em}
+#columnPage article:has(.cu-story) .col-meta b{color:#536474}
+#columnPage a.cu-sheet-link{
+  display:flex;align-items:center;gap:8px;min-height:46px;margin:12px 0 18px;
+  border:1px solid #dce4eb;border-radius:12px;padding:10px 14px;
+  font-size:15px;font-weight:600;line-height:1.45;text-decoration:none;
+  color:#184c80;background:#f6f9fc
+}
+#columnPage a.cu-sheet-link svg{flex:none}
+#columnPage a.cu-sheet-link i{flex:none;width:7px;height:7px;margin:0 3px 0 auto;transform:rotate(45deg);border:solid currentColor;border-width:1.7px 1.7px 0 0}
+#columnPage a.cu-sheet-link:is(:hover,:focus-visible){background:#ebf3fc;border-color:#9fbad6}
+#columnPage a.cu-sheet-link:last-child{margin:20px 0 0}
 
 :root {
   color-scheme: light;
@@ -3286,8 +3292,19 @@ function mountColumn(){
       '<div class="lg-source"><p><b>排名依据　</b>'+escape(story.method)+'</p>'+
       '<p>数据来自 <a href="https://football-data.co.uk/downloadm.php" target="_blank" rel="noopener noreferrer">Football-Data</a>。仅作赛季回顾，欧洲赔率与中国竞彩赔率有别。</p></div></div>';
   }
+  function sheetLink(r){
+    const id=r.body[0].productId;
+    const row=reports[day]?.profiles.find(item=>item.id===id && !item.rank_only && activeRow(item));
+    if(!row)return '';
+    const {brand,product}=labelsFor(row);
+    return '<a class="cu-sheet-link" href="#id='+encodeURIComponent(id)+'">'+
+      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+      '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8m-8 4h8m-8 4h5"/></svg>'+
+      '查看《'+escape(brand+product)+'》推荐单<i aria-hidden="true"></i></a>';
+  }
   function reviewStory(r){
     const blocks=r.body[0].blocks;
+    const sheet=sheetLink(r);
     const inline=s=>escape(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
     const paras={intro:'cu-intro',lead:'cu-intro cu-lead',period:'lg-season',note:'cu-note',
       comment:'cu-comment',monthly:'cu-comment cu-after',closing:'cu-closing'};
@@ -3304,7 +3321,7 @@ function mountColumn(){
         return '<tr'+mark+'><th scope="row">'+inline(name)+'</th>'+
           data.map(s=>'<td>'+inline(s)+'</td>').join('')+'</tr>';
       }).join('');
-      const foot=type==='choices'?'<tfoot><tr><td colspan="4">'+inline(blocks[i+1][1])+'</td></tr></tfoot>':'';
+      const foot=type==='choices'?'<tfoot><tr><td colspan="4">'+inline(blocks[i+1][1]).replace(/，是([^。]+)。/,'，是<em>$1</em>。')+'</td></tr></tfoot>':'';
       return '<div class="'+style+'"><table aria-label="'+label+'"><colgroup>'+cols+'</colgroup>'+
         '<thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody>'+foot+'</table></div>';
     }
@@ -3315,8 +3332,8 @@ function mountColumn(){
       let str=inline(value);
       if(kind==='intro')str=str.replace(/《[^》]+》/g,'<span>$&</span>');
       if(kind==='lead')str=str.replace(/[0-9.]+%/g,'<span>$&</span>');
-      return '<p class="'+paras[kind]+'">'+str+'</p>';
-    }).join('')+'</div>';
+      return '<p class="'+paras[kind]+'">'+str+'</p>'+(kind==='intro'?sheet:'');
+    }).join('')+sheet+'</div>';
   }
   function body(r){
     const parts=r.access==='password'?unlocked?._articles?.[r.id]:r.body;
@@ -3361,7 +3378,8 @@ function mountColumn(){
     const browsing=active();
     if(browsing)history.replaceState({...history.state,colY:root.scrollTop},'',location.href);
     else if(!activeProfile && report)rememberBoard();
-    history.pushState({colFrom:browsing?'library':activeProfile?'detail':'board'},'',hash);
+    history.pushState({colFrom:browsing?'library':activeProfile?'detail':'board',
+      fromProduct:!browsing?activeProfile?.id:null},'',hash);
     render();
   }
   function back(){
@@ -3384,9 +3402,23 @@ function mountColumn(){
     const article=reviews.get(link.dataset.review);
     if(!article||link.hash!==path(article.id))return;
     e.preventDefault();
+    if(history.state?.fromArticle===article.id && activeProfile?.id===link.dataset.review){
+      history.back();return;
+    }
     open(link.hash);
   });
   root.onclick=e=>{
+    const sheet=e.target.closest('a.cu-sheet-link');
+    if(sheet && activate(e) && current && isReview(current)){
+      e.preventDefault();
+      const id=current.body[0].productId;
+      if(history.state?.colFrom==='detail' && history.state.fromProduct===id){
+        history.back();return;
+      }
+      history.replaceState({...history.state,colY:root.scrollTop},'',location.href);
+      visit(sheet.hash,e,current.id);
+      return;
+    }
     if(e.target.closest('#colBack,[data-home]')){e.preventDefault();back();return}
     if(e.target.closest('#colLogin')){openSiteLogin();return}
     if(e.target.closest('#colShare')&&current){share(current);return}
@@ -4351,7 +4383,7 @@ function showProfile(item) {
   if (Number.isSafeInteger(r.max_win) && r.max_win>0 && r.max_win<=r.hits) facts.push(['最长连红',r.max_win+' 期']);
   const density = r.density_n ? sampleText(r,r.density_hits, r.density_n) : '暂无成绩';
   const origin=history.state?.origin||(!byId('following').hidden?'follow':searchExpanded?'search':'board');
-  const backLabel=origin==='search'?'返回搜索':origin==='follow'?'返回关注':'返回榜单';
+  const backLabel=history.state?.fromArticle?'返回文章':origin==='search'?'返回搜索':origin==='follow'?'返回关注':'返回榜单';
   const rank=rankHTML(item);
   document.title = name.full+' · 龙虎榜 · 菡洁真诚日记';
   profile.innerHTML = `<section class="profile-primary">
@@ -4425,10 +4457,10 @@ function rememberBoard() {
     lookup:searchExpanded?{day,text:searchText}:null,
     offsets:{followList:byId('followList').scrollTop}},'',location.href);
 }
-function visit(hash,event) {
+function visit(hash,event,fromArticle) {
   rememberBoard();
   const origin=searchExpanded?'search':!byId('following').hidden?'follow':'board';
-  history.pushState({detail:true,origin},'',hash);
+  history.pushState({detail:true,origin,...(fromArticle?{fromArticle}:{})},'',hash);
   route();
   if (event?.isTrusted && activeProfile?.id && activeProfile.id===new URLSearchParams(hash.slice(1)).get('id')) {
     window.dispatchEvent(new CustomEvent('han:product',{detail:activeProfile.id}));
