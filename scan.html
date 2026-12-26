@@ -536,7 +536,7 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 .cold-note .call strong,.cold-note .call b{font-size:clamp(16px,4.4vw,20px)}
 .vip-read .call strong{overflow-wrap:anywhere}
 
-:root { --journal-height: 72px }
+:root { --journal-height: 56px }
 .journal-masthead {
   position:sticky;
   top:0;
@@ -552,7 +552,7 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 .journal-masthead :is(a,button){display:flex;align-items:center;min-height:44px;touch-action:manipulation;text-decoration:none;white-space:nowrap;cursor:pointer;justify-content:center}
 .journal-masthead a:focus-visible{outline:3px solid #2088f5}
 .journal-masthead .journal-brand{flex-direction:column;align-items:flex-start;gap:2px;justify-self:start;line-height:1.2;letter-spacing:-.025em;font-weight:680;color:#17181a}
-.journal-brand{font-size:20px}
+.journal-brand{font-size:18px}
 .journal-honor{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;letter-spacing:0;font-weight:550;color:#805815}
 .journal-honor svg{flex:none;width:16px;height:16px}
 .journal-tools {display:flex;align-items:center;justify-self:end}
@@ -585,6 +585,8 @@ html.drawer-open{overflow:hidden}
 }
 .journal-nav svg{width:21px;height:21px}
 .journal-nav a[aria-current],#drawerRules[aria-expanded=true]{color:#0065ca;background:#edf5ff;font-weight:620}
+.column-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e53442;flex:none;align-self:center;margin-top:-8px}
+#siteDrawer .journal-column .column-dot{margin-left:-9px}
 #drawerRules:after{content:"";width:7px;height:7px;margin-left:auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 #drawerRules[aria-expanded=true]:after{transform:rotate(225deg)}
 #drawerHelp{padding:0 12px;font-size:14px;font-weight:400;color:#505968;line-height:1.7}
@@ -596,9 +598,9 @@ html.drawer-open{overflow:hidden}
  @keyframes drawer-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 }
 @media(max-width:879px){
- :root{--journal-height:calc(64px + env(safe-area-inset-top))}
+ :root{--journal-height:calc(54px + env(safe-area-inset-top))}
  .journal-inner{box-sizing:border-box;width:100%;padding:env(safe-area-inset-top) 12px 0;grid-template-columns:38px minmax(0,1fr) auto}
- .journal-brand{font-size:17px}
+ .journal-brand{font-size:16px}
  .journal-honor{font-size:11px;gap:3px}
  .journal-honor svg{width:14px;height:14px}
 }
@@ -606,7 +608,7 @@ html.drawer-open{overflow:hidden}
  .journal-inner{padding-inline:9px;grid-template-columns:35px minmax(0,1fr) auto}
  .journal-brand{font-size:16px}
  .journal-honor{font-size:10px;gap:2px}
- .journal-tools .journal-tool,.journal-tools #noticeButton{width:40px;min-width:40px}
+ .journal-tools .journal-tool,.journal-tools #noticeButton{width:44px;min-width:44px}
 }
 #loginPanel {
   z-index:40;
@@ -852,7 +854,7 @@ html.reading-home{overflow:hidden}
 <header class="journal-masthead">
   <div class="journal-inner">
     <button type="button" id="drawerOpen" aria-label="打开网站菜单" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
-    <a class="journal-brand" href="index.html?v=nav8-83da42a58a" aria-label="菡洁真诚日记" aria-describedby="journalHonor">
+    <a class="journal-brand" href="index.html?v=nav8-0b5f295c9b" aria-label="菡洁真诚日记" aria-describedby="journalHonor">
       <span>菡洁真诚日记</span>
       <span id="journalHonor" class="journal-honor">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -865,8 +867,8 @@ html.reading-home{overflow:hidden}
       </span>
     </a>
     <div class="journal-tools">
-      <a class="journal-tool" href="reviews.html?v=nav8-83da42a58a#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
-      <a class="journal-tool" href="reviews.html?v=nav8-83da42a58a#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-0b5f295c9b#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-0b5f295c9b#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
       <button id="noticeButton" type="button" aria-haspopup="dialog" aria-controls="noticePanel" aria-label="网站公告" title="网站公告">
         <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.1" y="4.8" width="19.8" height="14.5" rx="2.9"/><path d="M3.2 6.1 11 12a1.6 1.6 0 0 0 2 0l7.8-5.9"/></svg>
         <span id="noticeBadge" aria-hidden="true" hidden></span>
@@ -879,10 +881,13 @@ html.reading-home{overflow:hidden}
     <button type="button" autofocus id="drawerClose" aria-label="关闭菜单"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
   </div>
     <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-board" href="reviews.html?v=nav8-83da42a58a" >
+      <a class="journal-board" href="reviews.html?v=nav8-0b5f295c9b" >
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
       </a>
-      <a class="journal-scan" href="scan.html?v=nav8-83da42a58a" aria-current="page">
+      <a class="journal-column" href="reviews.html?v=nav8-0b5f295c9b#column" data-column-link>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>菡洁专栏<i class="column-dot" hidden aria-hidden="true"></i>
+      </a>
+      <a class="journal-scan" href="scan.html?v=nav8-0b5f295c9b" aria-current="page">
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>资讯 VIP
       </a>
       <button id="drawerRules" type="button" aria-expanded="false" aria-controls="drawerHelp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2m2 5h7m-7 4h5"/></svg>排名规则</button>
@@ -894,6 +899,27 @@ html.reading-home{overflow:hidden}
 (()=>{
   const get=id=>document.getElementById(id), drawer=get('siteDrawer'), open=get('drawerOpen');
   const rules=get('drawerRules'), help=get('drawerHelp');
+  // A device remembers the last article opened, independently of its login.
+  const latest='streak';
+  let seenHere='';
+  function markColumns(){
+    let seen=seenHere;
+    try{seen=localStorage.getItem('hj-column-latest')||seen}catch{}
+    const fresh=!!latest && latest!==seen;
+    document.querySelectorAll('[data-column-link]').forEach(el=>{
+      el.querySelector('.column-dot').hidden=!fresh;
+      el.setAttribute('aria-label','菡洁专栏'+(fresh?'，有新文章':''));
+    });
+  }
+  window.addEventListener('han:read-column',e=>{
+    if(!latest||e.detail!==latest)return;
+    seenHere=latest;
+    try{localStorage.setItem('hj-column-latest',latest)}catch{}
+    markColumns();
+  });
+  window.addEventListener('pageshow',markColumns);
+  window.addEventListener('storage',markColumns);
+  document.addEventListener('DOMContentLoaded',markColumns);
   function showHelp(on){
     help.hidden=!on;
     rules.setAttribute('aria-expanded',String(on));
@@ -1354,7 +1380,7 @@ html.reading-home{overflow:hidden}
     <h2 id="loginTitle">网站登录</h2>
     <button id="closeLogin" type="button" aria-label="关闭登录" autofocus>关闭</button>
   </div>
-  <p id="loginHint">登录后可查看龙虎榜原表和资讯 VIP 文章。</p>
+  <p id="loginHint">登录后可查看原表和密码文章。</p>
   <form class="access-form">
     <input type="password" required autocomplete="current-password" aria-label="访问密码" aria-describedby="loginContact" enterkeyhint="go" placeholder="输入访问密码">
     <button type="button" data-paste-password>粘贴密码</button>
@@ -1424,9 +1450,9 @@ html.reading-home{overflow:hidden}
   </section>
   <div id="quietDay" hidden>
     <button type="button" id="readPrevious">查看昨日赛事</button>
-    <a href="reviews.html?v=nav8-83da42a58a#sport=篮球" id="visitBasketball">查看篮球榜</a>
+    <a href="reviews.html?v=nav8-0b5f295c9b#sport=篮球" id="visitBasketball">查看篮球榜</a>
   </div>
-  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav8-83da42a58a">查看龙虎榜 <i class="arrow"></i></a></div>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav8-0b5f295c9b">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" class="vip" hidden>
   <h1 class="sr">资讯 VIP</h1>
