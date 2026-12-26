@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="board-version" content="2026-12-26.1798291435318.c5c7bb378edac1da">
+<meta name="board-version" content="2026-12-26.1798291619149.4d37e467f8fad933">
 <meta name="board-counts" content="415,33">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -1552,7 +1552,7 @@ html.reading-home{overflow:hidden}
   },{once:true});
 })();
 
-// Anonymous counts for the two public sections only. No credentials, URLs or search terms.
+// Anonymous foreground time and intentional product opens. No URLs, titles, or login data.
 ;(()=>{
   'use strict';
   if(location.origin!=='https://dengkaifeng3666-arch.github.io' ||
@@ -1561,30 +1561,40 @@ html.reading-home{overflow:hidden}
   const page=location.pathname.endsWith('/scan.html')?'scan':'board';
   const key='han:visits:day';
   const random=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
-  let day='',visitor='',view='',inFlight=false;
-  async function pulse(){
-    if(document.visibilityState!=='visible'||inFlight||navigator.onLine===false)return;
-    inFlight=true;
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+  let day='',visitor='',view='',elapsed=0,started=null;
+  async function pulse(product='',leaving=false){
     try{
+      const foreground=!leaving&&document.visibilityState==='visible';
+      if(!foreground && started===null)return;
+      const clock=performance.now();
       const today=new Date(Date.now()+28800000).toISOString().slice(0,10);
       if(day!==today){
-        day=today;view=random();visitor=random();
+        day=today;view=random();visitor=random();elapsed=0;started=null;
         try{
           const value=localStorage.getItem(key)||'';
-          if(value.startsWith(day+'.')&&/^[0-9a-f]{32}$/.test(value.slice(11))) visitor=value.slice(11);
+          if(value.startsWith(day+'.')&&/^[0-9a-f]{32}$/.test(value.slice(11)))visitor=value.slice(11);
           else localStorage.setItem(key,day+'.'+visitor);
         }catch{}
       }
-      await fetch('https://han-visits-7m6q.dengkaifeng3666.chatgpt.site/hit',{
-        method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
-        body:[page,visitor,view].join('.'),signal:controller.signal
-      });
-    }catch{}finally{clearTimeout(timer);inFlight=false}
+      if(started!==null)elapsed+=Math.max(0,Math.min(clock-started,35000));
+      started=foreground?clock:null;
+      if(navigator.onLine===false)return;
+      const fields=[page,visitor,view,Math.floor(elapsed)];
+      if(product&&foreground&&page==='board')fields.push(random(),encodeURIComponent(product));
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+      try{
+        await fetch('https://han-visits-7m6q.dengkaifeng3666.chatgpt.site/hit',{
+          method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
+          keepalive:!foreground||!!product,body:fields.join('.'),signal:controller.signal
+        });
+      }finally{clearTimeout(timer)}
+    }catch{}
   }
-  document.addEventListener('visibilitychange',pulse);
-  window.addEventListener('pageshow',e=>{if(e.persisted)pulse()});
-  setInterval(pulse,30000);
+  window.addEventListener('han:product',e=>{if(typeof e.detail==='string'&&e.detail.length<=20)void pulse(e.detail)});
+  document.addEventListener('visibilitychange',()=>void pulse());
+  window.addEventListener('pagehide',()=>void pulse('',true));
+  window.addEventListener('pageshow',e=>{if(e.persisted)void pulse()});
+  setInterval(()=>void pulse(),30000);
   void pulse();
 })();
 
@@ -3599,7 +3609,7 @@ function renderToday() {
     if (!isCurrentDay()) {renderToday();return}
     const row=rows[Number(choice.dataset.index)];
     todayScroll[todayKind]=list.scrollTop;
-    visit('#'+new URLSearchParams({date:day,sport:row.sport,category:row.board_category,mode,id:row.id,scope:'uploaded'}));
+    visit('#'+new URLSearchParams({date:day,sport:row.sport,category:row.board_category,mode,id:row.id,scope:'uploaded'}),event);
     byId('ticket')?.scrollIntoView({block:'nearest'});
   };
 }
@@ -3781,11 +3791,14 @@ function rememberBoard() {
     lookup:searchExpanded?{day,text:searchText}:null,
     offsets:{followList:byId('followList').scrollTop}},'',location.href);
 }
-function visit(hash) {
+function visit(hash,event) {
   rememberBoard();
   const origin=searchExpanded?'search':!byId('following').hidden?'follow':'board';
   history.pushState({detail:true,origin},'',hash);
   route();
+  if (event?.isTrusted && activeProfile?.id && activeProfile.id===new URLSearchParams(hash.slice(1)).get('id')) {
+    window.dispatchEvent(new CustomEvent('han:product',{detail:activeProfile.id}));
+  }
 }
 function route() {
   requestedSheet=null;
@@ -4001,7 +4014,7 @@ function openProduct(event) {
   const anchor=event.target.closest('a[data-visit]');
   if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  visit(anchor.hash);
+  visit(anchor.hash,event);
 }
 byId('filters').addEventListener('click',openProduct);
 byId('matchesFound').addEventListener('click',openProduct);
