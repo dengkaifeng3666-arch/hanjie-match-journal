@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="board-version" content="2026-12-25.1798254180345.914ac0554bcf2e8d">
+<meta name="board-version" content="2026-12-25.1798254504680.120b37c4d24214b1">
 <meta name="board-counts" content="1,29">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#ffffff">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <script>
 // Keep existing links to individual articles and the old share-card return link usable.
@@ -159,7 +159,7 @@ body:has(#ticketGallery[open]){overflow:hidden}
 * {box-sizing:border-box}
 [hidden] {display:none!important}
 body {
-  margin:0;background:#f5f5f7;color:var(--ink);
+  margin:0;background:white;color:var(--ink);
   font:400 16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
   font-variant-numeric:tabular-nums;
   -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
@@ -181,8 +181,7 @@ main,footer {width:var(--journal-width);margin-inline:auto}
 main {padding:0 0 35px}
 footer {display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 0 max(20px,env(safe-area-inset-bottom));border-top:1px solid #dce0e6;color:var(--soft);font-size:13px}
 footer a {padding:12px 0}
-.board-heading,.line,.detail-title {display:flex;align-items:center;justify-content:space-between;gap:10px}
-.board-heading {padding:clamp(14px,2.2vw,26px) 0 12px}
+.line,.detail-title {display:flex;align-items:center;justify-content:space-between;gap:10px}
 #today,#rule,#searchClose {min-height:44px;color:var(--blue);font-size:15px;font-weight:550}
 #todayHub {padding:6px 15px;scroll-margin-top:calc(var(--journal-height) + 8px)}
 #today {grid-column:3}
@@ -450,7 +449,6 @@ footer a {padding:12px 0}
   #dashboard {margin-top:5px}
 }
 @media(max-width:879px) {
-  .board-heading {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
   #todayHub {margin-top:10px;padding:3px 8px 3px 14px;border-radius:17px}
   #todayPanel {padding:6px 6px 10px 0}
   #todayHub:has(#today[hidden]) {padding-right:14px}
@@ -612,11 +610,36 @@ a.supplement-item>small {color:var(--blue)}
 .supplement-detail,#profile>.reading-note {padding:12px 16px;margin:10px 0}
 #profile>.reading-note {background:#fff6e5;border-radius:14px}
 
-.scopebar{display:flex;align-items:center;justify-content:space-between;min-height:61px;padding:8px calc(6px - 7px) 0 6px}
+body:has(#profile:not([hidden])){background:#f5f5f7}
+.rank-intro{padding:clamp(14px,2.4vw,30px) 4px 8px}
+.rank-title{display:flex;justify-content:space-between;align-items:flex-end;gap:5px}
+.rank-title h1{font-size:clamp(23px,3vw,34px);font-weight:710;letter-spacing:-.035em;line-height:1.3}
+.origin-mark{display:inline-flex;align-items:center;vertical-align:top;font-size:12px;font-weight:600;color:#89570a;background:#fff5df;border:1px solid #f2dfb5;padding:1px 7px;line-height:1.45;border-radius:5px;letter-spacing:.03em;margin-bottom:5px}
+.rank-intro p{margin-top:7px;font-size:15px;color:#646c79;line-height:1.62;text-wrap:pretty}
+.rank-intro p span{display:inline-block;max-width:100%}
+.rank-intro strong{font-weight:680;color:#075ec3;font-variant-numeric:tabular-nums}
+.scopebar{display:flex;align-items:center;justify-content:space-between;min-height:46px;gap:36px;padding:0 4px}
+#sports{background:#f0f2f6;padding:3px;gap:2px;border-radius:12px;margin:0;box-sizing:border-box;flex:none}
+#sports button{display:flex;min-width:58px;min-height:34px;gap:4px;padding:0 10px;width:auto;font-size:14px;color:#566072;line-height:1.25;border-radius:9px}
+#sports button+button::before{display:none}
+#sports button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #152b4a24;color:#121b29}
+#sports .sport-count{font-size:12px}
+#sports [aria-pressed=true] .sport-count{color:#0066cc}
+@media(max-width:430px){
+ .rank-intro{padding-top:12px;padding-bottom:6px}
+ .rank-intro p{font-size:14px;line-height:1.55}
+ #sports button{min-width:49px;padding-inline:7px}
+}
+@media(max-width:359px){
+ .rank-title h1{font-size:21px}
+ #sports button{min-width:44px;padding-inline:5px;gap:2px;font-size:13px}
+ #sports .sport-count{font-size:11px}
+ .rank-intro p{font-size:13px}
+}
 .scopes,.games{display:flex;align-items:center}
 .scopes{gap:clamp(12px,4.9vw,22px)}
 .scopes button,.games button{min-height:44px;display:flex;cursor:pointer;align-items:center;justify-content:center;position:relative;white-space:nowrap;user-select:none;-webkit-tap-highlight-color:transparent}
-.scopes button{font-size:clamp(22px,6.45vw,26px);letter-spacing:-.035em;font-weight:690;color:#707581;min-width:44px;line-height:1.15}
+.scopes button{font-size:clamp(20px,5.6vw,24px);letter-spacing:-.035em;font-weight:690;color:#707581;min-width:44px;line-height:1.15}
 .scopes .word{display:block;transform-origin:left 74%;transform:scale(.79);font-weight:510;transition:transform .24s cubic-bezier(.2,.72,.26,1),color .16s}
 .scopes [aria-pressed=true] .word{color:#15161a;transform:scale(1);font-weight:690}
 .scopes .count{pointer-events:none;display:flex;align-items:center;justify-content:center;position:absolute;left:calc(79% + 4px);top:3px;padding:0 6px;border-radius:10px;font-size:12px;font-weight:620;line-height:19px;letter-spacing:0;background:#dfebff;color:#005bbf;transition:left .24s cubic-bezier(.2,.72,.26,1)}
@@ -632,7 +655,6 @@ a.supplement-item>small {color:var(--blue)}
 .extra-list[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 .extra-list[open]>summary,.extra-list>summary:hover{color:var(--blue)}
 
-#board .board-heading{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 #board #updateHub{margin-top:0}
 #following{scroll-margin-top:calc(var(--journal-height) + 6px)}
 #filters,#mode{margin-top:0}
@@ -667,7 +689,7 @@ a.supplement-item>small {color:var(--blue)}
   .extra-list>summary{min-width:60px;padding:0 2px;gap:5px}
 }
 /* The aggregate remains independent of the selected sport. */
-#sportStatus{color:var(--soft);text-align:right;line-height:1.35;font-size:13px;margin:0 3px 10px}
+#sportStatus{color:var(--soft);text-align:right;line-height:1.35;font-size:13px;margin:0 0 0 auto}
 .games:has(.sport-count) button{width:auto;min-width:54px;padding-inline:8px;gap:4px}
 .games .sport-count{font-size:.85em;color:inherit;line-height:1}
 .games:has(.sport-count){margin-right:-6px}
@@ -758,6 +780,36 @@ html:has(#profile:not([hidden])) #refreshNote{bottom:calc(85px + env(safe-area-i
   .entry .identity .sheet-timing,.update-time .sheet-timing{font-size:11px}
 }
 
+/* Keep the selected ranking and column labels in view when the introduction scrolls away. */
+#board #mode{min-height:44px;position:sticky;top:var(--journal-height);z-index:4;background:white;box-shadow:0 -1px white}
+#board #mode button{min-height:44px;font-weight:500}
+#board #mode button[aria-pressed=true]{font-weight:640}
+#board #mode button[aria-pressed=true]::after{height:2.5px}
+#content .list{border-radius:0;box-shadow:none;margin-top:9px}
+#content .columns{top:calc(var(--journal-height) + 45px);background:#f7f9fc;min-height:40px;font-size:13px}
+#content .entry{padding-block:10px}
+#content .entry:before{left:4px;right:4px}
+#filters :is(#categories,#otherCategories,#playTags){gap:6px;margin-top:9px}
+#filters :is(#categories,#otherCategories,#playTags) button{
+  border:none;min-height:38px;background:#f3f5f8;color:#46505e;border-radius:10px;font-size:14px;font-weight:500
+}
+#filters :is(#categories,#otherCategories,#playTags) button[aria-pressed=true]{background:#e7f1ff;color:#005abd;font-weight:640}
+#filters :is(#categories,#otherCategories,#playTags) button small{font-size:12px;color:inherit;opacity:.84}
+#filters #categories #originalTickets,#filters #playTags #originalTickets{background:transparent;color:#1564ac;box-shadow:inset 0 0 0 1px #d6e6f9}
+#filters #categories.has-extra{min-height:38px}
+#filters .extra-list>summary{height:38px;top:-38px}
+#board #todayHub{background:#f7f9fc;box-shadow:none}
+@media(max-width:480px){
+ #filters :is(#categories,#otherCategories,#playTags){gap:5px}
+ #filters :is(#categories,#otherCategories,#playTags) button{font-size:13px;padding:0 8px}
+ #filters :is(#categories,#otherCategories,#playTags) button small{font-size:11px}
+ #content .columns{font-size:12px}
+}
+@media(max-height:480px){
+ #board #mode{position:static}
+ #content .columns{top:var(--journal-height)}
+}
+
 :root { --journal-height: 72px }
 .journal-masthead {
   position:sticky;
@@ -770,38 +822,66 @@ html:has(#profile:not([hidden])) #refreshNote{bottom:calc(85px + env(safe-area-i
   font:500 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
 }
 
-.journal-inner{display:grid;grid-template-columns:1fr minmax(300px,37%) 1fr;align-items:center;width:min(1120px,94%);height:calc(var(--journal-height) - 1px);margin:auto}
+.journal-inner{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;width:min(1120px,94%);height:calc(var(--journal-height) - 1px);margin:auto}
 .journal-masthead :is(a,button){display:flex;align-items:center;min-height:44px;touch-action:manipulation;text-decoration:none;white-space:nowrap;cursor:pointer;justify-content:center}
 .journal-masthead a:focus-visible{outline:3px solid #2088f5}
 .journal-masthead .journal-brand{flex-direction:column;align-items:flex-start;gap:2px;justify-self:start;line-height:1.2;letter-spacing:-.025em;font-weight:680;color:#17181a}
 .journal-brand{font-size:20px}
 .journal-honor{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;letter-spacing:0;font-weight:550;color:#805815}
 .journal-honor svg{flex:none;width:16px;height:16px}
-.journal-nav{display:grid;grid-template-columns:1fr 1fr;position:relative}
-.journal-nav a{gap:7px;font-weight:510;font-size:16px;color:#555a63}
-.journal-nav a[aria-current]{color:#0067d6;font-weight:660}
-.journal-nav:after{content:"";position:absolute;left:50%;top:50%;width:1px;height:16px;background:#e1e5ea;transform:translateY(-50%)}
 .journal-tools {display:flex;align-items:center;justify-self:end}
 .journal-tools .journal-tool{position:relative;width:44px;height:44px;border:none;border-radius:50%;color:#191c23;background:transparent;padding:0}
 .journal-tool[aria-expanded=true]{color:#0067d6;background:#edf5ff}
 .journal-tool[aria-expanded=true] svg{fill:#0067d617}
 .journal-tool.fresh:after{content:'';position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#0071e3;box-shadow:0 0 0 2px white}
-@media(hover:hover){.journal-nav a:hover,.journal-tools .journal-tool:hover{color:#0067d6}}
-@media(max-width:879px){
- :root{--journal-height:calc(101px + env(safe-area-inset-top))}
- .journal-inner{box-sizing:border-box;width:100%;padding:calc(4px + env(safe-area-inset-top)) 10px 0;grid-template-columns:1fr auto;grid-template-rows:51px 45px}
- .journal-tools{grid-column:2;grid-row:1}
- .journal-brand{font-size:19px;margin-left:clamp(6px,calc(5vw - 10px),12px)}
- .journal-nav{grid-row:2;grid-column:1/-1}
- .journal-nav a{height:45px;padding-bottom:6px}
- .journal-nav:after{margin-top:-3px}
+#drawerOpen,#drawerClose{
+  display:grid;place-items:center;width:44px;height:44px;background:transparent;
+  border:none;padding:0;color:#252831;cursor:pointer;border-radius:12px
 }
-@media(max-width:355px){
+#drawerOpen{margin-left:-9px}
+#drawerOpen svg{width:23px;height:23px}
+.journal-tools{margin-right:-5px}
+html.drawer-open{overflow:hidden}
+#siteDrawer{
+  position:fixed;inset:0 auto 0 0;margin:0;z-index:80;box-sizing:border-box;
+  width:min(328px,88vw);max-width:none;height:100%;height:100dvh;max-height:none;
+  overflow:auto;overscroll-behavior:contain;border:0;padding:env(safe-area-inset-top) 14px max(18px,env(safe-area-inset-bottom));
+  background:#fff;color:#161a22;font:500 16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-align:left
+}
+#siteDrawer:not([open]),#siteDrawer [hidden]{display:none}
+#siteDrawer::backdrop{background:#101a2b48;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-left:12px;min-height:68px;border-bottom:1px solid #e7ebf1;margin-bottom:15px}
+.drawer-head strong{font-size:18px}
+#siteDrawer .journal-nav{display:grid;gap:4px}
+.journal-nav :is(a,button){
+  display:flex;gap:14px;align-items:center;min-height:50px;padding:0 14px;
+  border:0;background:transparent;border-radius:12px;font:inherit;color:#343d4e;cursor:pointer;text-decoration:none
+}
+.journal-nav svg{width:21px;height:21px}
+.journal-nav a[aria-current],#drawerRules[aria-expanded=true]{color:#0065ca;background:#edf5ff;font-weight:620}
+#drawerRules:after{content:"";width:7px;height:7px;margin-left:auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#drawerRules[aria-expanded=true]:after{transform:rotate(225deg)}
+#drawerHelp{padding:0 12px;font-size:14px;font-weight:400;color:#505968;line-height:1.7}
+#drawerHelp p{margin:14px 0}
+#drawerHelp b{color:#171a22}
+@media(hover:hover){.journal-nav :is(a,button):hover,#drawerOpen:hover,#drawerClose:hover,.journal-tools .journal-tool:hover{color:#0067d6;background:#f2f6fc}}
+@media(prefers-reduced-motion:no-preference){
+ #siteDrawer[open]{animation:drawer-in .2s ease-out}
+ @keyframes drawer-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+}
+@media(max-width:879px){
+ :root{--journal-height:calc(64px + env(safe-area-inset-top))}
+ .journal-inner{box-sizing:border-box;width:100%;padding:env(safe-area-inset-top) 12px 0;grid-template-columns:38px minmax(0,1fr) auto}
  .journal-brand{font-size:17px}
  .journal-honor{font-size:11px;gap:3px}
  .journal-honor svg{width:14px;height:14px}
 }
-
+@media(max-width:355px){
+ .journal-inner{padding-inline:9px;grid-template-columns:35px minmax(0,1fr) auto}
+ .journal-brand{font-size:16px}
+ .journal-honor{font-size:10px;gap:2px}
+ .journal-tools .journal-tool,.journal-tools #noticeButton{width:40px;min-width:40px}
+}
 #loginPanel {
   z-index:40;
   --view-height: 100vh;
@@ -1042,7 +1122,8 @@ html.reading-home{overflow:hidden}
 <body>
 <header class="journal-masthead">
   <div class="journal-inner">
-    <a class="journal-brand" href="index.html?v=nav7-e201113f8a" aria-label="菡洁真诚日记" aria-describedby="journalHonor">
+    <button type="button" id="drawerOpen" aria-label="打开网站菜单" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
+    <a class="journal-brand" href="index.html?v=nav8-e201113f8a" aria-label="菡洁真诚日记" aria-describedby="journalHonor">
       <span>菡洁真诚日记</span>
       <span id="journalHonor" class="journal-honor">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -1054,14 +1135,6 @@ html.reading-home{overflow:hidden}
         2026 蝉联本省销量冠军
       </span>
     </a>
-    <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-board" href="reviews.html?v=nav7-e201113f8a" aria-current="page">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
-      </a>
-      <a class="journal-scan" href="scan.html?v=nav7-e201113f8a" >
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>资讯 VIP
-      </a>
-    </nav>
     <div class="journal-tools">
       <button class="journal-tool" type="button" id="searchOpen" title="搜索推荐单" aria-label="搜索推荐单" aria-controls="searchForm" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></button>
       <button class="journal-tool" type="button" id="followOpen" title="我的关注" aria-label="我的关注" aria-controls="following" aria-expanded="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></button>
@@ -1072,6 +1145,70 @@ html.reading-home{overflow:hidden}
     </div>
   </div>
 </header>
+<dialog id="siteDrawer" aria-labelledby="drawerTitle">
+  <div class="drawer-head"><strong id="drawerTitle">菡洁真诚日记</strong>
+    <button type="button" autofocus id="drawerClose" aria-label="关闭菜单"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+    <nav class="journal-nav" aria-label="网站板块">
+      <a class="journal-board" href="reviews.html?v=nav8-e201113f8a" aria-current="page">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
+      </a>
+      <a class="journal-scan" href="scan.html?v=nav8-e201113f8a" >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>资讯 VIP
+      </a>
+      <button id="drawerRules" type="button" aria-expanded="false" aria-controls="drawerHelp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2m2 5h7m-7 4h5"/></svg>排名规则</button>
+      <button id="drawerInstall" type="button" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10H4v11h16V10h-2M12 15V3m-4 4 4-4 4 4"/></svg>添加到手机桌面</button>
+    </nav>
+  <section id="drawerHelp" hidden aria-label="排名规则"></section>
+</dialog>
+<script>
+(()=>{
+  const get=id=>document.getElementById(id), drawer=get('siteDrawer'), open=get('drawerOpen');
+  const rules=get('drawerRules'), help=get('drawerHelp');
+  function showHelp(on){
+    help.hidden=!on;
+    rules.setAttribute('aria-expanded',String(on));
+    if(on){
+      help.replaceChildren(...Array.from(get('help').querySelectorAll('p'),p=>p.cloneNode(true)));
+      rules.scrollIntoView({block:'nearest'});
+    }
+  }
+  function close(){
+    open.setAttribute('aria-expanded','false');
+    document.documentElement.classList.remove('drawer-open');
+    showHelp(false);
+  }
+  function hide(){
+    if(drawer.close)drawer.close();
+    else{drawer.removeAttribute('open');close();open.focus()}
+  }
+  open.onclick=()=>{
+    get('drawerInstall').hidden=get('homeOpen').hidden;
+    open.setAttribute('aria-expanded','true');
+    document.documentElement.classList.add('drawer-open');
+    if(drawer.showModal)drawer.showModal();
+    else{drawer.setAttribute('open','');get('drawerClose').focus()}
+    drawer.scrollTop=0;
+  };
+  get('drawerClose').onclick=hide;
+  drawer.onclose=close;
+  drawer.onclick=e=>{
+    if(e.target.closest('a') || (e.target===drawer && e.clientX>drawer.getBoundingClientRect().right))hide();
+  };
+  window.addEventListener('pagehide',()=>{if(drawer.open)hide()});
+  rules.onclick=()=>{
+    if(get('help'))showHelp(help.hidden);
+    else location.assign(drawer.querySelector('.journal-board').href+'#rules');
+  };
+  get('drawerInstall').onclick=()=>{hide();get('homeOpen').click()};
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(location.hash==='#rules' && get('help')){
+      history.replaceState(history.state,'',location.pathname+location.search);
+      open.click();showHelp(true);
+    }
+  },{once:true});
+})();
+</script>
 <dialog id="noticePanel" aria-labelledby="noticeTitle" aria-modal="true">
   <div class="notice-heading">
     <h2 id="noticeTitle">网站公告</h2>
@@ -1483,7 +1620,6 @@ html.reading-home{overflow:hidden}
 <main>
   <p id="refreshNote" role="status" hidden></p>
   <section id="board">
-    <h1 class="board-heading">龙虎榜</h1>
     <section id="updateHub" aria-label="查找与关注" hidden>
         <span id="followCount" hidden></span>
         <form class="brand-search" role="search" id="searchForm" hidden>
@@ -1501,14 +1637,20 @@ html.reading-home{overflow:hidden}
     <section id="empty" class="panel" hidden><h2>等待同步</h2><p>本期还没有已结算的推荐单。</p></section>
     <p id="loading" class="muted" role="status">正在载入榜单… 如长时间未显示，请<a href="">重新加载</a>。</p>
     <section id="dashboard" aria-label="龙虎榜排名" hidden>
+      <div class="rank-intro">
+        <div class="rank-title">
+          <div><span class="origin-mark">菡洁独家首创</span><h1>推荐单龙虎榜</h1></div>
+        <div id="sports" class="games" role="group" aria-label="运动类别"></div>
+        </div>
+        <p>收录 <strong>300+</strong> 份足球、篮球推荐单，<span>持续追踪各家表现，</span><span>让数据说话，让选择更从容。</span></p>
+      </div>
       <div class="scopebar">
         <div id="rankScope" class="scopes" role="group" aria-label="榜单范围">
           <button type="button" id="rankAll" aria-pressed="true" aria-controls="filters"><span class="word">总榜</span></button>
           <button type="button" id="rankUploaded" aria-pressed="false" aria-controls="filters"><span class="word">已更新</span><span id="updatedCount" class="count" hidden></span></button>
         </div>
-        <div id="sports" class="games" role="group" aria-label="运动类别"></div>
+        <p id="sportStatus" role="status" hidden></p>
       </div>
-      <p id="sportStatus" role="status" hidden></p>
       <section id="filters" aria-label="排名筛选">
         <div id="mode" role="group" aria-label="排名方式"></div>
         <div id="categories" role="group" aria-label="推荐单类别" hidden></div>
