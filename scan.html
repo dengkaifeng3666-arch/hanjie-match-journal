@@ -547,38 +547,66 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
   font:500 16px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
 }
 
-.journal-inner{display:grid;grid-template-columns:1fr minmax(300px,37%) 1fr;align-items:center;width:min(1120px,94%);height:calc(var(--journal-height) - 1px);margin:auto}
+.journal-inner{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;width:min(1120px,94%);height:calc(var(--journal-height) - 1px);margin:auto}
 .journal-masthead :is(a,button){display:flex;align-items:center;min-height:44px;touch-action:manipulation;text-decoration:none;white-space:nowrap;cursor:pointer;justify-content:center}
 .journal-masthead a:focus-visible{outline:3px solid #2088f5}
 .journal-masthead .journal-brand{flex-direction:column;align-items:flex-start;gap:2px;justify-self:start;line-height:1.2;letter-spacing:-.025em;font-weight:680;color:#17181a}
 .journal-brand{font-size:20px}
 .journal-honor{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;letter-spacing:0;font-weight:550;color:#805815}
 .journal-honor svg{flex:none;width:16px;height:16px}
-.journal-nav{display:grid;grid-template-columns:1fr 1fr;position:relative}
-.journal-nav a{gap:7px;font-weight:510;font-size:16px;color:#555a63}
-.journal-nav a[aria-current]{color:#0067d6;font-weight:660}
-.journal-nav:after{content:"";position:absolute;left:50%;top:50%;width:1px;height:16px;background:#e1e5ea;transform:translateY(-50%)}
 .journal-tools {display:flex;align-items:center;justify-self:end}
 .journal-tools .journal-tool{position:relative;width:44px;height:44px;border:none;border-radius:50%;color:#191c23;background:transparent;padding:0}
 .journal-tool[aria-expanded=true]{color:#0067d6;background:#edf5ff}
 .journal-tool[aria-expanded=true] svg{fill:#0067d617}
 .journal-tool.fresh:after{content:'';position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:#0071e3;box-shadow:0 0 0 2px white}
-@media(hover:hover){.journal-nav a:hover,.journal-tools .journal-tool:hover{color:#0067d6}}
-@media(max-width:879px){
- :root{--journal-height:calc(101px + env(safe-area-inset-top))}
- .journal-inner{box-sizing:border-box;width:100%;padding:calc(4px + env(safe-area-inset-top)) 10px 0;grid-template-columns:1fr auto;grid-template-rows:51px 45px}
- .journal-tools{grid-column:2;grid-row:1}
- .journal-brand{font-size:19px;margin-left:clamp(6px,calc(5vw - 10px),12px)}
- .journal-nav{grid-row:2;grid-column:1/-1}
- .journal-nav a{height:45px;padding-bottom:6px}
- .journal-nav:after{margin-top:-3px}
+#drawerOpen,#drawerClose{
+  display:grid;place-items:center;width:44px;height:44px;background:transparent;
+  border:none;padding:0;color:#252831;cursor:pointer;border-radius:12px
 }
-@media(max-width:355px){
+#drawerOpen{margin-left:-9px}
+#drawerOpen svg{width:23px;height:23px}
+.journal-tools{margin-right:-5px}
+html.drawer-open{overflow:hidden}
+#siteDrawer{
+  position:fixed;inset:0 auto 0 0;margin:0;z-index:80;box-sizing:border-box;
+  width:min(328px,88vw);max-width:none;height:100%;height:100dvh;max-height:none;
+  overflow:auto;overscroll-behavior:contain;border:0;padding:env(safe-area-inset-top) 14px max(18px,env(safe-area-inset-bottom));
+  background:#fff;color:#161a22;font:500 16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-align:left
+}
+#siteDrawer:not([open]),#siteDrawer [hidden]{display:none}
+#siteDrawer::backdrop{background:#101a2b48;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-left:12px;min-height:68px;border-bottom:1px solid #e7ebf1;margin-bottom:15px}
+.drawer-head strong{font-size:18px}
+#siteDrawer .journal-nav{display:grid;gap:4px}
+.journal-nav :is(a,button){
+  display:flex;gap:14px;align-items:center;min-height:50px;padding:0 14px;
+  border:0;background:transparent;border-radius:12px;font:inherit;color:#343d4e;cursor:pointer;text-decoration:none
+}
+.journal-nav svg{width:21px;height:21px}
+.journal-nav a[aria-current],#drawerRules[aria-expanded=true]{color:#0065ca;background:#edf5ff;font-weight:620}
+#drawerRules:after{content:"";width:7px;height:7px;margin-left:auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#drawerRules[aria-expanded=true]:after{transform:rotate(225deg)}
+#drawerHelp{padding:0 12px;font-size:14px;font-weight:400;color:#505968;line-height:1.7}
+#drawerHelp p{margin:14px 0}
+#drawerHelp b{color:#171a22}
+@media(hover:hover){.journal-nav :is(a,button):hover,#drawerOpen:hover,#drawerClose:hover,.journal-tools .journal-tool:hover{color:#0067d6;background:#f2f6fc}}
+@media(prefers-reduced-motion:no-preference){
+ #siteDrawer[open]{animation:drawer-in .2s ease-out}
+ @keyframes drawer-in{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+}
+@media(max-width:879px){
+ :root{--journal-height:calc(64px + env(safe-area-inset-top))}
+ .journal-inner{box-sizing:border-box;width:100%;padding:env(safe-area-inset-top) 12px 0;grid-template-columns:38px minmax(0,1fr) auto}
  .journal-brand{font-size:17px}
  .journal-honor{font-size:11px;gap:3px}
  .journal-honor svg{width:14px;height:14px}
 }
-
+@media(max-width:355px){
+ .journal-inner{padding-inline:9px;grid-template-columns:35px minmax(0,1fr) auto}
+ .journal-brand{font-size:16px}
+ .journal-honor{font-size:10px;gap:2px}
+ .journal-tools .journal-tool,.journal-tools #noticeButton{width:40px;min-width:40px}
+}
 #loginPanel {
   z-index:40;
   --view-height: 100vh;
@@ -819,7 +847,8 @@ html.reading-home{overflow:hidden}
 <body>
 <header class="journal-masthead">
   <div class="journal-inner">
-    <a class="journal-brand" href="index.html?v=nav7-e201113f8a" aria-label="菡洁真诚日记" aria-describedby="journalHonor">
+    <button type="button" id="drawerOpen" aria-label="打开网站菜单" aria-haspopup="dialog" aria-controls="siteDrawer" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18M3 12h18M3 18.5h18"/></svg></button>
+    <a class="journal-brand" href="index.html?v=nav8-e201113f8a" aria-label="菡洁真诚日记" aria-describedby="journalHonor">
       <span>菡洁真诚日记</span>
       <span id="journalHonor" class="journal-honor">
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -831,17 +860,9 @@ html.reading-home{overflow:hidden}
         2026 蝉联本省销量冠军
       </span>
     </a>
-    <nav class="journal-nav" aria-label="网站板块">
-      <a class="journal-board" href="reviews.html?v=nav7-e201113f8a" >
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
-      </a>
-      <a class="journal-scan" href="scan.html?v=nav7-e201113f8a" aria-current="page">
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>资讯 VIP
-      </a>
-    </nav>
     <div class="journal-tools">
-      <a class="journal-tool" href="reviews.html?v=nav7-e201113f8a#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
-      <a class="journal-tool" href="reviews.html?v=nav7-e201113f8a#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-e201113f8a#tool=search" title="搜索推荐单" aria-label="搜索推荐单"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.25" cy="10.25" r="7.15"/><path d="m15.55 15.55 5.45 5.5"/></svg></a>
+      <a class="journal-tool" href="reviews.html?v=nav8-e201113f8a#tool=following" title="我的关注" aria-label="我的关注"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.29 3.36q.71-1.41 1.42 0l2.49 5.02 5.56.82q1.56.22.44 1.3l-4.04 3.94.96 5.55q.26 1.55-1.13.82L12 18.18 7 20.8q-1.38.73-1.12-.82l.96-5.55-4.04-3.94q-1.12-1.08.44-1.3l5.56-.82Z"/></svg></a>
       <button id="noticeButton" type="button" aria-haspopup="dialog" aria-controls="noticePanel" aria-label="网站公告" title="网站公告">
         <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.1" y="4.8" width="19.8" height="14.5" rx="2.9"/><path d="M3.2 6.1 11 12a1.6 1.6 0 0 0 2 0l7.8-5.9"/></svg>
         <span id="noticeBadge" aria-hidden="true" hidden></span>
@@ -849,6 +870,70 @@ html.reading-home{overflow:hidden}
     </div>
   </div>
 </header>
+<dialog id="siteDrawer" aria-labelledby="drawerTitle">
+  <div class="drawer-head"><strong id="drawerTitle">菡洁真诚日记</strong>
+    <button type="button" autofocus id="drawerClose" aria-label="关闭菜单"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+    <nav class="journal-nav" aria-label="网站板块">
+      <a class="journal-board" href="reviews.html?v=nav8-e201113f8a" >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.2h10.8v5.45c0 3.75-2.3 6.25-5.4 6.25s-5.4-2.5-5.4-6.25zM6.6 5.1H2.2c0 4.95 1.92 6.3 5.17 6.7M17.4 5.1h4.4c0 4.95-1.92 6.3-5.17 6.7M12 15v3c0 1.4-1.2 2.48-3 2.48H7.5h9H15c-1.8 0-3-1.08-3-2.48"/></svg>龙虎榜
+      </a>
+      <a class="journal-scan" href="scan.html?v=nav8-e201113f8a" aria-current="page">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="2.9" width="17.2" height="18.2" rx="2.8"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>资讯 VIP
+      </a>
+      <button id="drawerRules" type="button" aria-expanded="false" aria-controls="drawerHelp"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2m2 5h7m-7 4h5"/></svg>排名规则</button>
+      <button id="drawerInstall" type="button" hidden><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10H4v11h16V10h-2M12 15V3m-4 4 4-4 4 4"/></svg>添加到手机桌面</button>
+    </nav>
+  <section id="drawerHelp" hidden aria-label="排名规则"></section>
+</dialog>
+<script>
+(()=>{
+  const get=id=>document.getElementById(id), drawer=get('siteDrawer'), open=get('drawerOpen');
+  const rules=get('drawerRules'), help=get('drawerHelp');
+  function showHelp(on){
+    help.hidden=!on;
+    rules.setAttribute('aria-expanded',String(on));
+    if(on){
+      help.replaceChildren(...Array.from(get('help').querySelectorAll('p'),p=>p.cloneNode(true)));
+      rules.scrollIntoView({block:'nearest'});
+    }
+  }
+  function close(){
+    open.setAttribute('aria-expanded','false');
+    document.documentElement.classList.remove('drawer-open');
+    showHelp(false);
+  }
+  function hide(){
+    if(drawer.close)drawer.close();
+    else{drawer.removeAttribute('open');close();open.focus()}
+  }
+  open.onclick=()=>{
+    get('drawerInstall').hidden=get('homeOpen').hidden;
+    open.setAttribute('aria-expanded','true');
+    document.documentElement.classList.add('drawer-open');
+    if(drawer.showModal)drawer.showModal();
+    else{drawer.setAttribute('open','');get('drawerClose').focus()}
+    drawer.scrollTop=0;
+  };
+  get('drawerClose').onclick=hide;
+  drawer.onclose=close;
+  drawer.onclick=e=>{
+    if(e.target.closest('a') || (e.target===drawer && e.clientX>drawer.getBoundingClientRect().right))hide();
+  };
+  window.addEventListener('pagehide',()=>{if(drawer.open)hide()});
+  rules.onclick=()=>{
+    if(get('help'))showHelp(help.hidden);
+    else location.assign(drawer.querySelector('.journal-board').href+'#rules');
+  };
+  get('drawerInstall').onclick=()=>{hide();get('homeOpen').click()};
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(location.hash==='#rules' && get('help')){
+      history.replaceState(history.state,'',location.pathname+location.search);
+      open.click();showHelp(true);
+    }
+  },{once:true});
+})();
+</script>
 <dialog id="noticePanel" aria-labelledby="noticeTitle" aria-modal="true">
   <div class="notice-heading">
     <h2 id="noticeTitle">网站公告</h2>
@@ -1288,9 +1373,9 @@ html.reading-home{overflow:hidden}
   </section>
   <div id="quietDay" hidden>
     <button type="button" id="readPrevious">查看昨日赛事</button>
-    <a href="reviews.html?v=nav7-e201113f8a#sport=篮球" id="visitBasketball">查看篮球榜</a>
+    <a href="reviews.html?v=nav8-e201113f8a#sport=篮球" id="visitBasketball">查看篮球榜</a>
   </div>
-  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav7-e201113f8a">查看龙虎榜 <i class="arrow"></i></a></div>
+  <div id="pendingHelp" hidden><p id="pendingText"></p><a href="reviews.html?v=nav8-e201113f8a">查看龙虎榜 <i class="arrow"></i></a></div>
 </main>
 <main id="published" class="vip" hidden>
   <h1 class="sr">资讯 VIP</h1>
