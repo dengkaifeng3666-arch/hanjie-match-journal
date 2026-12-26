@@ -31,14 +31,14 @@ nav>*:active{filter:brightness(.92)}
 <header>
  <a id="back" href="./scan.html?v=nav4">
   <svg viewBox="0 0 20 20" width="19" height="19" fill="none" aria-hidden="true"><path d="m13 3-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span>资讯 VIP</span>
+  <span>冷门挑战</span>
  </a>
  <h1>分享网站</h1>
 </header>
 <p id="wechat" hidden>请复制下方链接，粘贴到手机浏览器中打开。</p>
-<img id="card" src="./share.png?v=39b8f041" width="1080" height="1350" alt="菡洁真诚日记 · 龙虎榜与资讯 VIP 二维码。请用浏览器打开。">
+<img id="card" src="./share.png?v=26984836" width="1080" height="1350" alt="菡洁真诚日记 · 龙虎榜与HJ ai 冷门挑战 二维码。请用浏览器打开。">
 <nav aria-label="分享方式">
- <a id="save" download="菡洁真诚日记-二维码.png" href="./share.png?v=39b8f041">
+ <a id="save" download="菡洁真诚日记-二维码.png" href="./share.png?v=26984836">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
   保存图片
  </a>
@@ -55,7 +55,7 @@ nav>*:active{filter:brightness(.92)}
 const back=document.querySelector('#back'),link=document.querySelector('input'),statusLine=document.querySelector('#status');
 const fromBoard=new URLSearchParams(location.search).get('from')==='board';
 if(fromBoard){back.href='./reviews.html?v=nav4';back.querySelector('span').textContent='龙虎榜'}
-back.setAttribute('aria-label','返回'+back.querySelector('span').textContent);
+back.setAttribute('aria-label',fromBoard?'返回龙虎榜':'返回 HJ ai 冷门挑战');
 const card=document.querySelector('#card'),hint=document.querySelector('#hint');
 if(/MicroMessenger/i.test(navigator.userAgent))document.querySelector('#wechat').hidden=false;
 function unavailable(){
