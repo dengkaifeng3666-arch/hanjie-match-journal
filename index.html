@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="board-version" content="2026-12-25.1798255208761.8aed9e9ae51332ae">
+<meta name="board-version" content="2026-12-25.1798255686790.3d4a5c9fc565a1fd">
 <meta name="board-counts" content="1,29">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -1678,9 +1678,9 @@ html.reading-home{overflow:hidden}
       <p>两个榜单都按已结算的历史成绩比较，入榜标准相同，名次在各自范围内计算。</p>
       <p><b>未分类</b>　单独展示能确认的信息和可读成绩，不参与排名。切到已更新后，这里只保留对应日期有原表的产品。</p>
       <p><b>分类名次</b>　选择足球或篮球后，可按档位、专区和玩法筛选。同一款可归入多个玩法，名次按当前范围计算，成绩仍按整单统计。单关和比分跨档展示。</p>
-      <p><b>综合实力</b>　最近连续记录与最佳段各占一半，比较同赔率档其他产品的命中率，短样本权重较低。近期或参照不足 7 期不排名。</p>
-      <p><b>近期命中</b>　以最新一期为终点，在 7 至 20 期中取命中率最高的一段。同率取较长段，排名同率再看连红。</p>
       <p><b>连红</b>　连续记录至少 10 期且最后一期命中，按连红期数排名。策略单只排连红。</p>
+      <p><b>近期命中</b>　以最新一期为终点，在 7 至 20 期中取命中率最高的一段。同率取较长段，排名同率再看连红。</p>
+      <p><b>综合实力</b>　最近连续记录与最佳段各占一半，比较同赔率档其他产品的命中率，短样本权重较低。近期或参照不足 7 期不排名。</p>
       <p><b>上期名次</b>　未换表的产品保留上期位置，不补记输赢。</p>
       <p><b>成绩怎么算</b>　看同款新表里昨天那一行。标红记中，标黑记未中。没标先留空，后续补标再计入。休息不计入命中率。连黑数字旁的 ⁺ 表示记录有缺口，实际连黑可能更多。</p>
       <p class="risk-note"><b>风险说明</b>　历史成绩仅供参考，近期连红不代表下期仍会命中。请理性购彩，量力而行。</p>
@@ -2715,7 +2715,8 @@ const reports = JSON.parse(byId('history-data').textContent);
 const board = byId('board');
 const profile = byId('profile');
 const content = byId('content');
-const titles = {strength:'综合实力榜', density:'近期命中榜', streak:'连红'};
+const titles = {streak:'连红', density:'近期命中榜', strength:'综合实力榜'};
+const rankModes = Object.keys(titles);
 const initialTitle = document.title;
 let unlocked = null, activeProfile = null, activeRank = null;
 let todayOpen=false, todayKind='all', todayQuery='';
@@ -2785,7 +2786,7 @@ function preferUpdates(){
     category='全部';selectedPlay='';moreFilters=false;
   }
 }
-let sport=defaultSport(), category='全部', mode='strength';
+let sport=defaultSport(), category='全部', mode=rankModes[0];
 let uploadedOnly=false;
 let selectedPlay='', moreFilters=false;
 let report, listing=[];
@@ -3088,7 +3089,9 @@ function configureFilters() {
     if(event.detail===0)byId('moreFilters')?.focus({preventScroll:true});
   };
   const modes = category==='策略单'?['streak']:
-    (report.has_sequence?Object.keys(titles):['strength']);
+    (report.has_sequence?rankModes:['strength']);
+  // Bookmarks from the retired long-term view still point to the strength ranking.
+  if (mode==='long') mode='strength';
   if (!modes.includes(mode)) mode=modes[0];
   choices('mode',modes,mode);
 }
@@ -3650,7 +3653,7 @@ function showProfile(item) {
   byId('back').onclick=()=>{
     if(history.state?.detail)history.back();
     else{
-      history.replaceState({filters:{sport,category:'全部',selectedPlay:'',mode:'strength',uploadedOnly:false},lastScroll:0},'',location.pathname+location.search);
+      history.replaceState({filters:{sport,category:'全部',selectedPlay:'',mode,uploadedOnly:false},lastScroll:0},'',location.pathname+location.search);
       route();
     }
   };
@@ -3698,7 +3701,7 @@ function route() {
     uploadedOnly=query.get('scope')==='uploaded' && (!row || listedSheet(row));
     // Links from the retired global view used the product sport and a separate scope.
     sport=row?.sport || (['足球','篮球'].includes(scope)?scope:defaultSport());
-    mode=query.get('mode');
+    mode=query.get('mode') || (query.get('from')==='wall'?'strength':rankModes[0]);
     ({category,selectedPlay}=legacySelection(query.get('category'),query.getAll('play')));
     if(uploadedOnly&&!row&&!scope)preferUpdates();
   } else if (history.state?.filters && (!history.state.businessDate||history.state.businessDate===beijingToday())) {
