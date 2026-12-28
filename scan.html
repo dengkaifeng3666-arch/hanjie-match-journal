@@ -507,12 +507,7 @@ html:has(.game-window[open]),body:has(.game-window[open]){overflow:hidden;oversc
 .pick-meta{flex-wrap:wrap}
 .pick-meta .cold-chip{background:#6344bd;color:white;border-radius:6px;font-style:normal;font-size:12px;line-height:1.6;padding:0 6px;font-weight:630}
 .vip-read .cold-note{background:linear-gradient(115deg,#f1edff,#faf8ff);border:1px solid #d9cefb;border-left:3px solid #704acf;border-radius:14px;padding:0 14px}
-.vip-read .cold-note summary{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:52px;color:#385573;font-size:16px;cursor:pointer;list-style:none;font-weight:600;scroll-margin-top:calc(var(--journal-height) + 66px)}
-.vip-read .cold-note summary::-webkit-details-marker{display:none}
-.cold-note[open] summary i.arrow{transform:rotate(-45deg);margin-top:4px}
-.cold-note[open]>div{padding:1px 0 12px;border-top:1px solid #ded6f6}
-.cold-note[open]>div:empty{display:none}
-@media(max-width:360px){#pickerFilters button{font-size:14px}.vip-read .cold-note summary{font-size:14px}#quietDay :is(a,button){padding-inline:12px;font-size:14px}}
+@media(max-width:360px){#pickerFilters button{font-size:14px}#quietDay :is(a,button){padding-inline:12px;font-size:14px}}
 
 #morning.no-games .day-cover{position:relative;top:auto;display:grid;place-content:center;text-align:center}
 #morning.no-games h1{font-size:clamp(21px,5.8vw,29px);letter-spacing:-.03em}
@@ -602,8 +597,6 @@ html:has(#historyPicker[open]){overflow:hidden;overscroll-behavior:none}
 .cold-flag{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;background:linear-gradient(115deg,#5131a4,#7743d2);color:#fff;font-size:14px;line-height:1.4;font-weight:660;letter-spacing:.02em;white-space:nowrap}
 #position .cold-flag{font-size:12px;line-height:17px;padding:3px 7px;border-radius:7px;gap:3px}
 #position .cold-flag svg{width:14px;height:14px}
-.vip-read .cold-note summary{color:#6035ab}
-.vip-read .cold-note[open] summary{min-height:50px}
 .vip-read .cold-note .block h3{color:#53358f;font-size:16px}
 .vip-read .cold-note .block p,.vip-read .step-up p{font-size:15px;line-height:1.65}
 .vip-read .cold-note .block p{margin:6px 0}
@@ -664,8 +657,6 @@ html:has(#historyPicker[open]){overflow:hidden;overscroll-behavior:none}
 .sample-pane th small{font-size:12px}
 .sample-pane tbody tr:last-child>*{border:0}
 #openReading{border-radius:14px;background:linear-gradient(110deg,#125dce,#4659d8);box-shadow:0 4px 12px #284cc51a;font-weight:590}
-.vip-read .evidence #source:has(#more){justify-content:center}
-.vip-read #more{font-weight:600;color:#3654ba;border-radius:13px;background:#f0f4ff;gap:9px;padding:0 16px}
 @media(max-width:355px){
  .vip-read .block h3.ai-title,.vip-read .data-head h2{font-size:16px;gap:6px}
  .ai-title .reader-wordmark{width:47px}.ai-title .signal-art{height:25px}
@@ -750,7 +741,6 @@ body{background:radial-gradient(ellipse 650px 310px at 50% 45px,#fff 0%,transpar
 .cold-flag,.pick-meta .cold-chip{background:linear-gradient(115deg,#606de2,#835bde);box-shadow:inset 0 1px 0 #ffffff36;font-weight:590}
 .vip-read .step-up{background:linear-gradient(125deg,#fff7ea,#fffcf6);border:1px solid #f5dfbd;box-shadow:inset 2px 0 #efa339}
 #openReading{background:linear-gradient(107deg,#087ebd,#3076e9 56%,#6862df);font-size:15px;border-radius:14px;font-weight:560;box-shadow:0 4px 13px #3a95ee29,inset 0 1px #ffffff2e}
-.vip-read #more{color:#2065a7;background:#eef7ff;font-weight:550}
 #picker,#historyPicker{border-radius:24px;background:linear-gradient(134deg,#f7fcfffa,#ffffffed 55%,#f3f5ffed);border:1px solid #fff;box-shadow:0 16px 60px -10px #1b477c47,inset 0 2px 0 #fff}
 #picker::backdrop,#historyPicker::backdrop{background:#1c354e36;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #picker .game-window-head,.date-head{min-height:54px}
@@ -816,6 +806,87 @@ body{background:radial-gradient(ellipse 650px 310px at 50% 45px,#fff 0%,transpar
  .glint>g{transform-origin:50% 50%;animation:align-orbit .31s ease-out both}
  @keyframes align-orbit{from{transform:rotate(-14deg) scale(.93);opacity:.44}to{transform:none;opacity:1}}
 }
+
+/* One reading surface. Only the three match controls travel with the text. */
+.hj-intro{font-size:clamp(12px,3.26vw,14px);line-height:1.5;margin-block:7px 0;letter-spacing:0}
+.hj-intro+.vip-tools{min-height:46px}
+#published .fixture-top{
+ position:sticky;top:var(--journal-height);z-index:6;margin:0;padding:0 8px;
+ background:linear-gradient(110deg,#fbfeffef,#f7faffef);
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ border:1px solid #dfeaf5;border-bottom:0;border-radius:17px 17px 0 0;
+ box-shadow:0 3px 8px #205d9d07,inset 0 -1px #d6e6f6
+}
+#published .fixture-top #pick{margin-inline:auto}
+#published .fixture-top button{min-height:44px}
+#published .fixture-top:not([hidden])+.vip-panel{border-top:0;border-radius:0 0 18px 18px}
+#published .vip-score{padding-block:6px}
+#published #position{min-height:19px;line-height:1.45}
+#position .cold-flag{padding-block:1px}
+#hero .team-pair{margin-block:3px 7px;min-height:51px;gap:7px}
+#hero .team-pair small{margin-bottom:1px}
+#hero .team-pair strong{font-size:clamp(17px,4.9vw,23px);line-height:1.26}
+#hero .team-pair.wide strong{font-size:clamp(15px,4.25vw,21px)}
+#hero .team-pair .versus{min-width:clamp(36px,10vw,46px);min-height:clamp(36px,10vw,46px);margin:0;font-size:13px}
+#hero .team-pair .versus.final{font-size:clamp(17px,4.8vw,22px)}
+#hero .team-pair .versus:after{inset:-5px}
+#hero .quote-row{padding:4px 0 3px;border-radius:10px 10px 0 0}
+#hero .quote-row b{font-size:clamp(15px,4vw,18px);font-weight:590}
+#hero .quote-bar{margin-bottom:3px;height:2px}
+#hero .quote-note{line-height:1.4}
+#gameState{margin-top:3px}
+#published .vip-read{padding-top:13px}
+#gate{margin:0 0 16px}
+#signals{margin:0 0 16px;display:grid;gap:6px}
+#signals .call{
+ --accent:#0c6b9f;--tint:#ecf9ff;--edge:#cceaf9;
+ background:linear-gradient(104deg,var(--tint),#fbfdff 110%);border:1px solid var(--edge);
+ padding:8px 12px;border-radius:12px;box-shadow:none
+}
+#signals .upset-call{--accent:#6640c8;--tint:#f0ebff;--edge:#ddd3fc}
+#signals .amber{--accent:#975409;--tint:#fff5e4;--edge:#f5e5c4}
+#signals .call>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;line-height:1.38;color:var(--accent)}
+#signals .call span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:13px;font-weight:570;letter-spacing:0}
+#signals .call strong,#signals .call b{font-size:clamp(16px,4.4vw,19px);font-weight:635;letter-spacing:-.015em}
+#signals .call strong{color:#1b3852;text-wrap:pretty;overflow-wrap:anywhere}
+#signals .upset-call strong{color:#4c2c9f}
+#signals .result-tick{width:1.1em;height:1.1em;vertical-align:-.16em;color:#e32942}
+#signals .call small{margin:2px 0 0;font-size:12px;color:#50657a;line-height:1.48;overflow-wrap:anywhere}
+#signals .call .second-quote{color:#674e97}
+#published .page{gap:15px}
+#published .cold-note,#published .step-up{padding:12px 14px}
+#published .cold-note>h3{display:flex}
+#published .cold-note .block{margin:9px 0 0}
+#published .cold-note .block p{margin-bottom:0}
+#published .step-up .block h3{color:#8c5514}
+#published .step-up .block h3:before{background:#ec9d36}
+#published #deeper{padding-top:16px;margin-top:16px}
+#published .evidence #source:has(#backTop){align-items:center;justify-content:center;gap:4px 12px;flex-wrap:wrap}
+#published #source .other-view{display:flex;gap:6px;margin:0;background:none;border:none;width:auto}
+#backTop{color:#1964a1;gap:9px}
+#backTop .arrow{margin-top:5px}
+#choices .pick-meta{column-gap:6px;row-gap:3px}
+.pick-outcome{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;color:#a52442;font-size:12px;font-weight:530}
+.pick-outcome .result-tick{width:14px;height:14px;margin:0}
+@media(max-width:365px){
+ #published .fixture-top{padding-inline:2px}
+ #published .fixture-top button{padding-inline:7px}
+ #signals .call{padding:7px 9px}
+ #signals .call>div{gap:6px}
+ #signals .call span{font-size:12px;gap:2px}
+ #signals .call span svg{width:14px}
+ #signals .call small{font-size:11.5px}
+ #choices .pick-meta{column-gap:4px}
+}
+@media(min-width:650px){
+ #published .fixture-top{padding-inline:21px}
+ #published .vip-score{padding:9px 32px}
+ #hero .team-pair{min-height:63px;margin-inline:0}
+ #signals .call{padding:10px 16px}
+ #signals .call>div{gap:18px}
+ #signals .call small{font-size:13px}
+}
+
 
 :root { --journal-height: 56px }
 .journal-masthead {
@@ -1749,7 +1820,7 @@ html.reading-home{overflow:hidden}
 </script>
 
 <h1 class="sr">HJ ai</h1>
-<p class="hj-intro"><span>逐场对比两队近况、攻防和阵容变化，</span><span>为你筛出<strong>有价值的数据</strong>，赛果仅作参考。</span></p>
+<p class="hj-intro">从近况、攻防与阵容中提炼<strong>关键数据</strong>，赛果仅供参考。</p>
 <div class="vip-tools">
   <div class="kind" role="group" aria-label="内容">
     <button type="button" data-filter="all" aria-pressed="true"><span>全部赛事</span><small class="sr" id="total"></small></button>
@@ -1791,6 +1862,13 @@ html.reading-home{overflow:hidden}
 </main>
 <main id="published" class="vip" hidden>
   <div hidden><span id="dayLabel"></span><div id="matches"></div></div>
+  <nav id="matchNav" class="quick fixture-top" aria-label="切换场次">
+    <button type="button" id="prevGame"><i aria-hidden="true"></i>上一场</button>
+    <button type="button" id="pick" class="pick-more" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false">
+      <svg viewBox="0 0 18 18" width="16" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M2 4h1m4 0h9M2 9h1m4 0h9M2 14h1m4 0h9"/></svg><span id="pickLabel">选场</span><span id="gameIndex"></span>
+    </button>
+    <button type="button" id="nextGame">下一场<i aria-hidden="true"></i></button>
+  </nav>
   <article class="study vip-panel" aria-label="单场调查">
     <div class="vip-score">
       <svg aria-hidden="true" focusable="false" class="arena" viewBox="0 0 520 220" preserveAspectRatio="none" fill="none">
@@ -1812,19 +1890,12 @@ html.reading-home{overflow:hidden}
         </g>
         <path d="M0 89C76 143 154 151 260 152S451 140 520 89" stroke="white" stroke-width="2.5" opacity=".76"/>
       </svg>
-      <nav id="matchNav" class="quick fixture-top" aria-label="切换场次">
-        <button type="button" id="prevGame"><i aria-hidden="true"></i>上一场</button>
-        <button type="button" id="pick" class="pick-more" aria-haspopup="dialog" aria-controls="picker" aria-expanded="false">
-          <svg viewBox="0 0 18 18" width="16" height="16" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M2 4h1m4 0h9M2 9h1m4 0h9M2 14h1m4 0h9"/></svg>选场<span id="gameIndex"></span>
-        </button>
-        <button type="button" id="nextGame">下一场<i aria-hidden="true"></i></button>
-      </nav>
       <div id="position" class="mini-info"></div>
       <section aria-live="polite" aria-atomic="true" aria-label="对阵与赛前报价" id="hero"></section>
     </div>
     <div class="vip-read">
-        <div id="copy" aria-live="polite"></div>
         <div id="gate" hidden></div>
+        <div id="copy" aria-live="polite"></div>
         <div class="evidence">
           <span id="source"></span>
         </div>
@@ -2096,10 +2167,9 @@ const isCold=g=>entry(g)?.upset || entry(g)?.draw;
 // Older issues also listed draws under this filter. Only a confirmed upset leads the day.
 let preferAfterLogin='';
 const headline=()=>day()?.games.find(g=>entry(g)?.upset);
-function orderedGames(){
- const all=day().games, lead=headline();
- return !lead||lead===all[0]?all:[lead,...all.filter(g=>g!==lead)];
-}
+// Selecting a headline must not reorder the schedule or the picker.
+function orderedGames(){return day().games}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 const current=()=>games[index];
 const coldGate=()=>filter==='cold'&&!unlocked?.[activeDay];
 const positionByList=new Map();
@@ -2132,26 +2202,37 @@ function readRoute(){
  if(!day())return;
  const params=new URLSearchParams(location.hash.slice(1));
  const previous=params.has('date')&&params.get('date')!==activeDay;
- const explicit=!previous&&params.get('match');
+ const explicit=!previous&&day().games.find(g=>g.num===params.get('match'))?.num;
  savedGame=explicit||headline()?.num||firstUpcoming();
  filter=!previous&&params.get('view')==='cold'?'cold':'all';
+ const back=history.state?.reader;
  setGames(savedGame);
+ restoreReading(back);
  // A link to a specific match, or any deliberate navigation, takes precedence.
  if(!explicit&&filter==='all'&&!unlocked?.[activeDay]&&day().coldCount)preferAfterLogin=activeDay;
 }
-function renderUrl(){
+function restoreReading(back){
+ if(back?.hash!==location.hash||!Number.isFinite(back.y))return false;
+ window.scrollTo(0,Math.max(0,back.y));
+ return true;
+}
+function renderUrl(push=false){
  const url=new URL(location.href);
  const params=new URLSearchParams({date:activeDay});
  if(!coldGate())params.set('match',current().num);
  else if(savedGame)params.set('match',savedGame);
  if(filter==='cold')params.set('view','cold');
  url.hash=params;
- if(location.href!==url.href)history.replaceState(null,'',url);
+ if(location.href===url.href)return;
+ if(push)visitIssue(url);
+ else history.replaceState(null,'',url);
 }
-function setGames(num){
+function setGames(num,push=false){
  const all=orderedGames();
  if(!day().coldCount)filter='all';
- games=filter==='cold'&&!coldGate() ? all.filter(isCold).sort((a,b)=>Number(!!entry(b).upset)-Number(!!entry(a).upset)) : all;
+ games=filter==='cold'&&!coldGate() ? all.filter(isCold) : all;
+ if(!games.length){filter='all';games=all}
+ if(!games.some(g=>g.num===num))num=headline()?.num||firstUpcoming();
  el('dayLabel').textContent=day().label+' · '+(filter==='cold'?'冷门感知':'赛程');
  const coldButton=document.querySelector('[data-filter="cold"]');
  coldButton.hidden=false;
@@ -2162,7 +2243,7 @@ function setGames(num){
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===filter));
  el('issueFooter').textContent=activeDay+' 赛前档案 · 北京时间';
  el('matches').innerHTML=coldGate()?coldIndex():fixtureRows();
- move(Math.max(0,games.findIndex(g=>g.num===num)));
+ move(Math.max(0,games.findIndex(g=>g.num===num)),push);
 }
 // Keep the scoreboard as the only swipe target. Scrolling, zoom and the
 // browser's back gesture take precedence over changing a fixture.
@@ -2187,7 +2268,7 @@ function canStep(){
 }
 function stepMatch(delta){
  if(!canStep()||index+delta<0||index+delta>=games.length)return false;
- move(index+delta);
+ move(index+delta,true);
  topView();
  return true;
 }
@@ -2246,12 +2327,12 @@ function revealFixture(locked){
 }
 
 
-function move(next){
+function move(next,push=false){
  if (next<0 || next>=games.length) return;
  preferAfterLogin='';
  index=next;
  if(filter==='all')savedGame=current().num;
- renderUrl();
+ renderUrl(push);
  const locked=coldGate(),g=current();
  const nav=document.querySelector('.quick');
  nav.hidden=locked&&!fullPicker() || !locked && games.length<2 && (!fullPicker()||day().games.length<2);
@@ -2261,7 +2342,8 @@ function move(next){
    el(id).hidden=!browse;
    el(id).disabled=atEnd||!browse;
  }
- el('gameIndex').textContent=browse?(index+1)+'/'+games.length:'';
+ el('pickLabel').textContent=browse?'选场':'全部场次';
+ el('gameIndex').textContent=browse?(index+1)+'/'+games.length:String(day().games.length);
  el('pick').setAttribute('aria-label',browse?'选场，第 '+(index+1)+' 场，共 '+games.length+' 场':'查看全部场次');
  el('position').innerHTML=locked?'':(entry(g)?.upset?coldLabel():'')+matchMeta(g);
  el('hero').innerHTML=locked?coldCover():scoreboard(g);
@@ -2316,7 +2398,7 @@ function fixtureRows(rows=games,shown=false){
  const active=coldGate()?null:current()?.num;
  return rows.map((g,i)=>`<button type="button" data-game="${i}" aria-pressed="${active===g.num}" class="choice-game${elapsed(g)?' past':''}">
    <span class="pick-sides${wideNames(g)}"><strong>${escapeText(g.home)}</strong>${centerScore(g)}<strong>${escapeText(g.away)}</strong></span>
-   <span class="pick-meta">${matchMeta(g)}${shown&&fullPicker()&&entry(g)?.upset?'<em class="cold-chip">冷门感知</em>':''}</span></button>`).join('');
+   <span class="pick-meta">${matchMeta(g)}${shown&&fullPicker()&&entry(g)?.upset?'<em class="cold-chip">冷门感知</em>':''}${shown?pickerOutcome(g):''}</span></button>`).join('');
 }
 function fadeOverflow(){
  const list=el('choices');
@@ -2367,7 +2449,8 @@ function pickGame(){
  el('pick').setAttribute('aria-expanded','true');
  if(picker.showModal)picker.showModal();
  else picker.setAttribute('open','');
- drawPicker('all');
+ // If the only cold fixture is already on screen, the next choice is in All.
+ drawPicker(filter==='cold'&&!coldGate()&&games.length>1?'cold':'all');
 }
 function switchPicker(next){
  if(!picker.open||!fullPicker()||next===pickFilter||!['cold','all'].includes(next))return;
@@ -2385,10 +2468,12 @@ function selectGameAt(i){
  const match=pickRows[i], next=pickFilter;
  if(!match)return;
  closePicker();
+ preferAfterLogin='';
+ if(match===current()&&filter===next)return;
  if(fullPicker()){
    filter=next;
-   setGames(match.num);
- }else move(games.indexOf(match));
+   setGames(match.num,true);
+ }else move(games.indexOf(match),true);
  topView();
 }
 function closePicker(){
@@ -2489,39 +2574,78 @@ function drawCondition(d,g){
 function coldName(p){
  return p.upset?p.upset.favorite+'不胜':drawInfo(p.draw);
 }
-// Only mark the displayed selection. The sealed side of the article holds
-// each separate judgement, never an inferred result for the whole match.
-function tickFor(kind){
- const g=current();
- if(!kind||!finalScore(g)||changedScores.has(g)||entry(g)?.ticks?.[kind]!==true)return '';
+// Read the exact per-direction annotations recorded on this edition.
+// Both the compact reading and the picker use the same set of decisions.
+function marked(g,p,kind){
+ return !!(kind && finalScore(g) && !changedScores.has(g) && p?.ticks?.[kind]===true);
+}
+function resultTick(){
  return '<svg class="result-tick" viewBox="0 0 20 20" role="img" aria-label="与赛果一致"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="m5.5 10 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
-function callout(tag,name,price,info,tone,kind){
- return `<div class="call ${tone}"><div><span>${escapeText(tag)}</span><strong>${escapeText(name)}${tickFor(kind)}</strong><b>${escapeText(price)}</b></div>
-  <small>${escapeText(info)}</small></div>`;
-}
-function decision(g,p,cold){
- if(!cold){
-   const info=p.quoteName.replace('普通胜平负 · ','').replace(' ＋ ','＋');
-   if(!p.price && p.quoteName.includes('普通胜平负未开售')){
-     return callout('仅作判断','普通'+labels[p.main],'','普通胜平负未开售，与上方让球玩法不同','research','main');
+function directions(g,p){
+ if(!p||p.observe)return [];
+ const u=p.upset, d=p.draw, x=p.extra;
+ const who={H:g.home+'胜',A:g.away+'胜',HD:g.home+'不败',DA:g.away+'不败',D:'双方打平'};
+ const paired=!day().reader&&pairedArchive(g,p);
+ const rows=[];
+ function add(kind,tag,title,price,info,code){
+   const hit=marked(g,p,kind);
+   const same=code && rows.find(line=>line.code===code && line.hit===hit);
+   const quote={price:String(price??''), info:info||'',tag};
+   if(same){
+     same.kinds.push(kind);
+     same.tag=kind==='upset'?'基础 · 冷门':'基础 · 平局';
+     if(same.quotes[0].info!==quote.info || Number(same.quotes[0].price)!==Number(quote.price))same.quotes.push(quote);
+   }else{
+     rows.push({kinds:[kind],tag,title,quotes:[quote],code,hit});
    }
-   return callout('赛前判断',labels[p.main],p.price,info+(+p.price>0&&+p.price<1?' · 仅作判断':''),'','main');
  }
- const u=p.upset,d=p.draw;
- return callout(u?'冷门方向':'赛前判断',coldName(p),odds(u?.price??d.odds),u?u.quoteName:drawCondition(d,g)+' · '+d.sale,u?'upset-call':'',u?'upset':'draw');
+ if(paired){
+   add('upset','冷门方向','让胜',odds(u.price),g.home+' +1 · 让球胜平负 · '+d.sale);
+   add('main','进取方向',who[p.main],p.price,'原主判断 · 胜平负 · 平 · '+d.sale);
+   return rows;
+ }
+ const early=day().historic&&p.publishedBrief;
+ const old=!day().reader;
+ const noQuote=!p.price&&p.quoteName?.includes('普通胜平负未开售');
+ const title=early?p.publishedBrief:old?(noQuote?'普通':'')+labels[p.main]:who[p.main];
+ const mainPlay=noQuote?'普通胜平负未开售，仅作赛前判断':(p.quoteName||'')+(old&&+p.price>0&&+p.price<1?' · 仅作判断':'');
+ add('main',noQuote?'仅作判断':(early||old?'赛前判断':'基础方向'),title,p.price,mainPlay,p.main);
+ if(u)add('upset','冷门方向',coldName(p),u.price==null?p.price:odds(u.price),u.quoteName||mainPlay,u.code);
+ if(d)add('draw','平局方向',drawInfo(d),odds(d.odds),drawCondition(d,g)+' · '+d.sale,d.line==null?'D':null);
+ if(x)add('extra','进取方向',x.title,odds(x.price),x.play+' · '+x.sale);
+ return rows;
 }
-function related(g,p,cold){
- if(!isCold(g))return '';
- if(!cold)return '<button class="other-view'+(p.upset?' upset-link':'')+'" data-view="cold">'+(p.upset?coldLabel():'<span>'+escapeText(drawInfo(p.draw))+'</span>')+'<b>查看依据与风险</b><i class="arrow"></i></button>';
- let text='查看主判断';
- if(p.upset){
-   const common=[...p.main].filter(code=>p.upset.code.includes(code));
-   if(!common.length)text='两项方向相反，没有重合';
-   else if(p.main===p.upset.code)text='与主判断一致';
-   else text='仅'+common.map(code=>labels[code]).join('、')+'重合';
- }
- return `<button class="other-view main-view" data-view="all"><span>主判断 · ${labels[p.main]}</span><b>${text}</b><i class="arrow"></i></button>`;
+function signalList(g,p){
+ const rows=directions(g,p);
+ if(!rows.length)return '';
+ const icons={base:'M3 10h4l3-6 3 12 3-6h2',cold:'M3 6l7 8 7-8M6 3l4 5 4-5',step:'M4 15 15 4M6 4h9v9'};
+ const html=rows.map(r=>{
+   const cold=r.kinds.includes('upset'), step=r.tag==='进取方向';
+   const style=cold?'upset-call':step?'amber':'base-call';
+   const symbol=icons[cold?'cold':step?'step':'base'];
+   const [q,second]=r.quotes;
+   const extra=second?'<small class="second-quote">'+escapeText(second.tag+' · '+second.info+' · '+second.price)+'</small>':'';
+   return '<div class="call '+style+'" data-kinds="'+r.kinds.join(' ')+'"><div>'+
+     '<span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbol+'"/></svg>'+escapeText(r.tag)+'</span>'+
+     '<strong>'+escapeText(r.title)+(r.hit?resultTick():'')+'</strong><b>'+escapeText(q.price)+'</b></div>'+
+     (q.info?'<small>'+escapeText(q.info)+'</small>':'')+extra+'</div>';
+ }).join('');
+ return '<section id="signals" aria-label="本场赛前判断">'+html+'</section>';
+}
+function pickerOutcome(g){
+ const p=entry(g);
+ if(!p||!finalScore(g)||changedScores.has(g))return '';
+ const hits=directions(g,p).filter(x=>x.hit).map(x=>{
+   const short=x.kinds.length>1?'基础':x.kinds.includes('upset')?'冷门':x.tag==='进取方向'?'进取':x.kinds.includes('draw')?'平局':'基础';
+   return '<span class="pick-outcome">'+escapeText(short)+resultTick()+'</span>';
+ }).join('');
+ return hits;
+}
+
+
+function backToAll(){
+ return '<button type="button" class="other-view" data-view="all"><span>返回全部赛事</span><i class="arrow"></i></button>';
 }
 function fullDetails(g,p,cold){
  const parts=[];
@@ -2529,7 +2653,7 @@ function fullDetails(g,p,cold){
    const coldEvidence=p.upset||p.draw;
    parts.push(block('成立条件',coldEvidence.why||p.supportMore),block('不利因素',coldEvidence.risk||p.riskMore,'warning'));
    if(p.upset&&p.draw)parts.push('<section class="block"><h3>同场补充说明</h3><p>'+
-     escapeText(drawInfo(p.draw))+tickFor('draw')+
+     escapeText(drawInfo(p.draw))+
      escapeText(' '+odds(p.draw.odds)+'，'+drawCondition(p.draw,g)+'，'+p.draw.sale+'。'+p.supportMore)+'</p></section>');
    if(p.upset&&p.main!==p.upset.code&&p.main!=='D')parts.push(block('主判断为何不同',p.supportMore));
  }else{
@@ -2540,7 +2664,7 @@ function fullDetails(g,p,cold){
  if(p.homePlan)parts.push(block(g.home+'的取胜条件',p.homePlan+p.homeRisk),block(g.away+'的取胜条件',p.awayPlan+p.awayRisk));
  if(!cold)parts.push(block('需要防范的变化',p.riskMore,'warning'));
  parts.push(`<p class="sub">资料核至 ${escapeText(g.checked)}　登记 ${escapeText(p.registered)}</p>`);
- return `<div id="deeper" hidden>${parts.join('')}</div>`;
+ return `<div id="deeper">${parts.join('')}</div>`;
 }
 // In this archived issue the draw was the original main selection. Display
 // both registered markets together without changing their stored tick keys.
@@ -2552,63 +2676,41 @@ function pairedArchive(g,p){
    u?.code==='HD'&&u.favorite===g.away&&u.price>1&&u.quoteName==='主+1 让球 · 胜'+odds(u.price)+' · '+d.sale&&
    !!(p.registered&&p.brief&&p.coldBrief);
 }
-function coldPanel(brief,direction,inline){
- const body=block('关键因素',brief.why)+direction+block('要留意',brief.risk,'warning');
- return inline?'<details class="cold-note" open><summary>'+coldLabel()+'<i class="arrow down"></i></summary><div>'+
-   body+'</div></details>':body;
+function coldPanel(brief){
+ return '<section class="cold-note"><h3>'+coldLabel()+'</h3>'+block('关键因素',brief.why)+block('要留意',brief.risk,'warning')+'</section>';
 }
-function stepUp(x,kind){
- return '<div class="step-up">'+callout('进取方向',x.title,odds(x.price),x.play+' · '+x.sale,'amber',kind)+
-   '<p>'+escapeText(x.why)+'</p></div>';
+function stepUp(why){
+ return '<section class="step-up">'+block('进取依据',why)+'</section>';
 }
-// Earlier articles can have a separate, later pre-match price for the same
-// outcome. The original selection and the supplementary reading stay separate.
+function articleBody(p,cold){
+ const main=block('比赛看点',p.brief.why)+block('要留意',p.brief.risk,'warning');
+ const special=p.upset&&p.coldBrief?coldPanel(p.coldBrief):'';
+ return cold?special+main:main+special;
+}
 function earlyArticle(g,p,cold){
  const u=p.upset;
- const main=block('比赛看点',p.brief.why)+callout('赛前判断',p.publishedBrief,p.price,p.quoteName,'','main')+
-   block('要留意',p.brief.risk,'warning');
- let content=cold&&u?'':main;
- if(u){
-   const choice=callout('冷门方向',coldName(p),odds(u.price),u.quoteName,'upset-call','upset');
-   content+=coldPanel(p.coldBrief,choice,!cold);
-   if(cold)content+='<button class="other-view" data-view="all"><span>回到本场</span><b>查看比赛分析</b><i class="arrow"></i></button>';
- }
+ const content=articleBody(p,cold);
  const detail=(g.stats.some(Boolean)?stats(g):'')+block('赛前补充',p.support)+
    '<p class="sub">'+(day().ordinal?'欧冠逐场简评 · 按原文场序':'逐场简评')+'　'+escapeText(p.publishedAt)+' 发出'+
    (u?'　冷门登记 '+escapeText(u.registered):'')+'</p>';
- return '<div class="page">'+content+'</div><div id="deeper" hidden>'+detail+'</div>';
+ return '<div class="page">'+content+'</div><div id="deeper">'+detail+'</div>';
 }
 function readerContent(g,p,cold,paired){
  if(day().historic&&p.publishedBrief)return earlyArticle(g,p,cold);
- const who={H:g.home+'胜',A:g.away+'胜',HD:g.home+'不败',DA:g.away+'不败',D:'双方打平'};
- const text=cold?p.coldBrief:p.brief;
  let content='';
  if(p.observe){
    content=block('本场看点',p.readerDetail||g.lead);
+ }else if(paired){
+   content=coldPanel(p.coldBrief)+stepUp(p.brief.why)+block('比赛看点',p.support);
  }else{
-   const u=p.upset;
-   if(paired){
-     const direction=callout('冷门方向','让胜',odds(u.price),g.home+' +1 · 让球胜平负 · '+p.draw.sale,'upset-call','upset');
-     content=(cold?'':block('比赛看点',p.support))+coldPanel(p.coldBrief,direction,!cold)+
-       stepUp({title:who[p.main],price:p.price,play:'原主判断 · 胜平负 · 平',sale:p.draw.sale,why:p.brief.why},'main');
-   }else{
-     const desc=cold?'冷门方向':'基础方向';
-     const play=p.price?p.quoteName:(p.quoteName.includes('普通胜平负未开售')?'普通胜平负未开售，仅作赛前判断':p.quoteName);
-     const direction=callout(desc,who[p.main],p.price,play,cold?'upset-call':p.price?'':'research',cold?'upset':'main');
-     content=block(cold?'关键因素':'比赛看点',text.why)+direction+block('要留意',text.risk,'warning');
-     if(u&&!cold&&p.coldBrief){
-       content+=coldPanel(p.coldBrief,callout('冷门方向',coldName(p),p.price,p.quoteName,'upset-call','upset'),true);
-     }
-     if(p.extra)content+=stepUp(p.extra,'extra');
-   }
-   if(u&&cold)content+='<button class="other-view" data-view="all"><span>回到本场</span><b>查看比赛分析</b><i class="arrow"></i></button>';
-
+   content=articleBody(p,cold);
+   if(p.extra)content+=stepUp(p.extra.why);
  }
  const detail=paired?block('冷门依据',p.upset.why)+block('不利因素',p.upset.risk,'warning')+
    block('关键对位',p.supportMore)+block('进取方向的风险',p.brief.risk,'warning')+block('需要防范的变化',p.riskMore,'warning'):
    p.observe?'':block('两队近况',p.readerDetail||p.support)+
    (!p.readerDetail?block('关键对位',p.supportMore):'');
- return '<div class="page">'+content+'</div><div id="deeper" hidden>'+detail+stats(g)+
+ return '<div class="page">'+content+'</div><div id="deeper">'+detail+stats(g)+
    block('赛程与阵容',p.context)+
    (!p.observe&&!p.readerDetail&&p.homePlan?block(g.home+'的机会',p.homePlan+p.homeRisk)+block(g.away+'的机会',p.awayPlan+p.awayRisk):'')+
    (p.credit?'<p class="sub">资料来源　'+escapeText(p.credit)+'</p>':'')+
@@ -2621,16 +2723,17 @@ function showReading(){
  gate.hidden=!!p;
  el('copy').className=p?'opened':'preview';
  const paired=p&&!day().reader&&pairedArchive(g,p);
- if(p&&(day().reader||paired)){
-   el('copy').innerHTML=readerContent(g,p,cold,paired);
-   gate.textContent='';
- }else if(p){
-   const brief=cold?p.coldBrief:p.brief;
-   el('copy').innerHTML=`<div class="page">${decision(g,p,cold)}
-      ${block(cold?'成立依据':'关键依据',brief.why)}
-      ${block('反证',brief.risk,'warning')}
-      ${related(g,p,cold)}
-    </div>${fullDetails(g,p,cold)}`;
+ if(p){
+   let article;
+   if(day().reader||paired){
+     article=readerContent(g,p,cold,paired);
+   }else{
+     const main=block('关键依据',p.brief.why)+block('反证',p.brief.risk,'warning');
+     const brief=p.coldBrief;
+     const special=brief&&(p.upset||p.draw)?block('成立依据',brief.why)+block('不利因素',brief.risk,'warning'):'';
+     article='<div class="page">'+(cold?special+main:main+special)+'</div>'+fullDetails(g,p,cold);
+   }
+   el('copy').innerHTML=signalList(g,p)+article;
    gate.textContent='';
  }else{
    el('copy').innerHTML=locked
@@ -2648,38 +2751,33 @@ function showReading(){
  el('source').innerHTML=p?'':locked?'':`<span>赛前资料 · ${g.checked}</span>${sourceLink}`;
  if(p){
    if(sourceLink)el('deeper').insertAdjacentHTML('beforeend',sourceLink);
-   el('source').innerHTML='<button id="more" aria-controls="deeper" aria-expanded="false">展开调查细节<i class="arrow down"></i></button>';
+   el('source').innerHTML=(cold?backToAll():'')+'<button id="backTop" type="button">回到本场顶部<i class="arrow up" aria-hidden="true"></i></button>';
  }
-}
-function toggleDetails(){
- const extra=el('deeper'),button=el('more');
- extra.hidden=!extra.hidden;
- button.setAttribute('aria-expanded',String(!extra.hidden));
- button.innerHTML=extra.hidden?'展开调查细节<i class="arrow down"></i>':'收起调查细节<i class="arrow up"></i>';
- if(extra.hidden)topView();
- else playOnce(extra,[{opacity:.55,transform:'translateY(-5px)'},{opacity:1,transform:'translateY(0)'}],215);
 }
 function topView(){if(window.scrollY>0)window.scrollTo(0,0)}
 function changeFilter(kind,match){
  if(kind===filter)return;
  closePicker();
+ const keep=match||(coldGate()?savedGame:current()?.num);
  filter=kind;
- setGames(match||(kind==='all'?savedGame:null));
+ setGames(keep,true);
  topView();
 }
 function lock(event){
  shownFixture=null;resetSlide();
- const previous=event?.type==='pagehide'?{url:location.href,state:history.state}:null;
+ const previous=event?.type==='pagehide'?{url:location.href,state:{
+   ...history.state,reader:{hash:location.hash,y:window.scrollY||0}
+ }}:null;
  closePicker();
  el('gate').textContent='';
  positionByList.clear();
  preferAfterLogin='';
- const num=filter==='all'?current()?.num:savedGame;
+ const num=coldGate()?savedGame:current()?.num;
  unlocked=null;filter='all';
- if(day())setGames(num);
+ if(day()&&!el('published').hidden)setGames(num);
  if(previous)history.replaceState(previous.state,'',previous.url);
 }
-addEventListener('pageshow',event=>{if(event.persisted && day())readRoute()});
+addEventListener('pageshow',event=>{if(event.persisted && day()&&!el('published').hidden)readRoute()});
 bindAccessForm(async data=>{
  if(!day()){unlocked=data;return}
  unlocked=data;
@@ -2689,9 +2787,11 @@ bindAccessForm(async data=>{
    if(unlocked!==data||activeDay!==active)return;
  }
  const preferred=preferAfterLogin===activeDay && headline();
- const requested=filter==='all'?current()?.num:(current()?.num||savedGame);
+ const requested=current()?.num||savedGame;
  closePicker();
- setGames(preferred?.num||requested);topView();
+ const back=history.state?.reader;
+ setGames(preferred?.num||requested);
+ if(!restoreReading(back))topView();
 });
 document.addEventListener('click',event=>{
  const b=event.target.closest('button');
@@ -2700,11 +2800,12 @@ document.addEventListener('click',event=>{
  if(!day())return;
  if(d.pickFilter){switchPicker(d.pickFilter);return}
  if(d.filter){changeFilter(d.filter);return}
+ if(b.id==='backTop'){topView();el('showHistory').focus?.({preventScroll:true});return}
  if(d.view){changeFilter(d.view,current().num);return}
  if(d.game!=null){
    if(picker.hasAttribute('open'))selectGameAt(Number(d.game));
-   else {move(Number(d.game));topView()}
- }else if(b.id==='more')toggleDetails();
+   else if(Number(d.game)!==index){move(Number(d.game),true);topView()}
+ }
  else if(b.id==='prevGame'||b.id==='nextGame'){stepMatch(b.id==='nextGame'?1:-1)}
  else if(b.id==='pick')pickGame();
  else if(b.id==='closePicker')closePicker();
@@ -2733,7 +2834,10 @@ addEventListener('hashchange',()=>{
  closePicker();
  const before=activeDay;
  refreshIssue();
- if(before===activeDay)readRoute();
+ if(before===activeDay&&day()&&!el('published').hidden){
+   topView();
+   readRoute();
+ }
 });
 addEventListener('pagehide',lock);
 if(typeof window.setInterval==='function'){
@@ -2829,22 +2933,21 @@ function quietToday(clock){
  return fixtures.sportsDay?.date===clock.date && fixtures.sportsDay.football===0 &&
    !fixtures.days[clock.date]?.games?.length && !archive[clock.date]?.games?.length;
 }
+// Only explicit user navigation creates entries. Canonical links, login and
+// automatic day changes replace in place. Do not put protected content in state.
+function visitIssue(url){
+ const y=typeof window==='undefined'?0:window.scrollY||0;
+ history.replaceState({...history.state,reader:{hash:location.hash,y}},'',location.href);
+ history.pushState(null,'',url);
+}
 function selectDate(target){
  if(historyPicker.open)historyPicker.close();
  const clock=issueClock();
  if(target===clock.date && quietToday(clock))target=previousDates(clock)[0]||target;
- // Choosing a date is a fresh visit. Only browser history restores a specific fixture.
+ if(target===selectedDate)return;
  const url=new URL(location.href);
  url.hash='date='+target;
- if(target===selectedDate){
-   if(!day()||el('published').hidden)return;
-   closePicker();
-   history.replaceState(null,'',url);
-   readRoute();
-   topView();
-   return;
- }
- history.pushState(null,'',url);
+ visitIssue(url);
  autoDate='';
  refreshIssue();
 }
@@ -2987,6 +3090,8 @@ function redrawDay(){
    b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));
  });
  document.querySelector('.vip-tools .kind').hidden=!day();
+ if(changed)topView();
+ el('pastStatus').hidden=true;
  if(past[selectedDate]){
    showPast(selectedDate);
  }else if(day()){
@@ -2995,7 +3100,6 @@ function redrawDay(){
  }else{
    showAgenda(selectedDate,waiting,yesterday);
  }
- if(changed)topView();
 }
 
 let offerLatest='',probing=false,lastProbe=0,clockTimer;
@@ -3039,11 +3143,18 @@ function refreshScores(text,target,newer){
    }
    for(const tick of el('copy').querySelectorAll('.result-tick'))tick.remove();
  }
- if(picker.open)for(const row of el('choices').querySelectorAll('[data-game]')){
-   const game=pickRows[Number(row.dataset.game)], score=row.querySelector('.versus');
-   if(score&&changed.includes(game)){
-     score.textContent=finalScore(game)||'VS';
-     score.classList.toggle('final',!!finalScore(game));
+ // Keep the search query, selection and scroll position intact during corrections.
+ for(const list of [el('matches'),...(picker.open?[el('choices')]:[])]){
+   const rows=list===el('choices')?pickRows:games;
+   for(const row of list.querySelectorAll('[data-game]')){
+     const game=rows[Number(row.dataset.game)];
+     if(!changed.includes(game))continue;
+     const score=row.querySelector('.versus');
+     if(score){
+       score.textContent=finalScore(game)||'VS';
+       score.classList.toggle('final',!!finalScore(game));
+     }
+     for(const marker of row.querySelectorAll('.pick-outcome'))marker.remove();
    }
  }
 }
